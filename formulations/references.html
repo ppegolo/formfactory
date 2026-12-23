@@ -1,0 +1,479 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Command line" href="../reference/cli.html"><link rel="prev" title="Dynamical diffraction (experimental)" href="dynamical.html">
+        <link rel="prefetch" href="../_static/logo-name-light.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-name-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon-light.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>References - formfactory 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_argparse_cli.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8e22a3f9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">formfactory 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo-name-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-name-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Refinement tutorials</a><input aria-label="Toggle navigation of Refinement tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-shelxl.html">L-alanine in SHELXL and ShelXle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-olex2.html">L-alanine in Olex2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/pdb-3ui4.html">A protein from the PDB: 3UI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-ed.html">Kinematical electron diffraction: glycine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-dynamical.html">Dynamical electron diffraction: glycine</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Python examples</a><input aria-label="Toggle navigation of Python examples" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_form_factors.html">Atomic form factors: IAM and ML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_deformation_density.html">Deformation density of L-alanine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_tables.html">Writing and reading the tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_electron_form_factors.html">Electron form factors from X-ray form factors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_refinement.html">Refining L-alanine with spherical and ML form factors</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Refinement guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxle.html">ShelXle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxl.html">SHELXL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/olex2.html">Olex2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/electron.html">Electron diffraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/validity.html">Where the model applies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/deposition.html">Deposition</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Experimental engine</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/engine.html">Refinement engine</a><input aria-label="Toggle navigation of Refinement engine" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/input.html">Engine input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/outputs.html">Engine outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/dynamical.html">Dynamical electron diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/clusters.html">Clusters and several GPUs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">From a structure to a form-factor table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Mathematical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="density.html">The predicted density</a></li>
+<li class="toctree-l1"><a class="reference internal" href="form-factors.html">Atomic form factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure-factors.html">Structure factors and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="refinement.html">Refinement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamical.html">Dynamical diffraction (experimental)</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/engine-cli.html">Engine command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/combinations.html">Combinations of options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/tables.html">Table formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/environment.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/python.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/data-flow.html">Data flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/modules.html">Module map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/recipes.html">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/conventions.html">Coding conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/testing.html">Tests and golden data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/development.html">Checks and builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits and data</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/blob/main/docs/src/formulations/references.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/edit/main/docs/src/formulations/references.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="references">
+<h1>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h1>
+<p>See <a class="reference internal" href="../credits.html"><span class="doc">Credits and data</span></a> for data sources and implementation details.</p>
+<section id="form-factors-partitions-and-hirshfeld-atom-refinement">
+<h2>Form factors, partitions and Hirshfeld atom refinement<a class="headerlink" href="#form-factors-partitions-and-hirshfeld-atom-refinement" title="Link to this heading">¶</a></h2>
+<p id="ref-hirshfeld1977"><strong>[1]</strong> Hirshfeld, F. L., <em>Bonded-atom fragments for describing molecular charge densities</em>, Theor. Chim. Acta 44, 129–138 (1977). DOI: <a class="reference external" href="https://doi.org/10.1007/BF00549096">10.1007/BF00549096</a>.</p>
+<p id="ref-jayatilaka2008"><strong>[2]</strong> Jayatilaka, Dylan and Dittrich, Birger, <em>X-ray structure refinement using aspherical atomic density functions obtained from quantum-mechanical calculations</em>, Acta Crystallogr. A 64, 383–393 (2008). DOI: <a class="reference external" href="https://doi.org/10.1107/S0108767308005709">10.1107/S0108767308005709</a>.</p>
+<p id="ref-capelli2014"><strong>[3]</strong> Capelli, Silvia C. and Bürgi, Hans-Beat and Dittrich, Birger and Grabowsky, Simon and Jayatilaka, Dylan, <em>Hirshfeld atom refinement</em>, IUCrJ 1, 361–379 (2014). DOI: <a class="reference external" href="https://doi.org/10.1107/S2052252514014845">10.1107/S2052252514014845</a>.</p>
+<p id="ref-kleemiss2021"><strong>[4]</strong> Kleemiss, Florian and Dolomanov, Oleg V. and Bodensteiner, Michael and Peyerimhoff, Norbert and Midgley, Laura and Bourhis, Luc J. and Genoni, Alessandro and Malaspina, Lorraine A. and Jayatilaka, Dylan and Spencer, John L. and White, Fraser and Grundkötter-Stock, Bernhard and Steinhauer, Simon and Lentz, Dieter and Puschmann, Horst and Grabowsky, Simon, <em>Accurate crystal structures and chemical properties from NoSpherA2</em>, Chem. Sci. 12, 1675–1692 (2021). DOI: <a class="reference external" href="https://doi.org/10.1039/D0SC05526C">10.1039/D0SC05526C</a>.</p>
+<p id="ref-kleemiss2025ecp"><strong>[5]</strong> Kleemiss, Florian and Meurer, Florian and Shenderovich, Ilya G. and Bodensteiner, Michael, <em>The use of effective core potentials in Hirshfeld atom refinement: making quantum crystallography faster in NoSpherA2</em>, J. Appl. Crystallogr. 58, 374 (2025). DOI: <a class="reference external" href="https://doi.org/10.1107/S1600576725000901">10.1107/S1600576725000901</a>.</p>
+<p id="ref-midgley2021"><strong>[6]</strong> Midgley, Laura and Bourhis, Luc J. and Dolomanov, Oleg V. and Grabowsky, Simon and Kleemiss, Florian and Puschmann, Horst and Peyerimhoff, Nicola, <em>Vanishing of the atomic form factor derivatives in non-spherical structural refinement – a key approximation scrutinized in the case of Hirshfeld atom refinement</em>, Acta Crystallogr. A 77, 519–533 (2021). DOI: <a class="reference external" href="https://doi.org/10.1107/S2053273321009086">10.1107/S2053273321009086</a>.</p>
+</section>
+<section id="refinement-programs">
+<h2>Refinement programs<a class="headerlink" href="#refinement-programs" title="Link to this heading">¶</a></h2>
+<p id="ref-sheldrick2015"><strong>[7]</strong> Sheldrick, George M., <em>Crystal structure refinement with SHELXL</em>, Acta Crystallogr. C 71, 3–8 (2015). DOI: <a class="reference external" href="https://doi.org/10.1107/S2053229614024218">10.1107/S2053229614024218</a>.</p>
+<p id="ref-huebschle2011shelxle"><strong>[8]</strong> Hübschle, Christian B. and Sheldrick, George M. and Dittrich, Birger, <em>ShelXle: a Qt graphical user interface for SHELXL</em>, J. Appl. Crystallogr. 44, 1281–1284 (2011). DOI: <a class="reference external" href="https://doi.org/10.1107/S0021889811043202">10.1107/S0021889811043202</a>.</p>
+<p id="ref-dolomanov2009"><strong>[9]</strong> Dolomanov, Oleg V. and Bourhis, Luc J. and Gildea, Richard J. and Howard, Judith A. K. and Puschmann, Horst, <em>OLEX2: a complete structure solution, refinement and analysis program</em>, J. Appl. Crystallogr. 42, 339–341 (2009). DOI: <a class="reference external" href="https://doi.org/10.1107/S0021889808042726">10.1107/S0021889808042726</a>.</p>
+</section>
+<section id="multipole-databanks">
+<h2>Multipole databanks<a class="headerlink" href="#multipole-databanks" title="Link to this heading">¶</a></h2>
+<p id="ref-hansen1978"><strong>[10]</strong> Hansen, N. K. and Coppens, P., <em>Testing aspherical atom refinements on small-molecule data sets</em>, Acta Crystallogr. A 34, 909–921 (1978). DOI: <a class="reference external" href="https://doi.org/10.1107/S0567739478001886">10.1107/S0567739478001886</a>.</p>
+<p id="ref-pichon-pesme1995onb"><strong>[11]</strong> Pichon-Pesme, V. and Lecomte, C. and Lachekar, H., <em>On Building a Data Bank of Transferable Experimental Electron Density Parameters Applicable to Polypeptides</em>, J. Phys. Chem. 99, 6242–6250 (1995). DOI: <a class="reference external" href="https://doi.org/10.1021/j100016a071">10.1021/j100016a071</a>.</p>
+<p id="ref-dittrich2004asi"><strong>[12]</strong> Dittrich, Birger and Koritsánszky, Tibor and Luger, Peter, <em>A Simple Approach to Nonspherical Electron Densities by Using Invarioms</em>, Angew. Chem. Int. Ed. 43, 2718–2721 (2004). DOI: <a class="reference external" href="https://doi.org/10.1002/anie.200353596">10.1002/anie.200353596</a>.</p>
+<p id="ref-jarzembska2012ubdb"><strong>[13]</strong> Jarzembska, Katarzyna N. and Dominiak, Paulina M., <em>New version of the theoretical databank of transferable aspherical pseudoatoms, UBDB2011 – towards nucleic acid modelling</em>, Acta Crystallogr. A 68, 139–147 (2012). DOI: <a class="reference external" href="https://doi.org/10.1107/S0108767311042176">10.1107/S0108767311042176</a>.</p>
+<p id="ref-jha2022review"><strong>[14]</strong> Kulik, Marta and Dominiak, Paulina M., <em>Electron density is not spherical: the many applications of the transferable aspherical atom model</em>, Comput. Struct. Biotechnol. J. 20, 6237–6243 (2022). DOI: <a class="reference external" href="https://doi.org/10.1016/j.csbj.2022.10.018">10.1016/j.csbj.2022.10.018</a>.</p>
+<p id="ref-luebben2019asp"><strong>[15]</strong> Lübben, Jens and Wandtke, Claudia M. and Hübschle, Christian B. and Ruf, Michael and Sheldrick, George M. and Dittrich, Birger, <em>Aspherical scattering factors for SHELXL – model, implementation and application</em>, Acta Crystallogr. A 75, 50–62 (2019). DOI: <a class="reference external" href="https://doi.org/10.1107/S2053273318013840">10.1107/S2053273318013840</a>.</p>
+</section>
+<section id="density-model-and-training-data">
+<h2>Density model and training data<a class="headerlink" href="#density-model-and-training-data" title="Link to this heading">¶</a></h2>
+<p id="ref-omol25"><strong>[16]</strong> Levine, Daniel S. and Shuaibi, Muhammed and Spotte-Smith, Evan Walter Clark and Taylor, Michael G. and Hasyim, Muhammad R. and Michel, Kyle and Batatia, Ilyes and Csányi, Gábor and Dzamba, Misko and Eastman, Peter and Frey, Nathan C. and Fu, Xiang and Gharakhanyan, Vahe and Krishnapriyan, Aditi S. and Rackers, Joshua A. and Raja, Sanjeev and Rizvi, Ammar and Rosen, Andrew S. and Ulissi, Zachary and Vargas, Santiago and Zitnick, C. Lawrence and Blau, Samuel M. and Wood, Brandon M., <em>The Open Molecules 2025 (OMol25) dataset, evaluations, and models</em> (2025). arXiv:2505.08762.</p>
+<p id="ref-mardirossian2016"><strong>[17]</strong> Mardirossian, Narbe and Head-Gordon, Martin, <em>ωB97M-V: A combinatorially optimized, range-separated hybrid, meta-GGA density functional with VV10 nonlocal correlation</em>, J. Chem. Phys. 144, 214110 (2016). DOI: <a class="reference external" href="https://doi.org/10.1063/1.4952647">10.1063/1.4952647</a>.</p>
+<p id="ref-weigend2005"><strong>[18]</strong> Weigend, Florian and Ahlrichs, Reinhart, <em>Balanced basis sets of split valence, triple zeta valence and quadruple zeta valence quality for H to Rn: Design and assessment of accuracy</em>, Phys. Chem. Chem. Phys. 7, 3297–3305 (2005). DOI: <a class="reference external" href="https://doi.org/10.1039/b508541a">10.1039/b508541a</a>.</p>
+<p id="ref-weigend2006"><strong>[19]</strong> Weigend, Florian, <em>Accurate Coulomb-fitting basis sets for H to Rn</em>, Phys. Chem. Chem. Phys. 8, 1057–1065 (2006). DOI: <a class="reference external" href="https://doi.org/10.1039/B515623H">10.1039/B515623H</a>.</p>
+</section>
+<section id="electron-scattering-and-dynamical-diffraction">
+<h2>Electron scattering and dynamical diffraction<a class="headerlink" href="#electron-scattering-and-dynamical-diffraction" title="Link to this heading">¶</a></h2>
+<p id="ref-mott1930"><strong>[20]</strong> Mott, N. F., <em>The scattering of electrons by atoms</em>, Proc. R. Soc. London A 127, 658–665 (1930). DOI: <a class="reference external" href="https://doi.org/10.1098/rspa.1930.0082">10.1098/rspa.1930.0082</a>.</p>
+<p id="ref-peng1999"><strong>[21]</strong> Peng, L.-M., <em>Electron atomic scattering factors and scattering potentials of crystals</em>, Micron 30, 625–648 (1999).</p>
+<p id="ref-gruza2020"><strong>[22]</strong> Gruza, Barbara and Chodkiewicz, Michał Leszek and Krzeszczakowska, Joanna and Dominiak, Paulina Maria, <em>Refinement of organic crystal structures with multipolar electron scattering factors</em>, Acta Crystallogr. A 76, 92–109 (2020). DOI: <a class="reference external" href="https://doi.org/10.1107/S2053273319015304">10.1107/S2053273319015304</a>.</p>
+<p id="ref-olech2024"><strong>[23]</strong> Olech, Barbara and Brázda, Petr and Palatinus, Lukáš and Dominiak, Paulina Maria, <em>Dynamical refinement with multipolar electron scattering factors</em>, IUCrJ 11, 309–324 (2024). DOI: <a class="reference external" href="https://doi.org/10.1107/S2052252524001763">10.1107/S2052252524001763</a>.</p>
+<p id="ref-palatinus2015theory"><strong>[24]</strong> Palatinus, Lukáš and Petříček, Václav and Corrêa, Cinthia Antunes, <em>Structure refinement using precession electron diffraction tomography and dynamical diffraction: theory and implementation</em>, Acta Cryst. A 71, 235–244 (2015). DOI: <a class="reference external" href="https://doi.org/10.1107/S2053273315001266">10.1107/S2053273315001266</a>.</p>
+<p id="ref-palatinus2015tests"><strong>[25]</strong> Palatinus, Lukáš and Corrêa, Cinthia Antunes and Steciuk, Gwladys and Jacob, Damien and Roussel, Pascal and Boullay, Philippe and Klementová, Mariana and Gemmi, Mauro and Kopeček, Jaromír and Domeneghetti, M. Chiara and Cámara, Fernando and Petříček, Václav, <em>Structure refinement using precession electron diffraction tomography and dynamical diffraction: tests on experimental data</em>, Acta Cryst. B 71, 740–751 (2015). DOI: <a class="reference external" href="https://doi.org/10.1107/S2052520615017023">10.1107/S2052520615017023</a>.</p>
+<p id="ref-jana2020software"><strong>[26]</strong> Petříček, Václav and Palatinus, Lukáš and Plášil, Jakub and Dušek, Michal, <em>Jana2020 – a new version of the crystallographic computing system Jana</em>, Z. Kristallogr. 238, 271–282 (2023). DOI: <a class="reference external" href="https://doi.org/10.1515/zkri-2023-0005">10.1515/zkri-2023-0005</a>.</p>
+<p id="ref-klar2023"><strong>[27]</strong> Klar, Paul B. and Krysiak, Yasar and Xu, Hongyi and Steciuk, Gwladys and Cho, Jung and Zou, Xiaodong and Palatinus, Lukas, <em>Accurate structure models and absolute configuration determination using dynamical effects in continuous-rotation 3D electron diffraction data</em>, Nat. Chem. 15, 848–855 (2023). DOI: <a class="reference external" href="https://doi.org/10.1038/s41557-023-01186-1">10.1038/s41557-023-01186-1</a>.</p>
+</section>
+<section id="methods-named-on-the-credits-page">
+<h2>Methods named on the credits page<a class="headerlink" href="#methods-named-on-the-credits-page" title="Link to this heading">¶</a></h2>
+<p id="ref-larson1970"><strong>[28]</strong> Larson, A. C., in <em>Crystallographic Computing</em>, edited by F. R. Ahmed, Munksgaard, Copenhagen, 291–294 (1970).</p>
+<p id="ref-moews1975"><strong>[29]</strong> Moews, P. C. and Kretsinger, R. H., <em>Refinement of the structure of carp muscle calcium-binding parvalbumin by model building and difference Fourier analysis</em>, J. Mol. Biol. 91, 201–225 (1975). DOI: <a class="reference external" href="https://doi.org/10.1016/0022-2836(75)90160-6">10.1016/0022-2836(75)90160-6</a>.</p>
+<p id="ref-thorn2012"><strong>[30]</strong> Thorn, Andrea and Dittrich, Birger and Sheldrick, George M., <em>Enhanced rigid-bond restraints</em>, Acta Crystallogr. A 68, 448–451 (2012). DOI: <a class="reference external" href="https://doi.org/10.1107/S0108767312014535">10.1107/S0108767312014535</a>.</p>
+<p id="ref-krack1998"><strong>[31]</strong> Krack, Matthias and Köster, Andreas M., <em>An adaptive numerical integrator for molecular integrals</em>, J. Chem. Phys. 108, 3226–3234 (1998). DOI: <a class="reference external" href="https://doi.org/10.1063/1.475719">10.1063/1.475719</a>.</p>
+<p id="ref-lebedev1999"><strong>[32]</strong> Lebedev, V. I. and Laikov, D. N., <em>A quadrature formula for the sphere of the 131st algebraic order of accuracy</em>, Dokl. Math. 59, 477–481 (1999).</p>
+<p id="ref-treutler1995"><strong>[33]</strong> Treutler, Oliver and Ahlrichs, Reinhart, <em>Efficient molecular numerical integration schemes</em>, J. Chem. Phys. 102, 346–354 (1995). DOI: <a class="reference external" href="https://doi.org/10.1063/1.469408">10.1063/1.469408</a>.</p>
+<p id="ref-vagin2004"><strong>[34]</strong> Vagin, Alexei A. and Steiner, Roberto A. and Lebedev, Andrey A. and Potterton, Liz and McNicholas, Stuart and Long, Fei and Murshudov, Garib N., <em>REFMAC5 dictionary: organization of prior chemical knowledge and guidelines for its use</em>, Acta Crystallogr. D 60, 2184–2195 (2004). DOI: <a class="reference external" href="https://doi.org/10.1107/S0907444904023510">10.1107/S0907444904023510</a>.</p>
+</section>
+<section id="further-works-cited">
+<h2>Further works cited<a class="headerlink" href="#further-works-cited" title="Link to this heading">¶</a></h2>
+<p id="ref-abbott2026"><strong>[35]</strong> Abbott, Joseph W. and Pegolo, Paolo and Febrer, Pol and Domina, Michelangelo and Saade, Sandra and Kellner, Matthias and Bigi, Filippo and Loche, Philip and Ceriotti, Michele, <em>Unconstrained learning of equivariant atomistic properties</em> (2026). arXiv:2610.31183.</p>
+<p id="ref-pet2023"><strong>[36]</strong> Pozdnyakov, Sergey N. and Ceriotti, Michele, <em>Smooth, exact rotational symmetrization for deep learning on point clouds</em>, Advances in Neural Information Processing Systems 36 (2023).</p>
+<p id="ref-bigi2026metatensor"><strong>[37]</strong> Bigi, Filippo and Abbott, Joseph W. and Loche, Philip and Mazitov, Arslan and Tisi, Davide and Langer, Marcel F. and Goscinski, Alexander and Pegolo, Paolo and Chong, Sanggyu and Goswami, Rohit and Febrer, Pol and Chorna, Sofiia and Kellner, Matthias and Ceriotti, Michele and Fraux, Guillaume, <em>Metatensor and metatomic: foundational libraries for interoperable atomistic machine learning</em>, J. Chem. Phys. 164, 064113 (2026). DOI: <a class="reference external" href="https://doi.org/10.1063/5.0304911">10.1063/5.0304911</a>.</p>
+<p id="ref-seifert2026"><strong>[38]</strong> Seifert, Lukas M. and Brüx, Daniel and Piel, Teodora M. and Kleemiss, Florian, <em>Grid-free quantum crystallographic refinement using unbiased analytic atomic form factors from density fitting</em>, Z. Kristallogr. Cryst. Mater. 241, 283–295 (2026). DOI: <a class="reference external" href="https://doi.org/10.1515/zkri-2026-0013">10.1515/zkri-2026-0013</a>.</p>
+<p id="ref-brunger1992"><strong>[39]</strong> Brünger, Axel T., <em>Free R value: a novel statistical quantity for assessing the accuracy of crystal structures</em>, Nature 355, 472–475 (1992). DOI: <a class="reference external" href="https://doi.org/10.1038/355472a0">10.1038/355472a0</a>.</p>
+<p id="ref-becke1988"><strong>[40]</strong> Becke, A. D., <em>A multicenter numerical integration scheme for polyatomic molecules</em>, J. Chem. Phys. 88, 2547–2553 (1988). DOI: <a class="reference external" href="https://doi.org/10.1063/1.454033">10.1063/1.454033</a>.</p>
+<p id="ref-dunlap2010"><strong>[41]</strong> Dunlap, Brett I. and Rösch, Notker and Trickey, S. B., <em>Variational fitting methods for electronic structure calculations</em>, Mol. Phys. 108, 3167–3180 (2010). DOI: <a class="reference external" href="https://doi.org/10.1080/00268976.2010.518982">10.1080/00268976.2010.518982</a>.</p>
+<p id="ref-bergmann2020"><strong>[42]</strong> Bergmann, Justin and Davidson, Max and Oksanen, Esko and Ryde, Ulf and Jayatilaka, Dylan, <em>fragHAR: towards ab initio quantum-crystallographic X-ray structure refinement for polypeptides and proteins</em>, IUCrJ 7, 158–165 (2020). DOI: <a class="reference external" href="https://doi.org/10.1107/S2052252519015975">10.1107/S2052252519015975</a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../reference/cli.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Command line</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="dynamical.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Dynamical diffraction (experimental)</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Paolo Pegolo
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">References</a><ul>
+<li><a class="reference internal" href="#form-factors-partitions-and-hirshfeld-atom-refinement">Form factors, partitions and Hirshfeld atom refinement</a></li>
+<li><a class="reference internal" href="#refinement-programs">Refinement programs</a></li>
+<li><a class="reference internal" href="#multipole-databanks">Multipole databanks</a></li>
+<li><a class="reference internal" href="#density-model-and-training-data">Density model and training data</a></li>
+<li><a class="reference internal" href="#electron-scattering-and-dynamical-diffraction">Electron scattering and dynamical diffraction</a></li>
+<li><a class="reference internal" href="#methods-named-on-the-credits-page">Methods named on the credits page</a></li>
+<li><a class="reference internal" href="#further-works-cited">Further works cited</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/maps3d.js?v=ea890104"></script>
+    </body>
+</html>

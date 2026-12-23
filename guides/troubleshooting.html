@@ -1,0 +1,636 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Architecture" href="../code/architecture.html"><link rel="prev" title="Frequently asked questions" href="../faq.html">
+        <link rel="prefetch" href="../_static/logo-name-light.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-name-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon-light.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Troubleshooting - formfactory 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_argparse_cli.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8e22a3f9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">formfactory 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo-name-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-name-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Refinement tutorials</a><input aria-label="Toggle navigation of Refinement tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-shelxl.html">L-alanine in SHELXL and ShelXle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-olex2.html">L-alanine in Olex2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/pdb-3ui4.html">A protein from the PDB: 3UI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-ed.html">Kinematical electron diffraction: glycine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-dynamical.html">Dynamical electron diffraction: glycine</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Python examples</a><input aria-label="Toggle navigation of Python examples" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_form_factors.html">Atomic form factors: IAM and ML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_deformation_density.html">Deformation density of L-alanine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_tables.html">Writing and reading the tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_electron_form_factors.html">Electron form factors from X-ray form factors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_refinement.html">Refining L-alanine with spherical and ML form factors</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Refinement guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="shelxle.html">ShelXle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shelxl.html">SHELXL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="olex2.html">Olex2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electron.html">Electron diffraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validity.html">Where the model applies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deposition.html">Deposition</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Experimental engine</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="engine.html">Refinement engine</a><input aria-label="Toggle navigation of Refinement engine" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="engine/input.html">Engine input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="engine/outputs.html">Engine outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dynamical.html">Dynamical electron diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clusters.html">Clusters and several GPUs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/overview.html">From a structure to a form-factor table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/conventions.html">Mathematical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/density.html">The predicted density</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/form-factors.html">Atomic form factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/structure-factors.html">Structure factors and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/refinement.html">Refinement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/dynamical.html">Dynamical diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/engine-cli.html">Engine command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/combinations.html">Combinations of options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/tables.html">Table formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/environment.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/python.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and development</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/data-flow.html">Data flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/modules.html">Module map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/recipes.html">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/conventions.html">Coding conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/testing.html">Tests and golden data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/development.html">Checks and builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits and data</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/blob/main/docs/src/guides/troubleshooting.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/edit/main/docs/src/guides/troubleshooting.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="troubleshooting">
+<h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h1>
+<p>Search for the first few words after the command name. In ShelXle, a single
+<code class="docutils literal notranslate"><span class="pre">formfactory-shelxl:</span></code> error with no SHELXL output means the wrapper stopped before refinement.</p>
+<section id="setup-and-model-problems">
+<h2>Setup and model problems<a class="headerlink" href="#setup-and-model-problems" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message starts with</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SHELXL</span> <span class="pre">not</span> <span class="pre">found</span></code> or <code class="docutils literal notranslate"><span class="pre">SHELXL</span> <span class="pre">PATH</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code></p></td>
+<td><p>Run <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">configure</span> <span class="pre">--shelxl</span> <span class="pre">PATH</span></code> with the executable's full path. Check for an overriding <code class="docutils literal notranslate"><span class="pre">FORMFACTORY_SHELXL</span></code> (<a class="reference internal" href="../reference/settings.html"><span class="doc">Settings</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SHELXL</span> <span class="pre">PATH</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">executable</span></code></p></td>
+<td><p>On Linux or macOS, run <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">+x</span> <span class="pre">PATH</span></code> (<a class="reference internal" href="../installation.html"><span class="doc">Installation</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">density</span> <span class="pre">model</span> <span class="pre">…</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">downloaded</span> <span class="pre">yet</span></code></p></td>
+<td><p>Check <code class="docutils literal notranslate"><span class="pre">HF_HUB_OFFLINE</span></code>. Run <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">fetch-model</span></code> with downloads enabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">density</span> <span class="pre">model</span> <span class="pre">…</span> <span class="pre">cannot</span> <span class="pre">download</span></code></p></td>
+<td><p>On a connected machine, run <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">fetch-model</span> <span class="pre">--to</span> <span class="pre">DIR</span></code>. Copy the file over and run <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">configure</span> <span class="pre">--model</span> <span class="pre">/path/to/file.ckpt</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">out</span> <span class="pre">of</span> <span class="pre">memory</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">GPU</span></code></p></td>
+<td><p>Retry with <code class="docutils literal notranslate"><span class="pre">--device</span> <span class="pre">cpu</span></code>. For ShelXle, run <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">configure</span> <span class="pre">--device</span> <span class="pre">cpu</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interrupted</span></code></p></td>
+<td><p>Repeat the command. The wrapper leaves <code class="docutils literal notranslate"><span class="pre">NAME.ins</span></code> complete and exits with status 130. <code class="docutils literal notranslate"><span class="pre">tsc</span></code> only writes a complete table.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For an unexpected Python error, set <code class="docutils literal notranslate"><span class="pre">FORMFACTORY_DEBUG=1</span></code> and rerun the command
+to get a traceback. For ShelXle, set it in the environment that launches the program.</p>
+</section>
+<section id="input-errors">
+<h2>Input errors<a class="headerlink" href="#input-errors" title="Link to this heading">¶</a></h2>
+<section id="files-and-instructions">
+<h3>Files and instructions<a class="headerlink" href="#files-and-instructions" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message or keyword</p></th>
+<th class="head"><p>What to check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NAME.ins</span> <span class="pre">not</span> <span class="pre">found</span></code></p></td>
+<td><p>To continue from a refined model, copy <code class="docutils literal notranslate"><span class="pre">NAME.res</span></code> to <code class="docutils literal notranslate"><span class="pre">NAME.ins</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cannot</span> <span class="pre">read</span> <span class="pre">the</span> <span class="pre">instruction</span></code></p></td>
+<td><p>Check the quoted line. For example, each atom's scattering-factor number must match an <code class="docutils literal notranslate"><span class="pre">SFAC</span></code> entry.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">unrecognized</span> <span class="pre">arguments</span></code></p></td>
+<td><p>Check <code class="docutils literal notranslate"><span class="pre">formfactory-shelxl</span> <span class="pre">--help</span></code>. SHELXL options start with a single dash.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HKLF</span> <span class="pre">5</span></code> or <code class="docutils literal notranslate"><span class="pre">NEUT</span></code></p></td>
+<td><p>Use plain SHELXL. Twinning with <code class="docutils literal notranslate"><span class="pre">TWIN</span></code> on <code class="docutils literal notranslate"><span class="pre">HKLF</span> <span class="pre">4</span></code> data is supported.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">electron</span> <span class="pre">data</span> <span class="pre">need</span> <span class="pre">the</span> <span class="pre">scattering-factor</span> <span class="pre">coefficients</span></code></p></td>
+<td><p>Supply a <a class="reference internal" href="electron.html#electron-sfac"><span class="std std-ref">long-form SFAC card</span></a> for each element.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NAME.fab</span> <span class="pre">was</span> <span class="pre">not</span> <span class="pre">written</span> <span class="pre">by</span> <span class="pre">formfactory</span></code></p></td>
+<td><p>The file doesn't match <code class="docutils literal notranslate"><span class="pre">NAME.fab.json</span></code>. Rename a solvent mask to <code class="docutils literal notranslate"><span class="pre">NAME.mask.fab</span></code> (<a class="reference internal" href="shelxl.html#solvent-masks"><span class="std std-ref">Solvent masks</span></a>). Otherwise move the old <code class="docutils literal notranslate"><span class="pre">.fab</span></code> aside before regenerating it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ABIN</span> <span class="pre">with</span> <span class="pre">free</span> <span class="pre">variables</span></code></p></td>
+<td><p>Use plain <code class="docutils literal notranslate"><span class="pre">ABIN</span></code>. Free variables would scale the ML correction too.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EXTI</span> <span class="pre">and</span> <span class="pre">SWAT</span> <span class="pre">may</span> <span class="pre">not</span> <span class="pre">be</span> <span class="pre">used</span> <span class="pre">together</span></code></p></td>
+<td><p>Keep only one of these cards.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="structure-settings">
+<h3>Structure settings<a class="headerlink" href="#structure-settings" title="Link to this heading">¶</a></h3>
+<p>For <code class="docutils literal notranslate"><span class="pre">NAME.ins</span></code>, keep a single <code class="docutils literal notranslate"><span class="pre">NAME.formfactory.yaml</span></code> or <code class="docutils literal notranslate"><span class="pre">NAME.formfactory.yml</span></code>.
+If the command warns that a file was ignored, check its base name. For an unknown
+key, check the spelling against <a class="reference internal" href="../reference/settings.html"><span class="doc">Settings</span></a>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message or keyword</p></th>
+<th class="head"><p>What to change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code> with disorder or bonds to symmetry copies</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">unit:</span> <span class="pre">cell</span></code> for <code class="docutils literal notranslate"><span class="pre">PART</span></code> groups, molecules on special positions and molecules built from symmetry copies (<a class="reference internal" href="validity.html"><span class="doc">Where the model applies</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">electrons</span> <span class="pre">cannot</span> <span class="pre">have</span> <span class="pre">multiplicity</span> <span class="pre">M</span></code></p></td>
+<td><p>Check the charge and multiplicity against the electron count. For a fragment, include the hydrogen caps.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shares</span> <span class="pre">atoms</span> <span class="pre">with</span> <span class="pre">another</span> <span class="pre">fragment</span></code></p></td>
+<td><p>Assign each atom to just one fragment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fragment</span> <span class="pre">atoms</span> <span class="pre">must</span> <span class="pre">not</span> <span class="pre">be</span> <span class="pre">disordered</span></code></p></td>
+<td><p>Include only <code class="docutils literal notranslate"><span class="pre">PART</span> <span class="pre">0</span></code> atoms.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">fragment</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">one</span> <span class="pre">bonded</span> <span class="pre">molecule</span></code></p></td>
+<td><p>Choose a connected group. See <a class="reference internal" href="../reference/settings.html#fragment-setting"><span class="std std-ref">A fragment with its own charge and spin</span></a> for the bonding rules.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="olex2-tables">
+<h2>Olex2 tables<a class="headerlink" href="#olex2-tables" title="Link to this heading">¶</a></h2>
+<p><strong><code class="docutils literal notranslate"><span class="pre">Olex2</span> <span class="pre">moves</span> <span class="pre">the</span> <span class="pre">hydrogens</span> <span class="pre">of</span> <span class="pre">AFIX</span> <span class="pre">33</span> <span class="pre">groups</span></code></strong></p>
+<p>Olex2 changes the positions. Generate the table from the model saved after one refinement
+cycle or remove the <code class="docutils literal notranslate"><span class="pre">AFIX</span></code> constraints.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">Olex2</span> <span class="pre">may</span> <span class="pre">pair</span> <span class="pre">the</span> <span class="pre">hydrogens</span> <span class="pre">of</span> <span class="pre">riding</span> <span class="pre">groups</span> <span class="pre">with</span> <span class="pre">each</span> <span class="pre">other's</span> <span class="pre">table</span> <span class="pre">columns</span></code></strong></p>
+<p>For <code class="docutils literal notranslate"><span class="pre">AFIX</span> <span class="pre">137</span></code> and <code class="docutils literal notranslate"><span class="pre">AFIX</span> <span class="pre">23</span></code>, rebuild the refinement table without <code class="docutils literal notranslate"><span class="pre">--no-olex2-labels</span></code>.
+Use that option for deposition (<a class="reference internal" href="olex2.html"><span class="doc">Olex2</span></a>).</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">There</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">problem</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">cctbx:</span> <span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'six'</span></code></strong></p>
+<p>Olex2 was started from a shell with a Python virtual environment activated, such as the one
+formfactory is installed in. The Python built into Olex2 then uses the packages of that
+environment in place of its own. Start Olex2 from a shell without the environment (run
+<code class="docutils literal notranslate"><span class="pre">deactivate</span></code> first) or from the desktop menu. The console script of <a class="reference internal" href="../tutorials/alanine-olex2.html"><span class="doc">L-alanine in Olex2</span></a>
+leaves virtual environments out of the path it gives <code class="docutils literal notranslate"><span class="pre">olex2c</span></code>.</p>
+</section>
+<section id="when-shelxl-stops">
+<h2>When SHELXL stops<a class="headerlink" href="#when-shelxl-stops" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>SHELXL stops on an instruction line longer than 80 characters. Shorten the line.</p></li>
+<li><p>On a protein, SHELXL can stop with <code class="docutils literal notranslate"><span class="pre">**</span> <span class="pre">ARRAYS</span> <span class="pre">TOO</span> <span class="pre">SMALL</span> <span class="pre">-</span> <span class="pre">INCREASE</span> <span class="pre">-b</span> <span class="pre">**</span></code>. With <code class="docutils literal notranslate"><span class="pre">--rounds</span></code>, <code class="docutils literal notranslate"><span class="pre">formfactory-shelxl</span></code> repeats that run once with a <code class="docutils literal notranslate"><span class="pre">-b</span></code> 10 % above the parameter count SHELXL prints, and stops with an error if it runs out again. Without <code class="docutils literal notranslate"><span class="pre">--rounds</span></code>, give a larger <code class="docutils literal notranslate"><span class="pre">-b</span></code> on the command line (<a class="reference internal" href="shelxl.html"><span class="doc">SHELXL</span></a>).</p></li>
+</ul>
+<section id="bad-afix">
+<span id="-bad-afix"></span><h3><code class="docutils literal notranslate"><span class="pre">**</span> <span class="pre">BAD</span> <span class="pre">AFIX</span></code><a class="headerlink" href="#bad-afix" title="Link to this heading">¶</a></h3>
+<p>SHELXL rebuilds the connectivity from the current coordinates at every run. As the atoms move between rounds, an atom can come within bonding distance (the sum of the two covalent radii plus 0.5 Å) of the parent of a riding-hydrogen (<code class="docutils literal notranslate"><span class="pre">AFIX</span></code>) group. The parent then has more bonded neighbours than the group allows; with <code class="docutils literal notranslate"><span class="pre">AFIX</span> <span class="pre">23</span></code>, for example, it must have exactly two. SHELXL then stops with:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>** BAD AFIX 23 CONNECTIVITY OR PART NUMBERS: CB_294^b BONDS TO CG_294^b CA_294 NH1_294^b
+</pre></div>
+</div>
+<p>The message names the group and the atoms SHELXL bonded. To go on:</p>
+<ol class="arabic simple">
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">FREE</span></code> card for each pair of atoms that SHELXL bonded wrongly (here <code class="docutils literal notranslate"><span class="pre">FREE</span> <span class="pre">CB_294^b</span> <span class="pre">NH1_294^b</span></code>), anywhere between <code class="docutils literal notranslate"><span class="pre">UNIT</span></code> and <code class="docutils literal notranslate"><span class="pre">HKLF</span></code>.</p></li>
+<li><p>Run again.</p></li>
+</ol>
+<p>A spurious bond usually comes with a distorted geometry, so check the atoms named before going on. <code class="docutils literal notranslate"><span class="pre">BIND</span></code> adds a bond, and <code class="docutils literal notranslate"><span class="pre">CONN</span></code> sets the bonding radius and the largest number of bonds of an atom. formfactory does not edit the model, so these cards are added by hand.</p>
+</section>
+</section>
+<section id="when-the-refinement-does-not-converge">
+<h2>When the refinement does not converge<a class="headerlink" href="#when-the-refinement-does-not-converge" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">converged</span></code></strong> — In ShelXle, load the results and press F2 again.
+In a terminal, allow more <code class="docutils literal notranslate"><span class="pre">--rounds</span></code> (<a class="reference internal" href="shelxle.html"><span class="doc">ShelXle</span></a>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">converged</span> <span class="pre">in</span> <span class="pre">N</span> <span class="pre">rounds</span></code></strong> — Compare the recent <span class="math notranslate nohighlight">\(R_1\)</span> values. Waters and
+hydrogens can keep moving after <span class="math notranslate nohighlight">\(R_1\)</span> levels off. To continue, copy <code class="docutils literal notranslate"><span class="pre">NAME.res</span></code>
+to <code class="docutils literal notranslate"><span class="pre">NAME.ins</span></code> and repeat the command (<a class="reference internal" href="shelxl.html"><span class="doc">SHELXL</span></a>).</p></li>
+<li><p><strong>Hydrogens alternate between two positions</strong> — Try <code class="docutils literal notranslate"><span class="pre">damping:</span> <span class="pre">0.5</span></code> in
+<code class="docutils literal notranslate"><span class="pre">NAME.formfactory.yaml</span></code> (<a class="reference internal" href="../reference/settings.html"><span class="doc">Settings</span></a>).</p></li>
+</ul>
+</section>
+<section id="warnings-about-the-model-s-domain">
+<span id="warnings-about-the-models-domain"></span><h2>Warnings about the model's domain<a class="headerlink" href="#warnings-about-the-model-s-domain" title="Link to this heading">¶</a></h2>
+<p>These warnings flag potential problems with the input or the density prediction. See <a class="reference internal" href="validity.html"><span class="doc">Where the model applies</span></a> for tested structures and model limitations.</p>
+<section id="open-shell-elements-in-a-cell">
+<h3>Open-shell elements in a cell<a class="headerlink" href="#open-shell-elements-in-a-cell" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>the cell holds Fe; it is predicted as one system of charge 0 and the lowest spin its electron count allows, which an open-shell or charged centre is not. For such centres set unit=molecule, or fragment= for each centre, with charge and multiplicity in NAME.formfactory.yaml
+</pre></div>
+</div>
+<p>When the molecules of the asymmetric unit differ in formula (solvent, counter-ions, a protein with its waters), the last sentence reads instead:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>For such centres set fragment= with each centre's charge and multiplicity in NAME.formfactory.yaml
+</pre></div>
+</div>
+<p>The elements named are those of the structure among Sc to Cu, Y to Ag, La to Au and Ac to Lr, except zinc, cadmium and mercury, whose usual ions are closed-shell. The warning does not appear with <code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code>, nor for a metal atom inside a <code class="docutils literal notranslate"><span class="pre">fragment</span></code>.</p>
+<ul class="simple">
+<li><p>For open-shell or charged complexes, predict each centre in its own charge and spin state, as described in <a class="reference internal" href="validity.html#open-shell-metals"><span class="std std-ref">Open-shell metals</span></a>.</p></li>
+<li><p>For a closed-shell complex, ignore the warning.</p></li>
+</ul>
+</section>
+<section id="scattering-factors-of-the-other-radiation">
+<h3>Scattering factors of the other radiation<a class="headerlink" href="#scattering-factors-of-the-other-radiation" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>the SFAC card of C looks like an electron scattering factor (f = … at s = 0.3 Å⁻¹, against … for an X-ray one) but the radiation is xray
+</pre></div>
+</div>
+<p>The coefficients on an explicit <code class="docutils literal notranslate"><span class="pre">SFAC</span></code> card fit the other radiation better than the one in use, judged at <span class="math notranslate nohighlight">\(s = 0.3\)</span> Å<span class="math notranslate nohighlight">\(^{-1}\)</span>. Either the coefficients or the radiation is wrong. Correct the <code class="docutils literal notranslate"><span class="pre">SFAC</span></code> card, or set <code class="docutils literal notranslate"><span class="pre">radiation</span></code> in <code class="docutils literal notranslate"><span class="pre">NAME.formfactory.yaml</span></code> (<a class="reference internal" href="electron.html"><span class="doc">Electron diffraction</span></a>).</p>
+</section>
+<section id="charged-cell-with-electrons">
+<h3>Charged cell with electrons<a class="headerlink" href="#charged-cell-with-electrons" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>the charge of the cell is not zero (+1 per asymmetric unit); the electron form factors of a charged cell diverge as 1/s^2 at low angle
+</pre></div>
+</div>
+<p>With electron radiation, the charges of the molecules (<code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code>) or of the fragments add up to a net charge of the cell. The electron form factors, obtained from the X-ray ones by the Mott–Bethe formula, diverge at low angle for a charged cell. Check the <code class="docutils literal notranslate"><span class="pre">charge</span></code> and <code class="docutils literal notranslate"><span class="pre">fragment</span></code> settings.</p>
+</section>
+<section id="electron-count-of-the-prediction">
+<h3>Electron count of the prediction<a class="headerlink" href="#electron-count-of-the-prediction" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>system 0 (Fe8H20N4O8, charge +0): predicted density is off by +5.000 e (threshold 0.96 e), projected anyway; check the formula and the hydrogens, and with unit=molecule the charge and multiplicity.
+</pre></div>
+</div>
+<p>formfactory corrects the electron count and continues. It warns if the correction
+exceeds the larger of 0.5 e and 0.3 % of the expected count.</p>
+<p>Check for missing hydrogens, an incorrect charge or, with <code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code>, an incorrect
+multiplicity. Correct the model or settings and rerun.</p>
+</section>
+<section id="element-outside-the-model">
+<h3>Element outside the model<a class="headerlink" href="#element-outside-the-model" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>the density model was not trained on Po; it covers H to Bi
+</pre></div>
+</div>
+<p>No form factors are written, and no setting changes this. The page on where the model applies lists the elements (<a class="reference internal" href="validity.html"><span class="doc">Where the model applies</span></a>).</p>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../code/architecture.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Architecture</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../faq.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Frequently asked questions</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Paolo Pegolo
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Troubleshooting</a><ul>
+<li><a class="reference internal" href="#setup-and-model-problems">Setup and model problems</a></li>
+<li><a class="reference internal" href="#input-errors">Input errors</a><ul>
+<li><a class="reference internal" href="#files-and-instructions">Files and instructions</a></li>
+<li><a class="reference internal" href="#structure-settings">Structure settings</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#olex2-tables">Olex2 tables</a></li>
+<li><a class="reference internal" href="#when-shelxl-stops">When SHELXL stops</a><ul>
+<li><a class="reference internal" href="#bad-afix"><code class="docutils literal notranslate"><span class="pre">**</span> <span class="pre">BAD</span> <span class="pre">AFIX</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#when-the-refinement-does-not-converge">When the refinement does not converge</a></li>
+<li><a class="reference internal" href="#warnings-about-the-model-s-domain">Warnings about the model's domain</a><ul>
+<li><a class="reference internal" href="#open-shell-elements-in-a-cell">Open-shell elements in a cell</a></li>
+<li><a class="reference internal" href="#scattering-factors-of-the-other-radiation">Scattering factors of the other radiation</a></li>
+<li><a class="reference internal" href="#charged-cell-with-electrons">Charged cell with electrons</a></li>
+<li><a class="reference internal" href="#electron-count-of-the-prediction">Electron count of the prediction</a></li>
+<li><a class="reference internal" href="#element-outside-the-model">Element outside the model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/maps3d.js?v=ea890104"></script>
+    </body>
+</html>

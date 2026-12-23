@@ -1,0 +1,661 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Deposition" href="deposition.html"><link rel="prev" title="Electron diffraction" href="electron.html">
+        <link rel="prefetch" href="../_static/logo-name-light.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-name-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon-light.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Where the model applies - formfactory 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_argparse_cli.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8e22a3f9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">formfactory 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo-name-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-name-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Refinement tutorials</a><input aria-label="Toggle navigation of Refinement tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-shelxl.html">L-alanine in SHELXL and ShelXle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-olex2.html">L-alanine in Olex2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/pdb-3ui4.html">A protein from the PDB: 3UI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-ed.html">Kinematical electron diffraction: glycine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-dynamical.html">Dynamical electron diffraction: glycine</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Python examples</a><input aria-label="Toggle navigation of Python examples" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_form_factors.html">Atomic form factors: IAM and ML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_deformation_density.html">Deformation density of L-alanine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_tables.html">Writing and reading the tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_electron_form_factors.html">Electron form factors from X-ray form factors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_refinement.html">Refining L-alanine with spherical and ML form factors</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Refinement guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="shelxle.html">ShelXle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shelxl.html">SHELXL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="olex2.html">Olex2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electron.html">Electron diffraction</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Where the model applies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deposition.html">Deposition</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Experimental engine</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="engine.html">Refinement engine</a><input aria-label="Toggle navigation of Refinement engine" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="engine/input.html">Engine input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="engine/outputs.html">Engine outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dynamical.html">Dynamical electron diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clusters.html">Clusters and several GPUs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/overview.html">From a structure to a form-factor table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/conventions.html">Mathematical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/density.html">The predicted density</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/form-factors.html">Atomic form factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/structure-factors.html">Structure factors and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/refinement.html">Refinement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/dynamical.html">Dynamical diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/engine-cli.html">Engine command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/combinations.html">Combinations of options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/tables.html">Table formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/environment.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/python.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/data-flow.html">Data flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/modules.html">Module map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/recipes.html">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/conventions.html">Coding conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/testing.html">Tests and golden data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/development.html">Checks and builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits and data</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/blob/main/docs/src/guides/validity.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/edit/main/docs/src/guides/validity.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="where-the-model-applies">
+<h1>Where the model applies<a class="headerlink" href="#where-the-model-applies" title="Link to this heading">¶</a></h1>
+<p>Most structures work with the default cell prediction. Check the <a class="reference internal" href="#open-shell-metals"><span class="std std-ref">spin state of open-shell metals</span></a>
+and the charge of isolated species before refining.</p>
+<ul class="simple">
+<li><p>If all molecules share a formula, charge and spin state, you can set <code class="docutils literal notranslate"><span class="pre">unit:</span> <span class="pre">molecule</span></code>,
+<code class="docutils literal notranslate"><span class="pre">charge</span></code> and <code class="docutils literal notranslate"><span class="pre">multiplicity</span></code> in <code class="docutils literal notranslate"><span class="pre">NAME.formfactory.yaml</span></code>. Check the symmetry and disorder
+restrictions below first.</p></li>
+<li><p>For a single centre in a larger structure, use a <a class="reference internal" href="../reference/settings.html#fragment-setting"><span class="std std-ref">fragment</span></a>.</p></li>
+</ul>
+<section id="what-the-model-is-trained-on">
+<h2>What the model is trained on<a class="headerlink" href="#what-the-model-is-trained-on" title="Link to this heading">¶</a></h2>
+<p>The density model was trained on the densities of about 4 million isolated molecules of the OMol25
+data set [<a class="reference internal" href="../formulations/references.html#ref-omol25"><span class="std std-ref">16</span></a>]. The reference densities were computed at the
+<span class="math notranslate nohighlight">\(\omega\)</span>B97M-V/def2-TZVPD level and fitted on the <code class="docutils literal notranslate"><span class="pre">def2-universal-jfit</span></code> basis; the accompanying paper
+describes the training. The training set consists of isolated molecules with charges from −10 to +10 and spin
+multiplicities from 1 to 11.</p>
+<p>How the crystal is presented to the model depends on the <code class="docutils literal notranslate"><span class="pre">unit</span></code> setting.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">unit=cell</span></code> (default) treats the whole cell as a neutral periodic system with the
+lowest multiplicity allowed by the electron count. This includes polarisation by
+neighbouring molecules.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code> treats each molecule in isolation with the same <code class="docutils literal notranslate"><span class="pre">charge</span></code> and
+<code class="docutils literal notranslate"><span class="pre">multiplicity</span></code> (<a class="reference internal" href="../reference/settings.html"><span class="doc">Settings</span></a>). Both values must be consistent with
+each molecule's electron count. Use <code class="docutils literal notranslate"><span class="pre">unit=cell</span></code> for disorder, molecules on special
+positions or molecules built from symmetry-equivalent parts.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">unit=cell</span></code> the multiplicity comes from the parity of the electron count: 1 for an even count
+and 2 for an odd one. The spin state of a metal is not read from the structure. An open-shell metal
+centre (Fe, Gd) is therefore treated as closed-shell unless the multiplicity is given with
+<code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code> or a <code class="docutils literal notranslate"><span class="pre">fragment</span></code>, as described under <a class="reference internal" href="#open-shell-metals"><span class="std std-ref">Open-shell metals</span></a>.</p>
+</div>
+<p>formfactory adjusts the predicted density to match the formula's electron count.
+A <a class="reference internal" href="#validity-warnings"><span class="std std-ref">large correction</span></a> warrants checking the charge and looking
+for missing hydrogens.</p>
+</section>
+<section id="supported-elements">
+<h2>Supported elements<a class="headerlink" href="#supported-elements" title="Link to this heading">¶</a></h2>
+<p>The model accepts the 83 elements from H to Bi, for X-ray and electron form factors. These are the
+elements of the OMol25 training set (the basis sets would reach Rn). Polonium and heavier elements,
+including the actinides, stop the run with an error naming them (<a class="reference internal" href="#validity-warnings"><span class="std std-ref">Warnings about the model's domain</span></a>).</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Period</p></th>
+<th class="head"><p>Elements</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>H, He</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Li, Be, B, C, N, O, F, Ne</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Na, Mg, Al, Si, P, S, Cl, Ar</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>K, Ca, Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn, Ga, Ge, As, Se, Br, Kr</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Rb, Sr, Y, Zr, Nb, Mo, Tc, Ru, Rh, Pd, Ag, Cd, In, Sn, Sb, Te, I, Xe</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Cs, Ba, La, Ce, Pr, Nd, Pm, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu, Hf, Ta, W, Re, Os, Ir, Pt, Au, Hg, Tl, Pb, Bi</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Elements before Rb are all-electron. From Rb on, the training calculations use an effective core
+potential, so the predicted density holds only the valence electrons. formfactory adds the core back
+as a spherical form factor, and the term then counts every electron.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">How the core form factor is built</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p>For X-rays, the core is the tabulated all-electron atom minus the valence-only free atom.</p></li>
+<li><p>For electrons, the core is built from the core orbitals of an all-electron scalar-relativistic
+atom, which hold exactly the core electrons. This matters because the Mott–Bethe formula divides
+any missing charge by <span class="math notranslate nohighlight">\(s^2\)</span>.</p></li>
+</ul>
+</div>
+</details></section>
+<section id="what-has-been-tested">
+<h2>What has been tested<a class="headerlink" href="#what-has-been-tested" title="Link to this heading">¶</a></h2>
+<p>The tests below are those of the accompanying paper. They were run with the density model and the
+same settings for every structure. The table gives the outcome of each; the paper gives the numbers.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data</p></th>
+<th class="head"><p>Result with the ML form factors</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>X-ray, charge-density structures of small molecules at low temperature</p></td>
+<td><p><span class="math notranslate nohighlight">\(R_1\)</span> lower than with the IAM, with riding or free hydrogens, and lower than with MATTS for most structures. Freely refined X–H distances closer to neutron values than with the IAM or MATTS</p></td>
+</tr>
+<tr class="row-odd"><td><p>X-ray, structures of the Crystallography Open Database (low temperature, closed-shell)</p></td>
+<td><p><span class="math notranslate nohighlight">\(R_1\)</span> lower than with the IAM for nearly all of them; the change is smaller for structures with metals or other inorganic parts, where heavy atoms dominate the scattering</p></td>
+</tr>
+<tr class="row-even"><td><p>X-ray, proteins with data to 0.8 Å or better</p></td>
+<td><p><span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> lower than with the IAM for most entries, by a small amount. In crambin, the IAM shortening of X–H bonds disappears</p></td>
+</tr>
+<tr class="row-odd"><td><p>Electrons, kinematical, 3D ED data sets</p></td>
+<td><p><span class="math notranslate nohighlight">\(R_1\)</span> lower than with the IAM in all, close to MATTS</p></td>
+</tr>
+<tr class="row-even"><td><p>Electrons, dynamical, five 3D ED data sets (L-tyrosine, α-glycine, limaspermidine, quartz, albite)</p></td>
+<td><p><span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> lowest with ML in four of the five</p></td>
+</tr>
+<tr class="row-odd"><td><p>Minerals (quartz, albite)</p></td>
+<td><p><span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> lower than with the IAM (for quartz within the scatter between folds); on clusters cut from them, ML charges close to DFT</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="where-the-improvements-are-limited">
+<h3>Where the improvements are limited<a class="headerlink" href="#where-the-improvements-are-limited" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>In protein microED with the kinematical model (proteinase K, 7SKX; crambin, 9PIS), <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span>
+is not lower than with the IAM.</p></li>
+<li><p>Hydrogen positions in electron diffraction do not improve consistently. X–H bonds are shorter with
+every aspherical table: closer to neutron values in L-tyrosine, and too short in α-glycine.</p></li>
+<li><p>The largest improvements in electron diffraction were for zwitterions. For neutral
+limaspermidine, the difference between ML and IAM was within the variation between folds.</p></li>
+<li><p>In the COD set, ML gave a higher <span class="math notranslate nohighlight">\(R_1\)</span> for some structures, mostly those the IAM fits poorly.
+Structures with metals are over-represented among them.</p></li>
+</ul>
+<p>Protein <span class="math notranslate nohighlight">\(R_1\)</span> improves only a little, so the paper also uses hydrogen positions and the rigid-bond
+test to judge the protein refinements.</p>
+<p>Of the four molecules compared with DFT in the paper, only L-alanine has geometries close to the
+crystal in the training data. All four agree with DFT at the model's reference level. Quartz and
+albite have few analogues in molecular data.</p>
+</section>
+</section>
+<section id="open-shell-metals">
+<span id="id1"></span><h2>Open-shell metals<a class="headerlink" href="#open-shell-metals" title="Link to this heading">¶</a></h2>
+<p>A cell prediction uses one spin multiplicity, so it cannot assign different
+local spins to several metal centres. There are two ways around this.</p>
+<p>For molecules of one formula, predict each molecule in its own spin state: set <code class="docutils literal notranslate"><span class="pre">unit:</span> <span class="pre">molecule</span></code>,
+<code class="docutils literal notranslate"><span class="pre">charge</span></code> and <code class="docutils literal notranslate"><span class="pre">multiplicity</span></code> in <code class="docutils literal notranslate"><span class="pre">NAME.formfactory.yaml</span></code> (<a class="reference internal" href="../reference/settings.html"><span class="doc">Settings</span></a>). Charge and
+multiplicity apply to every molecule. Use a fragment for mixtures of different species, including solvates, salts and
+metalloproteins with waters.</p>
+<p>In those cases, or for one centre among several, set a <code class="docutils literal notranslate"><span class="pre">fragment</span></code> (see <a class="reference internal" href="../reference/settings.html#fragment-setting"><span class="std std-ref">A fragment with its own charge and spin</span></a> for
+the syntax). The metal and its surrounding atoms are then predicted alone as one molecule, with the
+charge and multiplicity you give and with hydrogen caps on the cut bonds. The rest of the cell keeps
+the cell prediction. For example, for the cysteine-bound iron of an oxidised rubredoxin, the fragment
+of <code class="docutils literal notranslate"><span class="pre">FE_54~2</span></code> with charge −1 and multiplicity 6 is [Fe(SCH₃)₄]⁻ with high-spin iron(III).</p>
+<p>Both settings were tested with the density model and refined with the engine:</p>
+<ul class="simple">
+<li><p>For Fe(acac)₃ (X-ray), <span class="math notranslate nohighlight">\(R_1\)</span> falls from 2.10 % with <code class="docutils literal notranslate"><span class="pre">unit=cell</span></code> to 1.95 % with <code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code> at
+multiplicity 6. A fragment of the whole molecule gives the same form factors, while a fragment of
+the iron and its six oxygen atoms recovers only part of the gain.</p></li>
+<li><p>For rubredoxin 1YK4 (0.69 Å), the variants differ by less than the scatter between restarts of one
+refinement, so the spin state cannot be told from these data.</p></li>
+</ul>
+</section>
+<section id="charged-species">
+<h2>Charged species<a class="headerlink" href="#charged-species" title="Link to this heading">¶</a></h2>
+<p>Salts and zwitterions are covered. The cell is neutral as a whole, and the ED data sets include
+zwitterionic amino acids. With <code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code>, one <code class="docutils literal notranslate"><span class="pre">charge</span></code> and one <code class="docutils literal notranslate"><span class="pre">multiplicity</span></code> apply to every
+molecule.</p>
+<p>Some structures have a charge that could sit on one of several sites more than 6 Å apart, such as
+redox-active or charge-ambiguous centres. Nothing in the input states which site carries it, and the
+form factors are then less certain.</p>
+</section>
+<section id="waters-without-hydrogens">
+<h2>Waters without hydrogens<a class="headerlink" href="#waters-without-hydrogens" title="Link to this heading">¶</a></h2>
+<p>Deposited protein structures often include only the oxygen of each water molecule.
+formfactory identifies water oxygens by the absence of a neighbour within the sum
+of the covalent radii plus 0.4 Å. This excludes oxide and aqua oxygens bonded to metals.</p>
+<p>How these oxygens are treated depends on <code class="docutils literal notranslate"><span class="pre">unit</span></code>:</p>
+<ul class="simple">
+<li><p>With <code class="docutils literal notranslate"><span class="pre">unit=cell</span></code>, the default, such an oxygen is left out of the prediction, where it would draw
+electrons from its neighbours. It scatters as the spherical oxygen of the IAM table, so its
+aspherical term is zero. This is how the hydrogen-less waters of crambin were treated in the paper.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code>, it is predicted alone as a neutral oxygen atom (the density formulation,
+<a class="reference internal" href="../formulations/density.html"><span class="doc">The predicted density</span></a>, gives the details).</p></li>
+</ul>
+<p>To predict them as waters, add the hydrogens in a model-building tool. The number of such waters is
+logged at info level and recorded as <code class="docutils literal notranslate"><span class="pre">spherical_waters</span></code> in <code class="docutils literal notranslate"><span class="pre">NAME.fab.json</span></code>.</p>
+</section>
+<section id="disorder">
+<h2>Disorder<a class="headerlink" href="#disorder" title="Link to this heading">¶</a></h2>
+<p>A disordered structure cannot be predicted as one cell, because the alternative positions overlap.
+formfactory therefore splits it into configurations:</p>
+<ol class="arabic simple">
+<li><p>Two <code class="docutils literal notranslate"><span class="pre">PART</span></code>s conflict when any of their atoms are closer than the sum of their covalent radii plus
+0.4 Å.</p></li>
+<li><p>A configuration is a largest set of <code class="docutils literal notranslate"><span class="pre">PART</span></code>s without a conflict, together with <code class="docutils literal notranslate"><span class="pre">PART</span> <span class="pre">0</span></code>. The
+configurations are built in increasing <code class="docutils literal notranslate"><span class="pre">PART</span></code> order and cover every <code class="docutils literal notranslate"><span class="pre">PART</span></code>.</p></li>
+<li><p>The cell of each configuration is predicted.</p></li>
+<li><p>Every atom takes its form factor from the first configuration that contains it.</p></li>
+</ol>
+<p>A negative <code class="docutils literal notranslate"><span class="pre">PART</span></code> marks a group disordered about a symmetry element, such as a toluene on an
+inversion centre or a proton split across a symmetric O–H···O bond. In the cell of a configuration,
+such a group keeps its own position, and a symmetry image that overlaps it is left out as its
+alternate position. Images that do not overlap the group stay in the cell, so a negative <code class="docutils literal notranslate"><span class="pre">PART</span></code> that
+only suppresses bonds changes nothing. The structure factor still sums every image with the form
+factor of the group.</p>
+</section>
+<section id="validity-warnings">
+<span id="warnings-about-the-model-s-domain"></span><span id="warnings-about-the-models-domain"></span><h2>Warnings about the model's domain<a class="headerlink" href="#validity-warnings" title="Link to this heading">¶</a></h2>
+<p>Five one-line messages concern the model's domain. They are printed after <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">fab:</span></code>,
+<code class="docutils literal notranslate"><span class="pre">formfactory-shelxl:</span></code> or <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">tsc:</span></code>, and the first four are kept with the result.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message begins</p></th>
+<th class="head"><p>Appears when</p></th>
+<th class="head"><p>Kept in</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">cell</span> <span class="pre">holds</span> <span class="pre">…</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">unit=cell</span></code> and a transition metal, lanthanide or actinide is present</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NAME.fab.json</span></code> under <code class="docutils literal notranslate"><span class="pre">&quot;warnings&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">fab</span></code>, <code class="docutils literal notranslate"><span class="pre">formfactory-shelxl</span></code>); printed only by <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">tsc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">SFAC</span> <span class="pre">card</span> <span class="pre">of</span> <span class="pre">…</span> <span class="pre">looks</span> <span class="pre">like</span> <span class="pre">an</span> <span class="pre">…</span></code></p></td>
+<td><p>an explicit <code class="docutils literal notranslate"><span class="pre">SFAC</span></code> card gives the scattering factor of the other radiation (X-ray against electron), judged at <span class="math notranslate nohighlight">\(s = 0.3\)</span> Å<span class="math notranslate nohighlight">\(^{-1}\)</span></p></td>
+<td><p>the same places</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">charge</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">cell</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">zero</span> <span class="pre">…</span></code></p></td>
+<td><p>electron radiation and a net charge of the molecules (<code class="docutils literal notranslate"><span class="pre">unit=molecule</span></code>) or fragments, whose Mott–Bethe form factors diverge as <span class="math notranslate nohighlight">\(1/s^2\)</span> at low angle</p></td>
+<td><p>the same places</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system</span> <span class="pre">…:</span> <span class="pre">predicted</span> <span class="pre">density</span> <span class="pre">is</span> <span class="pre">off</span> <span class="pre">by</span> <span class="pre">…</span></code></p></td>
+<td><p>the electron count of the prediction is far from that of the formula</p></td>
+<td><p>the same places</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">density</span> <span class="pre">model</span> <span class="pre">was</span> <span class="pre">not</span> <span class="pre">trained</span> <span class="pre">on</span> <span class="pre">…</span></code></p></td>
+<td><p>an element lies outside H to Bi</p></td>
+<td><p>nowhere: the run stops</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>See <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a> for suggested fixes and <a class="reference internal" href="deposition.html"><span class="doc">Deposition</span></a> for reporting a refinement.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="deposition.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Deposition</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="electron.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Electron diffraction</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Paolo Pegolo
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Where the model applies</a><ul>
+<li><a class="reference internal" href="#what-the-model-is-trained-on">What the model is trained on</a></li>
+<li><a class="reference internal" href="#supported-elements">Supported elements</a></li>
+<li><a class="reference internal" href="#what-has-been-tested">What has been tested</a><ul>
+<li><a class="reference internal" href="#where-the-improvements-are-limited">Where the improvements are limited</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#open-shell-metals">Open-shell metals</a></li>
+<li><a class="reference internal" href="#charged-species">Charged species</a></li>
+<li><a class="reference internal" href="#waters-without-hydrogens">Waters without hydrogens</a></li>
+<li><a class="reference internal" href="#disorder">Disorder</a></li>
+<li><a class="reference internal" href="#validity-warnings">Warnings about the model's domain</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/maps3d.js?v=ea890104"></script>
+    </body>
+</html>

@@ -1,0 +1,678 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Kinematical electron diffraction: glycine" href="glycine-ed.html"><link rel="prev" title="L-alanine in Olex2" href="alanine-olex2.html">
+        <link rel="prefetch" href="../_static/logo-name-light.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-name-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon-light.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>A protein from the PDB: 3UI4 - formfactory 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_argparse_cli.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8e22a3f9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">formfactory 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo-name-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-name-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Refinement tutorials</a><input aria-label="Toggle navigation of Refinement tutorials" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="alanine-shelxl.html">L-alanine in SHELXL and ShelXle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="alanine-olex2.html">L-alanine in Olex2</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">A protein from the PDB: 3UI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glycine-ed.html">Kinematical electron diffraction: glycine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glycine-dynamical.html">Dynamical electron diffraction: glycine</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Python examples</a><input aria-label="Toggle navigation of Python examples" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_form_factors.html">Atomic form factors: IAM and ML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_deformation_density.html">Deformation density of L-alanine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_tables.html">Writing and reading the tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_electron_form_factors.html">Electron form factors from X-ray form factors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_refinement.html">Refining L-alanine with spherical and ML form factors</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Refinement guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxle.html">ShelXle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxl.html">SHELXL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/olex2.html">Olex2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/electron.html">Electron diffraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/validity.html">Where the model applies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/deposition.html">Deposition</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Experimental engine</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/engine.html">Refinement engine</a><input aria-label="Toggle navigation of Refinement engine" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/input.html">Engine input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/outputs.html">Engine outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/dynamical.html">Dynamical electron diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/clusters.html">Clusters and several GPUs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/overview.html">From a structure to a form-factor table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/conventions.html">Mathematical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/density.html">The predicted density</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/form-factors.html">Atomic form factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/structure-factors.html">Structure factors and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/refinement.html">Refinement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/dynamical.html">Dynamical diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/engine-cli.html">Engine command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/combinations.html">Combinations of options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/tables.html">Table formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/environment.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/python.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/data-flow.html">Data flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/modules.html">Module map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/recipes.html">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/conventions.html">Coding conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/testing.html">Tests and golden data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/development.html">Checks and builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits and data</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/blob/main/docs/src/tutorials/pdb-3ui4.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/edit/main/docs/src/tutorials/pdb-3ui4.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="a-protein-from-the-pdb-3ui4">
+<h1>A protein from the PDB: 3UI4<a class="headerlink" href="#a-protein-from-the-pdb-3ui4" title="Link to this heading">¶</a></h1>
+<p>Does the aspherical scattering model improve the fit to held-out reflections for human
+parvulin 14 (PDB 3UI4)? We refine a model of this 0.8 Å X-ray data set with spherical
+and machine-learned (ML) form factors and compare <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> within each
+program. The supplied model has 2120 atoms, including riding hydrogens and solvent.</p>
+<p>Allow about 20 minutes for the four reference refinements, plus time for
+three extra SHELXL runs if you match the cycle counts below. You'll need
+<a class="reference internal" href="../installation.html"><span class="doc">formfactory and the density model</span></a>, a 16 GB GPU for the engine's ML run,
+and the two <a class="reference internal" href="index.html#tutorial-data"><span class="std std-ref">3UI4 input files</span></a>. To also run the SHELXL comparison
+in Step 3, install and configure SHELXL and put <code class="docutils literal notranslate"><span class="pre">shelxl</span></code> on your shell's path.</p>
+<section id="preparing-the-files">
+<h2>Preparing the files<a class="headerlink" href="#preparing-the-files" title="Link to this heading">¶</a></h2>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>cp<span class="w"> </span>-r<span class="w"> </span>formfactory/docs/tutorials_data/pdb-3ui4<span class="w"> </span>3ui4
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>3ui4
+</pre></div>
+</div>
+<p>Use the supplied <code class="docutils literal notranslate"><span class="pre">m.ins</span></code> and <code class="docutils literal notranslate"><span class="pre">m.hkl</span></code> as they are for the engine runs. The reflection file
+contains 87 556 merged intensities, with batch number −1 on the 4391 reflections
+in the deposited test set. In <code class="docutils literal notranslate"><span class="pre">m.ins</span></code>, <code class="docutils literal notranslate"><span class="pre">L.S.</span> <span class="pre">10</span> <span class="pre">-1</span></code> tells SHELXL to exclude that batch.
+Both programs use it to calculate <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> [<a class="reference internal" href="../formulations/references.html#ref-brunger1992"><span class="std std-ref">39</span></a>].</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">How the model was prepared</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The <code class="docutils literal notranslate"><span class="pre">README.md</span></code> alongside the input files gives the source and licences.
+To convert another PDB model to SHELX format, see
+<a class="reference external" href="https://github.com/av-luebben/pdb2ins">PDB2INS</a> (Lübben and Sheldrick, <em>J. Appl. Cryst.</em> 52, 669, 2019).</p>
+<p class="sd-card-text">The deposited structure lacked hydrogens. We used the CCP4 monomer library to add
+957 riding hydrogens at internuclear distances (<a class="reference internal" href="../concepts.html"><span class="doc">Concepts</span></a>).
+Each <code class="docutils literal notranslate"><span class="pre">AFIX</span> <span class="pre">3</span></code> group follows the parent atom, with <span class="math notranslate nohighlight">\(U_\mathrm{iso}\)</span> set to 1.2 times
+the parent's equivalent displacement parameter.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CA 4 -0.102811 0.436933 -0.296492 11.00000 0.30620 0.29510 =
+    0.29910 0.16430 0.02910 -0.04560
+AFIX 3
+HA3 5 -0.089798 0.424286 -0.311967 11.00000 -1.20000
+HA2 5 -0.114972 0.456288 -0.305001 11.00000 -1.20000
+AFIX 0
+</pre></div>
+</div>
+<p class="sd-card-text">We used the library targets for 809 <code class="docutils literal notranslate"><span class="pre">DFIX</span></code> and 1082 <code class="docutils literal notranslate"><span class="pre">DANG</span></code> restraints.
+<code class="docutils literal notranslate"><span class="pre">RIGU</span></code> restrains relative displacements of bonded atoms. Each water oxygen has
+one isotropic displacement parameter. Without explicit water hydrogens, these
+oxygens scatter as spherical atoms.</p>
+<p class="sd-card-text">The synchrotron wavelength was 0.8 Å. At this wavelength SHELXL would use the
+anomalous scattering corrections for Mo radiation (0.71 Å). To supply the correct
+values, we added <code class="docutils literal notranslate"><span class="pre">DISP</span></code> cards. For sulfur, <span class="math notranslate nohighlight">\(f'=0.1505\)</span> and <span class="math notranslate nohighlight">\(f''=0.1570\)</span> at 0.8 Å,
+compared with 0.1246 and 0.1234 for Mo.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DISP $S 0.1505 0.1570 0
+</pre></div>
+</div>
+<p class="sd-card-text">In the supplied model, the water oxygens are already fixed at their deposited
+positions. The coordinates carry a SHELX offset of 10 to mark them as fixed.
+For example, the deposited coordinate <span class="math notranslate nohighlight">\(x=-0.374556\)</span> appears as <code class="docutils literal notranslate"><span class="pre">9.625444</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RESI HOH 301
+PART 0
+O 2 9.625444 9.890602 10.082873 11.00000 0.06016
+</pre></div>
+</div>
+<p class="sd-card-text">Both programs refine the water displacement parameters. All occupancies remain
+fixed (<code class="docutils literal notranslate"><span class="pre">11.00000</span></code> means full occupancy), at their deposited values except for
+Lys 57 (below).</p>
+<p class="sd-card-text">Fixing the water coordinates prevents shifts between two partially occupied sites
+during engine refinement, which has no water restraints. For a SHELXL-only refinement,
+consider refining water positions and restraining or fixing poorly resolved sites
+(<a class="reference internal" href="../guides/engine/input.html"><span class="doc">Engine input</span></a>).</p>
+<p class="sd-card-text">Two changes depart from the deposited model. The minor conformation of Lys 57
+(occupancy 0.04) has no density in the <span class="math notranslate nohighlight">\(2F_o - F_c\)</span> map at its terminal nitrogen,
+so we removed it and set the major conformation to full occupancy. The minor
+conformation of Pro −3 (occupancy 0.13) has weak density. We kept it, with isotropic
+displacement parameters for its four heavy atoms, because the data cannot determine
+anisotropic tensors at that occupancy. With the deposited model, both minor
+conformations gave non-positive-definite displacement tensors in every refinement.</p>
+</div>
+</details></section>
+<section id="step-1-a-reference-refinement-with-spherical-atoms">
+<h2>Step 1: a reference refinement with spherical atoms<a class="headerlink" href="#step-1-a-reference-refinement-with-spherical-atoms" title="Link to this heading">¶</a></h2>
+<p>Run the <a class="reference internal" href="../guides/engine.html"><span class="doc">kinematical engine</span></a> with spherical form factors
+(<code class="docutils literal notranslate"><span class="pre">--ff</span> <span class="pre">iam</span></code>) to establish a baseline.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>formfactory<span class="w"> </span>refine<span class="w"> </span>kinematical<span class="w"> </span>m.ins<span class="w"> </span>m.hkl<span class="w"> </span>runs/iam<span class="w"> </span>--ff<span class="w"> </span>iam<span class="w"> </span>--solvent<span class="w"> </span>swat
+<span class="go">warning: formfactory refine kinematical is experimental: its commands and options may change; it is validated against SHELXL on the cases the documentation lists</span>
+<span class="go">free set (batch -1 of the .hkl): 4391 of 87556 reflections</span>
+<span class="go">2120 atoms, 87556 unique reflections, 2241 restraints</span>
+<span class="go">merge (engine): 87556 observations, R(int) n/a, R(sigma) 2.09 %</span>
+<span class="go">0 atoms on special positions; ADP restraints RIGU 0.004 0.004</span>
+<span class="go">start: R1 10.62 %, wR2 34.63 %</span>
+<span class="go">  disorder step: 2285 parameters, objective 2.454536e+05 -&gt; 2.441921e+05 (x1.0)</span>
+<span class="go">  cycle 1: R1 10.39 %, wR2 30.11 %, GooF 1.515, SWAT g 1.0000 U 3.179 (7.1 s)</span>
+<span class="go">...</span>
+<span class="go">  cycle 5: R1 10.26 %, wR2 30.10 %, GooF 1.502, SWAT g 1.0000 U 3.121 (10.7 s)</span>
+<span class="go">warning: cycle 5: 1 atoms at the U ceiling (2 Å^2), where the displacement parameters are held</span>
+<span class="go">no maps: the cell volume, 82863 Å^3, is above 20000 (--maps on writes them)</span>
+<span class="go">warning: SWAT g held at its upper bound, 1</span>
+<span class="go">standard uncertainties (8538 parameters, full matrix): 42 s</span>
+<span class="go">no geometry table: 2120 atoms, more than 2000</span>
+<span class="go">SWAT g 1.0000 U 3.121 (esd none, 0.2810)</span>
+<span class="go">free set: R1 11.03 %, wR2 36.06 %</span>
+<span class="go">final, with the weights updated after the last cycle: R1 10.26 %, wR2 30.21 %, GooF 1.501</span>
+<span class="go">...</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--solvent</span> <span class="pre">swat</span></code> adds SHELXL's model of the diffuse solvent, which scales <span class="math notranslate nohighlight">\(F_c\)</span> at low resolution by <span class="math notranslate nohighlight">\(1 - g\,e^{-8\pi^2 U \sin^2\theta/\lambda^2}\)</span> with two refined parameters <span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(U\)</span> (<a class="reference internal" href="../formulations/refinement.html"><span class="doc">Refinement</span></a>).</p>
+<p>Each <code class="docutils literal notranslate"><span class="pre">cycle</span></code> covers up to 40 L-BFGS iterations. The extra <code class="docutils literal notranslate"><span class="pre">disorder</span> <span class="pre">step</span></code> lines
+show Gauss–Newton updates for the 2285 parameters in alternate conformations.
+Their strong correlations slow down L-BFGS.</p>
+<p>Expect <span class="math notranslate nohighlight">\(R_1 = 10.26\)</span> % and <span class="math notranslate nohighlight">\(R_\mathrm{free} = 11.03\)</span> %. Check the limits reached
+in this fit.</p>
+<ul class="simple">
+<li><p>In the last two macrocycles, one atom reaches the upper bound on <span class="math notranslate nohighlight">\(U\)</span> (2 Å<span class="math notranslate nohighlight">\(^2\)</span>).</p></li>
+<li><p>The solvent parameter <span class="math notranslate nohighlight">\(g\)</span> reaches its upper bound of 1, so it has no standard
+uncertainty (<code class="docutils literal notranslate"><span class="pre">esd</span> <span class="pre">none</span></code>).</p></li>
+</ul>
+<p>The engine uses the full matrix for 8538 parameters and writes the uncertainties to
+<code class="docutils literal notranslate"><span class="pre">runs/iam/refined.cif</span></code> (<a class="reference internal" href="../guides/engine/outputs.html"><span class="doc">Engine outputs</span></a>).</p>
+</section>
+<section id="step-2-ml-form-factors-in-the-engine">
+<h2>Step 2: ML form factors in the engine<a class="headerlink" href="#step-2-ml-form-factors-in-the-engine" title="Link to this heading">¶</a></h2>
+<p>Run exactly two rounds with <code class="docutils literal notranslate"><span class="pre">--har-iterations</span> <span class="pre">2</span> <span class="pre">--convergence</span> <span class="pre">none</span></code>. The second round
+uses form factors recalculated from the coordinates refined in the first.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>formfactory<span class="w"> </span>refine<span class="w"> </span>kinematical<span class="w"> </span>m.ins<span class="w"> </span>m.hkl<span class="w"> </span>runs/ml<span class="w"> </span>--ff<span class="w"> </span>ml<span class="w"> </span>--solvent<span class="w"> </span>swat<span class="w"> </span>--har-iterations<span class="w"> </span><span class="m">2</span><span class="w"> </span>--convergence<span class="w"> </span>none
+<span class="go">...</span>
+<span class="go">227 water O without hydrogens scatter as spherical atoms</span>
+<span class="go">0 atoms on special positions; ADP restraints RIGU 0.004 0.004</span>
+<span class="go">start, spherical atoms: R1 10.62 %, wR2 34.63 %</span>
+<span class="go">start: R1 10.44 %, wR2 33.94 %</span>
+<span class="go">...</span>
+<span class="go">  cycle 5: R1 9.94 %, wR2 29.20 %, GooF 1.453, SWAT g 1.0000 U 3.334 (7.2 s)</span>
+<span class="go">warning: cycle 5: 2 atoms at the U ceiling (2 Å^2), where the displacement parameters are held</span>
+<span class="go">HAR iteration 0: R1 9.94 %, wR2 29.34 %</span>
+<span class="go">...</span>
+<span class="go">HAR iteration 1: R1 9.96 %, wR2 29.35 %</span>
+<span class="go">...</span>
+<span class="go">free set: R1 10.78 %, wR2 35.49 %</span>
+<span class="go">final, with the weights updated after the last cycle: R1 9.96 %, wR2 29.35 %, GooF 1.456</span>
+<span class="go">...</span>
+</pre></div>
+</div>
+<p>Even before the atoms move, the ML form factors lower <span class="math notranslate nohighlight">\(R_1\)</span> from 10.62 % to 10.44 %.
+After five macrocycles it reaches 9.94 %. A second round changes little (9.96 %).</p>
+<p>The 227 water oxygens lack hydrogens and scatter as spherical atoms in both runs.
+Four atoms are at the upper bound on <span class="math notranslate nohighlight">\(U\)</span> at the end of the ML fit.</p>
+<p>On the observed subset of the held-out reflections, <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> falls from
+11.03 % to <strong>10.78 %</strong>.</p>
+</section>
+<section id="step-3-optional-comparison-in-shelxl">
+<h2>Step 3: optional comparison in SHELXL<a class="headerlink" href="#step-3-optional-comparison-in-shelxl" title="Link to this heading">¶</a></h2>
+<p>Switch to conjugate-gradient least squares (<code class="docutils literal notranslate"><span class="pre">CGLS</span></code>) for a faster refinement on
+the CPU. Start with ten cycles and keep <code class="docutils literal notranslate"><span class="pre">-1</span></code> to exclude the test set.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="k">for</span><span class="w"> </span>run<span class="w"> </span><span class="k">in</span><span class="w"> </span>shx_iam<span class="w"> </span>shx<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>mkdir<span class="w"> </span><span class="nv">$run</span><span class="p">;</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^L.S. 10 -1/CGLS 10 -1/'</span><span class="w"> </span>m.ins<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$run</span>/m.ins<span class="p">;</span><span class="w"> </span>cp<span class="w"> </span>m.hkl<span class="w"> </span><span class="nv">$run</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>shx_iam
+<span class="gp">$ </span>shelxl<span class="w"> </span>m
+<span class="go">...</span>
+<span class="go"> R1(Free) = 0.1114 for 4091 Fo &gt; 4sig(Fo) and 0.1141 for all 4391 data</span>
+<span class="go"> R1 = 0.1037 for 77488 Fo &gt; 4sig(Fo) and 0.1060 for all 83165 data</span>
+<span class="go">...</span>
+<span class="go"> ** Warning:    50  atoms may be split and     0  atoms NPD **</span>
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>..
+</pre></div>
+</div>
+<p>SHELXL excludes all 4391 test reflections from refinement. Its observed-data
+<span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> uses the 4091 test reflections with <span class="math notranslate nohighlight">\(F_o &gt; 4\sigma(F_o)\)</span>.
+The observed-data <span class="math notranslate nohighlight">\(R_1\)</span> uses 77 488 of the 83 165 working reflections.</p>
+<p>SHELXL flags 50 sites whose elongated displacement ellipsoids suggest a split
+position. No displacement tensor is non-positive definite (NPD).</p>
+<p>For the ML refinement, <code class="docutils literal notranslate"><span class="pre">formfactory-shelxl</span></code> updates the aspherical correction
+between rounds (<a class="reference internal" href="alanine-shelxl.html"><span class="doc">L-alanine in SHELXL and ShelXle</span></a>). Each round runs ten CGLS cycles.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>shx
+<span class="gp">$ </span>formfactory-shelxl<span class="w"> </span>m<span class="w"> </span>--rounds<span class="w"> </span><span class="m">10</span>
+<span class="go">formfactory-shelxl: 227 water O without hydrogens scatter as spherical atoms</span>
+<span class="go">...</span>
+<span class="go"> R1(Free) = 0.1161 for 4091 Fo &gt; 4sig(Fo) and 0.1187 for all 4391 data</span>
+<span class="go"> R1 = 0.1003 for 77488 Fo &gt; 4sig(Fo) and 0.1026 for all 83165 data</span>
+<span class="go">formfactory-shelxl: R1(Free) = 0.1085 for 4091 Fo &gt; 4sig(Fo) with the aspherical term ...</span>
+<span class="go">formfactory-shelxl: converged in round 4 of 10: m.res is refined with the term in m.fab</span>
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>..
+</pre></div>
+</div>
+<p>The ML refinement took four rounds, about five minutes on one GPU. By the
+last update the correction had changed by 0.8 % and <span class="math notranslate nohighlight">\(R_1\)</span> by 0.0001. Both
+changes meet the convergence criteria. The largest shift in the preceding
+round, 0.11 Å, was that of a riding hydrogen of Arg 63.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Use <strong>10.85 %</strong> from <code class="docutils literal notranslate"><span class="pre">formfactory-shelxl</span></code> for the ML model. In the refinement run,
+SHELXL calculates the <code class="docutils literal notranslate"><span class="pre">.lst</span></code> value (11.61 %) at the refined geometry with spherical
+scattering on the free set. The wrapper exchanges the working and test batch labels
+in a temporary copy and runs <code class="docutils literal notranslate"><span class="pre">L.S.</span> <span class="pre">0</span> <span class="pre">-1</span></code> on the final model. SHELXL then applies the
+<code class="docutils literal notranslate"><span class="pre">.fab</span></code> correction to the original test reflections and prints their observed-data
+<span class="math notranslate nohighlight">\(R_1\)</span> as a working-set statistic. Zero cycles leave the model parameters fixed.
+See <a class="reference internal" href="../guides/shelxl.html#shelxl-reference-sets"><span class="std std-ref">Reference sets</span></a>.</p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Inspecting the warning and the large shifts</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">SHELXL suggests a split position at 50 sites in the spherical run and at 63 in
+the last ML round. The suggestions flag sites to inspect for disorder. A tensor is
+non-positive definite (NPD) when at least one principal mean-square displacement
+is zero or negative. Neither final model has one; in the ML run, rounds 2 and 3
+each had one, which the next round removed.</p>
+<p class="sd-card-text">The principal mean-square displacements of every atom are listed under
+<code class="docutils literal notranslate"><span class="pre">Principal</span> <span class="pre">mean</span> <span class="pre">square</span> <span class="pre">atomic</span> <span class="pre">displacements</span></code> in <code class="docutils literal notranslate"><span class="pre">shx_iam/m.lst</span></code> and <code class="docutils literal notranslate"><span class="pre">shx/m.lst</span></code>.</p>
+</div>
+</details><section id="matching-the-number-of-cycles">
+<h3>Matching the number of cycles<a class="headerlink" href="#matching-the-number-of-cycles" title="Link to this heading">¶</a></h3>
+<p>So far we've run ten CGLS cycles with spherical atoms and forty with ML
+form factors. To check how much of the improvement might come from the extra
+cycles, continue the spherical refinement for three more rounds of ten.
+Use a separate directory to keep the first listing for comparison.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>shx_iam_40
+<span class="gp">$ </span>cp<span class="w"> </span>shx_iam/m.res<span class="w"> </span>shx_iam/m.hkl<span class="w"> </span>shx_iam_40/
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>shx_iam_40
+<span class="gp">$ </span><span class="k">for</span><span class="w"> </span>round<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="go">&gt;     cp m.res m.ins || break</span>
+<span class="go">&gt;     shelxl m &gt; "round-$round.log" || break</span>
+<span class="go">&gt;     grep 'R1(Free)' "round-$round.log" || break</span>
+<span class="go">&gt; done</span>
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>..
+</pre></div>
+</div>
+<p>With the same weights throughout, <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> rose from 11.14 % to
+11.29 %, and one tensor (<code class="docutils literal notranslate"><span class="pre">C_58^b</span></code>) became NPD. Extra
+cycles alone didn't reproduce the improvement we saw with ML form factors.</p>
+<p>Each round should print an <code class="docutils literal notranslate"><span class="pre">R1(Free)</span></code> line. If one is missing, check that
+round's log before using the results. SHELXL can return a successful exit
+status even when it stops while reading the instructions.</p>
+</section>
+</section>
+<section id="comparing-r-1-and-r-mathrm-free">
+<span id="comparing--and-"></span><h2>Comparing <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span><a class="headerlink" href="#comparing-r-1-and-r-mathrm-free" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Spherical <span class="math notranslate nohighlight">\(R_1\)</span> / <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> (%)</p></th>
+<th class="head"><p>ML <span class="math notranslate nohighlight">\(R_1\)</span> / <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">kinematical</span></code></p></td>
+<td><p>10.26 / 11.03</p></td>
+<td><p>9.96 / 10.78</p></td>
+</tr>
+<tr class="row-odd"><td><p>SHELXL with <code class="docutils literal notranslate"><span class="pre">CGLS</span></code>, four rounds of ten cycles</p></td>
+<td><p>10.39 / 11.29</p></td>
+<td><p>10.03 / 10.85</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The recorded ML runs have lower <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span> within each program.
+For these data the engine's cutoff (<span class="math notranslate nohighlight">\(F_o^2 &gt; 2\sigma(F_o^2)\)</span>) selects the same
+observed reflections as SHELXL's cutoff. The engine includes diffuse solvent through
+<code class="docutils literal notranslate"><span class="pre">--solvent</span> <span class="pre">swat</span></code> and uses a different optimizer. Compare the scattering models
+within each row.</p>
+</section>
+<section id="checking-the-model-before-deposition">
+<h2>Checking the model before deposition<a class="headerlink" href="#checking-the-model-before-deposition" title="Link to this heading">¶</a></h2>
+<p>Inspect the electron-density and difference maps to see whether they support
+the minor conformation of Pro −3 and the fixed water sites.
+Review occupancies, displacement ellipsoids, geometry and clashes after any
+changes, then inspect the <a class="reference external" href="https://www.wwpdb.org/validation/2016/XrayValidationReportHelp">wwPDB X-ray validation report</a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="glycine-ed.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Kinematical electron diffraction: glycine</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="alanine-olex2.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">L-alanine in Olex2</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Paolo Pegolo
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">A protein from the PDB: 3UI4</a><ul>
+<li><a class="reference internal" href="#preparing-the-files">Preparing the files</a></li>
+<li><a class="reference internal" href="#step-1-a-reference-refinement-with-spherical-atoms">Step 1: a reference refinement with spherical atoms</a></li>
+<li><a class="reference internal" href="#step-2-ml-form-factors-in-the-engine">Step 2: ML form factors in the engine</a></li>
+<li><a class="reference internal" href="#step-3-optional-comparison-in-shelxl">Step 3: optional comparison in SHELXL</a><ul>
+<li><a class="reference internal" href="#matching-the-number-of-cycles">Matching the number of cycles</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#comparing-r-1-and-r-mathrm-free">Comparing <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_\mathrm{free}\)</span></a></li>
+<li><a class="reference internal" href="#checking-the-model-before-deposition">Checking the model before deposition</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/maps3d.js?v=ea890104"></script>
+    </body>
+</html>

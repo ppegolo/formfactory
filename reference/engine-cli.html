@@ -1,0 +1,734 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Settings" href="settings.html"><link rel="prev" title="Command line" href="cli.html">
+        <link rel="prefetch" href="../_static/logo-name-light.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-name-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon-light.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Engine command line - formfactory 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_argparse_cli.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8e22a3f9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">formfactory 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo-name-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-name-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Refinement tutorials</a><input aria-label="Toggle navigation of Refinement tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-shelxl.html">L-alanine in SHELXL and ShelXle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-olex2.html">L-alanine in Olex2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/pdb-3ui4.html">A protein from the PDB: 3UI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-ed.html">Kinematical electron diffraction: glycine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-dynamical.html">Dynamical electron diffraction: glycine</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Python examples</a><input aria-label="Toggle navigation of Python examples" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_form_factors.html">Atomic form factors: IAM and ML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_deformation_density.html">Deformation density of L-alanine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_tables.html">Writing and reading the tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_electron_form_factors.html">Electron form factors from X-ray form factors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_refinement.html">Refining L-alanine with spherical and ML form factors</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Refinement guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxle.html">ShelXle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxl.html">SHELXL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/olex2.html">Olex2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/electron.html">Electron diffraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/validity.html">Where the model applies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/deposition.html">Deposition</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Experimental engine</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/engine.html">Refinement engine</a><input aria-label="Toggle navigation of Refinement engine" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/input.html">Engine input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/outputs.html">Engine outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/dynamical.html">Dynamical electron diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/clusters.html">Clusters and several GPUs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/overview.html">From a structure to a form-factor table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/conventions.html">Mathematical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/density.html">The predicted density</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/form-factors.html">Atomic form factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/structure-factors.html">Structure factors and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/refinement.html">Refinement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/dynamical.html">Dynamical diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Engine command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="combinations.html">Combinations of options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables.html">Table formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/data-flow.html">Data flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/modules.html">Module map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/recipes.html">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/conventions.html">Coding conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/testing.html">Tests and golden data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/development.html">Checks and builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits and data</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/blob/main/docs/src/reference/engine-cli.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/edit/main/docs/src/reference/engine-cli.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="engine-command-line">
+<h1>Engine command line<a class="headerlink" href="#engine-command-line" title="Link to this heading">¶</a></h1>
+<p>The experimental <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span></code> commands run the built-in engine. See the guides to <a class="reference internal" href="../guides/engine.html"><span class="doc">kinematical</span></a> and <a class="reference internal" href="../guides/dynamical.html"><span class="doc">dynamical refinement</span></a>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#formfactory-refine-kinematical"><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">kinematical</span> <span class="pre">INS</span> <span class="pre">[HKL]</span> <span class="pre">OUT</span></code></a></p></td>
+<td><p>refines a SHELX model in the engine, with spherical, ML or tabulated form factors</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#formfactory-refine-dynamical"><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">dynamical</span> <span class="pre">INS</span> <span class="pre">DATA</span> <span class="pre">OUT</span></code></a></p></td>
+<td><p>refines against dynamical 3D electron-diffraction data</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#formfactory-refine-prepare-cif"><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">prepare</span> <span class="pre">cif</span> <span class="pre">CIF</span> <span class="pre">OUT</span></code></a></p></td>
+<td><p>prepares a CIF and its reflections for the engine</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#formfactory-refine-report"><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">report</span> <span class="pre">RUN...</span></code></a></p></td>
+<td><p>writes a Markdown report of one or more run directories</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#formfactory-refine-map"><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">map</span> <span class="pre">RUN</span></code></a></p></td>
+<td><p>writes a map and its peak list from the coefficients of a run</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The same information is printed by <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">COMMAND</span> <span class="pre">--help</span></code>. A few points hold for both <code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">kinematical</span></code> and <code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">dynamical</span></code>:</p>
+<ul class="simple">
+<li><p>The model, device and structure settings come from the same sources as for the table commands; <a class="reference internal" href="settings.html"><span class="doc">Settings</span></a> gives the order.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command prints the summary of <code class="docutils literal notranslate"><span class="pre">result.json</span></code> on standard output and the log lines on standard error.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">kinematical</span></code> also reads its options from a TOML file given with <code class="docutils literal notranslate"><span class="pre">--config</span></code>.</p>
+<section id="formfactory-refine-kinematical">
+<h2>formfactory refine kinematical<a class="headerlink" href="#formfactory-refine-kinematical" title="Link to this heading">¶</a></h2>
+<p>To refine a SHELX model in the engine, use:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>formfactory<span class="w"> </span>refine<span class="w"> </span>kinematical<span class="w"> </span>INS<span class="w"> </span>HKL<span class="w"> </span>OUT
+</pre></div>
+</div>
+<p>By default, the form factors are ML Hirshfeld ones (<code class="docutils literal notranslate"><span class="pre">--ff</span> <span class="pre">ml</span></code>). They are rebuilt from the refined model in rounds, until the test chosen with <code class="docutils literal notranslate"><span class="pre">--convergence</span></code> is met.</p>
+<div class="docutils container">
+<p>The engine is experimental: its commands and options may change. The kinematical refinement is validated against SHELXL and the dynamical one against deposited dynamical refinements, on the cases the documentation lists. The supported interface of formfactory is the form-factor tables (tsc, fab) and the SHELXL and Olex2 routes.</p>
+<div class="sphinx-argparse-cli-wrap highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">formfactory</span> <span class="n">refine</span> <span class="n">kinematical</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">config</span> <span class="n">CONFIG</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">json</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">force</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">ff</span> <span class="p">{</span><span class="n">iam</span><span class="p">,</span><span class="n">ml</span><span class="p">,</span><span class="n">table</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">har</span><span class="o">-</span><span class="n">iterations</span> <span class="n">HAR_ITERATIONS</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">convergence</span> <span class="p">{</span><span class="n">fc</span><span class="p">,</span><span class="n">shift</span><span class="p">,</span><span class="n">none</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">tol</span> <span class="n">A</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">table</span> <span class="n">TABLE</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">solvent</span> <span class="p">{</span><span class="n">auto</span><span class="p">,</span><span class="n">none</span><span class="p">,</span><span class="n">swat</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">swat</span><span class="o">-</span><span class="n">bounds</span> <span class="p">{</span><span class="n">on</span><span class="p">,</span><span class="n">off</span><span class="p">}]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">cycles</span> <span class="n">CYCLES</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">iterations</span> <span class="n">ITERATIONS</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">precision</span> <span class="p">{</span><span class="n">double</span><span class="p">,</span><span class="n">mixed</span><span class="p">,</span><span class="n">single</span><span class="p">}]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">free</span><span class="o">-</span><span class="n">h</span> <span class="p">{</span><span class="n">none</span><span class="p">,</span><span class="n">ordered</span><span class="p">,</span><span class="nb">all</span><span class="p">}]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">disorder</span><span class="o">-</span><span class="n">steps</span> <span class="n">DISORDER_STEPS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">u</span> <span class="n">A2</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">release</span><span class="o">-</span><span class="n">ordered</span> <span class="n">UEQ</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">exact</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">exact</span><span class="o">-</span><span class="n">prox</span> <span class="n">A</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">free</span><span class="o">-</span><span class="n">fraction</span> <span class="n">FREE_FRACTION</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">free</span><span class="o">-</span><span class="n">seed</span> <span class="n">FREE_SEED</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">free</span><span class="o">-</span><span class="n">file</span> <span class="n">FREE_FILE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">merge</span> <span class="p">{</span><span class="n">engine</span><span class="p">,</span><span class="n">shelxl</span><span class="p">}]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">maps</span> <span class="p">{</span><span class="n">auto</span><span class="p">,</span><span class="n">on</span><span class="p">,</span><span class="n">off</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="nb">map</span><span class="o">-</span><span class="n">spacing</span> <span class="n">A</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">su</span><span class="o">-</span><span class="n">parameters</span> <span class="n">N</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">swat</span><span class="o">-</span><span class="n">esd</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">fab</span> <span class="n">FAB</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">distributed</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">model</span> <span class="n">MODEL</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">device</span> <span class="n">DEVICE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">radiation</span> <span class="p">{</span><span class="n">auto</span><span class="p">,</span><span class="n">xray</span><span class="p">,</span><span class="n">electron</span><span class="p">}]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">partition</span> <span class="p">{</span><span class="n">hirshfeld</span><span class="p">,</span><span class="n">ri</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">unit</span> <span class="p">{</span><span class="n">cell</span><span class="p">,</span><span class="n">molecule</span><span class="p">}]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">charge</span> <span class="n">CHARGE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">multiplicity</span> <span class="n">MULTIPLICITY</span><span class="p">]</span>
+                               <span class="p">[</span><span class="o">--</span><span class="n">fragment</span> <span class="n">ATOMS</span><span class="p">:</span><span class="n">CHARGE</span><span class="p">:</span><span class="n">MULTIPLICITY</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">deterministic</span><span class="p">]</span>
+                               <span class="n">ins</span> <span class="p">[</span><span class="n">hkl</span><span class="p">]</span> <span class="n">out</span>
+</pre></div>
+</div>
+<section id="formfactory-refine-kinematical-positional-arguments">
+<h3>positional arguments<a class="headerlink" href="#formfactory-refine-kinematical-positional-arguments" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-kinematical-ins"><a class="reference internal" href="#formfactory-refine-kinematical-ins" title="formfactory refine kinematical ins"><strong><code class="docutils literal notranslate"><span class="pre">ins</span></code></strong></a> - SHELX .ins/.res (engine input: DISP, riding H), or an Olex2 CIF (embedded instructions and reflections)</p></li>
+<li><p id="formfactory-refine-kinematical-hkl"><a class="reference internal" href="#formfactory-refine-kinematical-hkl" title="formfactory refine kinematical hkl"><strong><code class="docutils literal notranslate"><span class="pre">hkl</span></code></strong></a> - SHELX .hkl (HKLF 4), with a .ins (default: NAME.hkl beside NAME.ins)</p></li>
+<li><p id="formfactory-refine-kinematical-out"><a class="reference internal" href="#formfactory-refine-kinematical-out" title="formfactory refine kinematical out"><strong><code class="docutils literal notranslate"><span class="pre">out</span></code></strong></a> - run directory</p></li>
+</ul>
+</section>
+<section id="formfactory-refine-kinematical-options">
+<h3>options<a class="headerlink" href="#formfactory-refine-kinematical-options" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-kinematical--h"><span id="formfactory-refine-kinematical---help"></span><a class="reference internal" href="#formfactory-refine-kinematical--h" title="formfactory refine kinematical -h"><strong><code class="docutils literal notranslate"><span class="pre">-h</span></code></strong></a>, <a class="reference internal" href="#formfactory-refine-kinematical---help" title="formfactory refine kinematical --help"><strong><code class="docutils literal notranslate"><span class="pre">--help</span></code></strong></a> - show this help message and exit</p></li>
+<li><p id="formfactory-refine-kinematical---config"><a class="reference internal" href="#formfactory-refine-kinematical---config" title="formfactory refine kinematical --config"><strong><code class="docutils literal notranslate"><span class="pre">--config</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">CONFIG</span></code> - TOML file of options, named as the flags (flags override it)</p></li>
+<li><p id="formfactory-refine-kinematical---json"><a class="reference internal" href="#formfactory-refine-kinematical---json" title="formfactory refine kinematical --json"><strong><code class="docutils literal notranslate"><span class="pre">--json</span></code></strong></a> - print the result summary as JSON</p></li>
+<li><p id="formfactory-refine-kinematical---force"><a class="reference internal" href="#formfactory-refine-kinematical---force" title="formfactory refine kinematical --force"><strong><code class="docutils literal notranslate"><span class="pre">--force</span></code></strong></a> - refine again if the run directory holds a result.json, replacing the files of that run, even if it was made with the same arguments and inputs</p></li>
+<li><p id="formfactory-refine-kinematical---ff"><a class="reference internal" href="#formfactory-refine-kinematical---ff" title="formfactory refine kinematical --ff"><strong><code class="docutils literal notranslate"><span class="pre">--ff</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{iam,ml,table}</span></code> - form factors: spherical atoms, ML Hirshfeld (<span>--model</span>), a NoSpherA2 table (<span>--table</span>) (default: ml)</p></li>
+<li><p id="formfactory-refine-kinematical---har-iterations"><a class="reference internal" href="#formfactory-refine-kinematical---har-iterations" title="formfactory refine kinematical --har-iterations"><strong><code class="docutils literal notranslate"><span class="pre">--har-iterations</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">HAR_ITERATIONS</span></code> - rebuild the aspherical form factors from the refined model and refine again (Hirshfeld atom refinement loop), at most this many times in all: the loop ends earlier once <span>--convergence</span> is met, and runs every round with <span>--convergence</span> none; default: 6 rounds for <span>--ff</span> ml (12 with <span>--exact</span>); iam and table form factors do not change between rounds, so they take one round whatever the value</p></li>
+<li><p id="formfactory-refine-kinematical---convergence"><a class="reference internal" href="#formfactory-refine-kinematical---convergence" title="formfactory refine kinematical --convergence"><strong><code class="docutils literal notranslate"><span class="pre">--convergence</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{fc,shift,none}</span></code> - end the HAR loop when F_c and R1 have stopped changing between rounds and no parameter moved by 0.05 standard uncertainties or more in the round (<code class="docutils literal notranslate"><span class="pre">'fc'</span></code>), when the largest coordinate shift of a round falls below <span>--tol</span> (<code class="docutils literal notranslate"><span class="pre">'shift'</span></code>), or after the last round of <span>--har-iterations</span> (<code class="docutils literal notranslate"><span class="pre">'none'</span></code>) (default: fc)</p></li>
+<li><p id="formfactory-refine-kinematical---tol"><a class="reference internal" href="#formfactory-refine-kinematical---tol" title="formfactory refine kinematical --tol"><strong><code class="docutils literal notranslate"><span class="pre">--tol</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">A</span></code> - with <span>--convergence</span> shift, the largest coordinate shift of a round below which the HAR loop ends, Å (default: 0.001)</p></li>
+<li><p id="formfactory-refine-kinematical---table"><a class="reference internal" href="#formfactory-refine-kinematical---table" title="formfactory refine kinematical --table"><strong><code class="docutils literal notranslate"><span class="pre">--table</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">TABLE</span></code> - NoSpherA2 .tsc or .tscb for <span>--ff</span> table</p></li>
+<li><p id="formfactory-refine-kinematical---solvent"><a class="reference internal" href="#formfactory-refine-kinematical---solvent" title="formfactory refine kinematical --solvent"><strong><code class="docutils literal notranslate"><span class="pre">--solvent</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{auto,none,swat}</span></code> - auto: swat if the model has a SWAT card, else none; swat: SHELXL's diffuse solvent, F_c (1 - g exp(-8 pi^2 U sin^2(theta) / lambda^2)), g and U refined from the SWAT card (not with EXTI) (default: auto)</p></li>
+<li><p id="formfactory-refine-kinematical---swat-bounds"><a class="reference internal" href="#formfactory-refine-kinematical---swat-bounds" title="formfactory refine kinematical --swat-bounds"><strong><code class="docutils literal notranslate"><span class="pre">--swat-bounds</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{on,off}</span></code> - <span>--solvent</span> swat: hold g in [0, 1] and U in [1, 10] Å^2, the range of a solvent layer, or leave them unbounded (<code class="docutils literal notranslate"><span class="pre">'off'</span></code>), as SHELXL does (default: on)</p></li>
+<li><p id="formfactory-refine-kinematical---cycles"><a class="reference internal" href="#formfactory-refine-kinematical---cycles" title="formfactory refine kinematical --cycles"><strong><code class="docutils literal notranslate"><span class="pre">--cycles</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">CYCLES</span></code> - macrocycles; 0 refines nothing and reports the agreement of the input model (default: 5)</p></li>
+<li><p id="formfactory-refine-kinematical---iterations"><a class="reference internal" href="#formfactory-refine-kinematical---iterations" title="formfactory refine kinematical --iterations"><strong><code class="docutils literal notranslate"><span class="pre">--iterations</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">ITERATIONS</span></code> - L-BFGS iterations per macrocycle (default: 40)</p></li>
+<li><p id="formfactory-refine-kinematical---precision"><a class="reference internal" href="#formfactory-refine-kinematical---precision" title="formfactory refine kinematical --precision"><strong><code class="docutils literal notranslate"><span class="pre">--precision</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{double,mixed,single}</span></code> - floating-point precision of the engine: single (float32), mixed (phases in float64, the sums in float32) or double (float64) (default: single)</p></li>
+<li><p id="formfactory-refine-kinematical---free-h"><a class="reference internal" href="#formfactory-refine-kinematical---free-h" title="formfactory refine kinematical --free-h"><strong><code class="docutils literal notranslate"><span class="pre">--free-h</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{none,ordered,all}</span></code> - refine hydrogen positions freely (U_iso keeps riding) (default: none)</p></li>
+<li><p id="formfactory-refine-kinematical---disorder-steps"><a class="reference internal" href="#formfactory-refine-kinematical---disorder-steps" title="formfactory refine kinematical --disorder-steps"><strong><code class="docutils literal notranslate"><span class="pre">--disorder-steps</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">DISORDER_STEPS</span></code> - dense Gauss-Newton steps on the disorder subspace per macrocycle; none for a twinned model (TWIN), whose twin term their normal matrix lacks (default: 1)</p></li>
+<li><p id="formfactory-refine-kinematical---max-u"><a class="reference internal" href="#formfactory-refine-kinematical---max-u" title="formfactory refine kinematical --max-u"><strong><code class="docutils literal notranslate"><span class="pre">--max-u</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">A2</span></code> - ceiling on the principal values of the displacement parameters, Å^2 (SHELXL holds U_iso at 2 at most) (default: 2.0)</p></li>
+<li><p id="formfactory-refine-kinematical---release-ordered"><a class="reference internal" href="#formfactory-refine-kinematical---release-ordered" title="formfactory refine kinematical --release-ordered"><strong><code class="docutils literal notranslate"><span class="pre">--release-ordered</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">UEQ</span></code> - drop every DFIX/DANG/SADI/RIGU/ISOR term that binds only well-ordered atoms: non-H, PART 0, outside the solvent, starting U_eq below UEQ (Å^2)</p></li>
+<li><p id="formfactory-refine-kinematical---exact"><a class="reference internal" href="#formfactory-refine-kinematical---exact" title="formfactory refine kinematical --exact"><strong><code class="docutils literal notranslate"><span class="pre">--exact</span></code></strong></a> - add the density-response term (<span>--ff</span> ml only): the result is a stationary point of the objective, not HAR's fixed point</p></li>
+<li><p id="formfactory-refine-kinematical---exact-prox"><a class="reference internal" href="#formfactory-refine-kinematical---exact-prox" title="formfactory refine kinematical --exact-prox"><strong><code class="docutils literal notranslate"><span class="pre">--exact-prox</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">A</span></code> - proximal esd (Å) on each macrocycle's move under <span>--exact</span>; no effect on the converged model, only on stability (default: 0.01)</p></li>
+<li><p id="formfactory-refine-kinematical---free-fraction"><a class="reference internal" href="#formfactory-refine-kinematical---free-fraction" title="formfactory refine kinematical --free-fraction"><strong><code class="docutils literal notranslate"><span class="pre">--free-fraction</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FREE_FRACTION</span></code> - hold this fraction of the reflections out of the refinement (R_free); the flag of a reflection depends on <span>--free-seed</span> and its symmetry orbit alone, and symmetry and Friedel mates share it (default: 0.0)</p></li>
+<li><p id="formfactory-refine-kinematical---free-seed"><a class="reference internal" href="#formfactory-refine-kinematical---free-seed" title="formfactory refine kinematical --free-seed"><strong><code class="docutils literal notranslate"><span class="pre">--free-seed</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FREE_SEED</span></code> - random seed of the <span>--free-fraction</span> selection (default: 0)</p></li>
+<li><p id="formfactory-refine-kinematical---free-file"><a class="reference internal" href="#formfactory-refine-kinematical---free-file" title="formfactory refine kinematical --free-file"><strong><code class="docutils literal notranslate"><span class="pre">--free-file</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FREE_FILE</span></code> - deposited free-R flags (free.npy, with hkl.npy beside it)</p></li>
+<li><p id="formfactory-refine-kinematical---merge"><a class="reference internal" href="#formfactory-refine-kinematical---merge" title="formfactory refine kinematical --merge"><strong><code class="docutils literal notranslate"><span class="pre">--merge</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{engine,shelxl}</span></code> - merge equivalents with the engine's rule (SHELXL's weighted mean, sigma from the esds or the scatter if larger), or take SHELXL's own merged list ($FORMFACTORY_SHELXL) (default: engine)</p></li>
+<li><p id="formfactory-refine-kinematical---maps"><a class="reference internal" href="#formfactory-refine-kinematical---maps" title="formfactory refine kinematical --maps"><strong><code class="docutils literal notranslate"><span class="pre">--maps</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{auto,on,off}</span></code> - write residual.cube, fo.cube and peaks.json (Q peaks and holes) from the refined model; auto: for cells up to 20000 A^3 (default: auto)</p></li>
+<li><p id="formfactory-refine-kinematical---map-spacing"><a class="reference internal" href="#formfactory-refine-kinematical---map-spacing" title="formfactory refine kinematical --map-spacing"><strong><code class="docutils literal notranslate"><span class="pre">--map-spacing</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">A</span></code> - grid spacing of the maps, Å (default: 0.25)</p></li>
+<li><p id="formfactory-refine-kinematical---su-parameters"><a class="reference internal" href="#formfactory-refine-kinematical---su-parameters" title="formfactory refine kinematical --su-parameters"><strong><code class="docutils literal notranslate"><span class="pre">--su-parameters</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">N</span></code> - full-matrix standard uncertainties in refined.cif up to N parameters (0: none) (default: 10000)</p></li>
+<li><p id="formfactory-refine-kinematical---swat-esd"><a class="reference internal" href="#formfactory-refine-kinematical---swat-esd" title="formfactory refine kinematical --swat-esd"><strong><code class="docutils literal notranslate"><span class="pre">--swat-esd</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">N</span></code> - <span>--solvent</span> swat: most conjugate-gradient iterations for the esds of g and U when the full covariance is not formed; an esd whose relative residual is still above 1e-3 is not reported (0: none) (default: 500)</p></li>
+<li><p id="formfactory-refine-kinematical---fab"><a class="reference internal" href="#formfactory-refine-kinematical---fab" title="formfactory refine kinematical --fab"><strong><code class="docutils literal notranslate"><span class="pre">--fab</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FAB</span></code> - a SHELXL .fab file (h k l A B per index, as ABIN reads it), e.g. an Olex2 solvent mask, added to F_c before the SWAT factor</p></li>
+<li><p id="formfactory-refine-kinematical---distributed"><a class="reference internal" href="#formfactory-refine-kinematical---distributed" title="formfactory refine kinematical --distributed"><strong><code class="docutils literal notranslate"><span class="pre">--distributed</span></code></strong></a> - run under torchrun, one device per process: the reflections are split over the ranks, and so are the atoms of the <span>--ff</span> ml table build (not with <span>--partition</span> ri, which every rank builds in full); rank 0 writes the run directory. Not with <span>--exact</span>, <span>--unit</span> molecule, <span>--free-fraction</span> or <span>--free-file</span></p></li>
+</ul>
+</section>
+<section id="formfactory-refine-kinematical-structure-settings-(a-flag-overrides-NAME.formfactory.yaml)">
+<h3>structure settings (a flag overrides NAME.formfactory.yaml)<a class="headerlink" href="#formfactory-refine-kinematical-structure-settings-(a-flag-overrides-NAME.formfactory.yaml)" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-kinematical---radiation"><a class="reference internal" href="#formfactory-refine-kinematical---radiation" title="formfactory refine kinematical --radiation"><strong><code class="docutils literal notranslate"><span class="pre">--radiation</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{auto,xray,electron}</span></code> - form factors for X-rays or electrons (Mott-Bethe potential form factors); auto: electrons for a CELL wavelength below 0.1 Å (default: auto)</p></li>
+<li><p id="formfactory-refine-kinematical---unit"><a class="reference internal" href="#formfactory-refine-kinematical---unit" title="formfactory refine kinematical --unit"><strong><code class="docutils literal notranslate"><span class="pre">--unit</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{cell,molecule}</span></code> - predict the periodic cell, or each molecule in isolation with the charge and multiplicity settings (open-shell metal crystals, where no single cell multiplicity applies) (default: cell)</p></li>
+<li><p id="formfactory-refine-kinematical---charge"><a class="reference internal" href="#formfactory-refine-kinematical---charge" title="formfactory refine kinematical --charge"><strong><code class="docutils literal notranslate"><span class="pre">--charge</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">CHARGE</span></code> - unit molecule: net charge of each molecule; ignored with unit cell, which predicts a neutral cell (a fragment carries its own charge) (default: 0)</p></li>
+<li><p id="formfactory-refine-kinematical---multiplicity"><a class="reference internal" href="#formfactory-refine-kinematical---multiplicity" title="formfactory refine kinematical --multiplicity"><strong><code class="docutils literal notranslate"><span class="pre">--multiplicity</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">MULTIPLICITY</span></code> - unit molecule: 2S + 1 of each molecule (default: 1)</p></li>
+<li><p id="formfactory-refine-kinematical---fragment"><a class="reference internal" href="#formfactory-refine-kinematical---fragment" title="formfactory refine kinematical --fragment"><strong><code class="docutils literal notranslate"><span class="pre">--fragment</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">ATOMS:CHARGE:MULTIPLICITY</span></code> - unit cell: predict these atoms on their own as a molecule with this net charge and 2S + 1, bonded H joining them and hydrogen caps on the bonds cut; the atoms are labels (FE1) or label and residue number (FE_54), each optionally with ~N to add the atoms within N bonds (FE_54~1); one or several fragments, none by default</p></li>
+</ul>
+</section>
+<section id="formfactory-refine-kinematical-density-model-and-hardware">
+<h3>density model and hardware<a class="headerlink" href="#formfactory-refine-kinematical-density-model-and-hardware" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-kinematical---model"><a class="reference internal" href="#formfactory-refine-kinematical---model" title="formfactory refine kinematical --model"><strong><code class="docutils literal notranslate"><span class="pre">--model</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">MODEL</span></code> - density model: a name (pet-rho-omol-l, or pet-rho-omol-l:1.0.0 for a fixed version) or a checkpoint file (.ckpt, or an exported .pt) (default: pet-rho-omol-l)</p></li>
+<li><p id="formfactory-refine-kinematical---device"><a class="reference internal" href="#formfactory-refine-kinematical---device" title="formfactory refine kinematical --device"><strong><code class="docutils literal notranslate"><span class="pre">--device</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">DEVICE</span></code> - where the density is computed: cpu, cuda (the GPU), cuda:N for a given GPU, mps, or auto: cuda if a GPU is available, else cpu (default: auto)</p></li>
+<li><p id="formfactory-refine-kinematical---partition"><a class="reference internal" href="#formfactory-refine-kinematical---partition" title="formfactory refine kinematical --partition"><strong><code class="docutils literal notranslate"><span class="pre">--partition</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{hirshfeld,ri}</span></code> - atomic partition of the density: Hirshfeld stockholder split, or RI (every auxiliary function assigned to its own atom) (default: hirshfeld)</p></li>
+<li><p id="formfactory-refine-kinematical---deterministic"><a class="reference internal" href="#formfactory-refine-kinematical---deterministic" title="formfactory refine kinematical --deterministic"><strong><code class="docutils literal notranslate"><span class="pre">--deterministic</span></code></strong></a> - identical results on repeated GPU runs (deterministic arithmetic), slightly slower</p></li>
+</ul>
+</section>
+</div>
+</section>
+<section id="formfactory-refine-dynamical">
+<h2>formfactory refine dynamical<a class="headerlink" href="#formfactory-refine-dynamical" title="Link to this heading">¶</a></h2>
+<p>To refine against 3D electron-diffraction data integrated by PETS2 or CrysAlisPro, use:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>formfactory<span class="w"> </span>refine<span class="w"> </span>dynamical<span class="w"> </span>INS<span class="w"> </span>DATA<span class="w"> </span>OUT
+</pre></div>
+</div>
+<div class="docutils container">
+<p>The engine is experimental: its commands and options may change. The kinematical refinement is validated against SHELXL and the dynamical one against deposited dynamical refinements, on the cases the documentation lists. The supported interface of formfactory is the form-factor tables (tsc, fab) and the SHELXL and Olex2 routes. The reflections come from the data files and are weighted as in Jana2020, w = 1/(sigma(F)^2 + (0.01 F)^2); the WGHT, MERG, SHEL, OMIT, DEFS and CONN cards of the model are ignored with a warning.</p>
+<div class="sphinx-argparse-cli-wrap highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">formfactory</span> <span class="n">refine</span> <span class="n">dynamical</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">json</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">force</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">ff</span> <span class="p">{</span><span class="n">iam</span><span class="p">,</span><span class="n">ml</span><span class="p">,</span><span class="n">table</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">save</span><span class="o">-</span><span class="n">table</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">har</span><span class="o">-</span><span class="n">iterations</span> <span class="n">HAR_ITERATIONS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">table</span> <span class="n">TABLE</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="nb">format</span> <span class="p">{</span><span class="n">auto</span><span class="p">,</span><span class="n">pets</span><span class="p">,</span><span class="n">crysalis</span><span class="p">,</span><span class="n">crysalis</span><span class="o">-</span><span class="n">od</span><span class="p">}]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">jana</span><span class="o">-</span><span class="n">m42</span> <span class="n">JANA_M42</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">jana</span><span class="o">-</span><span class="n">m50</span> <span class="n">JANA_M50</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">jana</span><span class="o">-</span><span class="n">m90</span> <span class="n">JANA_M90</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">jana</span><span class="o">-</span><span class="n">blocks</span> <span class="n">JANA_BLOCKS</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">thickness</span> <span class="n">THICKNESS</span> <span class="p">[</span><span class="n">THICKNESS</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">tilt</span><span class="o">-</span><span class="n">c</span> <span class="n">TILT_C</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">cycles</span> <span class="n">CYCLES</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">iterations</span> <span class="n">ITERATIONS</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">converge</span><span class="o">-</span><span class="n">tol</span> <span class="n">CONVERGE_TOL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">fix</span><span class="o">-</span><span class="n">thickness</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">exclude</span><span class="o">-</span><span class="n">frames</span> <span class="n">EXCLUDE_FRAMES</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">folds</span> <span class="n">FOLDS</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">fold</span><span class="o">-</span><span class="n">cycles</span> <span class="n">FOLD_CYCLES</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">free</span><span class="o">-</span><span class="n">seed</span> <span class="n">FREE_SEED</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">distributed</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">model</span> <span class="n">MODEL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">device</span> <span class="n">DEVICE</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">partition</span> <span class="p">{</span><span class="n">hirshfeld</span><span class="p">,</span><span class="n">ri</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">unit</span> <span class="p">{</span><span class="n">cell</span><span class="p">,</span><span class="n">molecule</span><span class="p">}]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">charge</span> <span class="n">CHARGE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">multiplicity</span> <span class="n">MULTIPLICITY</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">fragment</span> <span class="n">ATOMS</span><span class="p">:</span><span class="n">CHARGE</span><span class="p">:</span><span class="n">MULTIPLICITY</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">deterministic</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">g</span><span class="o">-</span><span class="nb">max</span> <span class="n">G_MAX</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">g</span><span class="o">-</span><span class="nb">max</span><span class="o">-</span><span class="n">refine</span> <span class="n">G_MAX_REFINE</span> <span class="p">[</span><span class="n">G_MAX_REFINE</span> <span class="o">...</span><span class="p">]]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">sg</span><span class="o">-</span><span class="n">matrix</span> <span class="n">SG_MATRIX</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">sg</span><span class="o">-</span><span class="n">refine</span> <span class="n">SG_REFINE</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">rsg</span><span class="o">-</span><span class="nb">max</span> <span class="n">RSG_MAX</span> <span class="p">[</span><span class="n">RSG_MAX</span> <span class="o">...</span><span class="p">]]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">dsg</span><span class="o">-</span><span class="nb">min</span> <span class="n">DSG_MIN</span> <span class="p">[</span><span class="n">DSG_MIN</span> <span class="o">...</span><span class="p">]]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">steps</span><span class="o">-</span><span class="n">per</span><span class="o">-</span><span class="n">degree</span> <span class="n">STEPS_PER_DEGREE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">absorption</span> <span class="n">ABSORPTION</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">thickness</span><span class="o">-</span><span class="n">model</span> <span class="p">{</span><span class="n">crystal</span><span class="p">,</span><span class="n">tilt</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">mosaic</span> <span class="n">MOSAIC</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">solver</span> <span class="p">{</span><span class="n">eigh</span><span class="p">,</span><span class="n">matrix_exp</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">thickness</span><span class="o">-</span><span class="n">profile</span> <span class="p">{</span><span class="n">flat</span><span class="p">,</span><span class="n">ribbon</span><span class="p">}]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">flatness</span> <span class="n">FLATNESS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">thickness</span><span class="o">-</span><span class="n">points</span> <span class="n">THICKNESS_POINTS</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">block</span> <span class="n">BLOCK</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">checkpoint</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">gpu</span><span class="o">-</span><span class="n">memory</span> <span class="n">GPU_MEMORY</span><span class="p">]</span>
+                             <span class="p">[</span><span class="o">--</span><span class="n">precision</span> <span class="p">{</span><span class="n">single</span><span class="p">,</span><span class="n">double</span><span class="p">}]</span>
+                             <span class="n">ins</span> <span class="n">data</span> <span class="p">[</span><span class="n">data</span> <span class="o">...</span><span class="p">]</span> <span class="n">out</span>
+</pre></div>
+</div>
+<section id="formfactory-refine-dynamical-positional-arguments">
+<h3>positional arguments<a class="headerlink" href="#formfactory-refine-dynamical-positional-arguments" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-dynamical-ins"><a class="reference internal" href="#formfactory-refine-dynamical-ins" title="formfactory refine dynamical ins"><strong><code class="docutils literal notranslate"><span class="pre">ins</span></code></strong></a> - SHELX .ins/.res, or an Olex2 CIF (embedded instructions)</p></li>
+<li><p id="formfactory-refine-dynamical-data"><a class="reference internal" href="#formfactory-refine-dynamical-data" title="formfactory refine dynamical data"><strong><code class="docutils literal notranslate"><span class="pre">data</span></code></strong></a> - dynamical data files, one per crystal (PETS2 .cif_pets, CrysAlisPro .cif_cap/.cif_od)</p></li>
+<li><p id="formfactory-refine-dynamical-out"><a class="reference internal" href="#formfactory-refine-dynamical-out" title="formfactory refine dynamical out"><strong><code class="docutils literal notranslate"><span class="pre">out</span></code></strong></a> - run directory</p></li>
+</ul>
+</section>
+<section id="formfactory-refine-dynamical-options">
+<h3>options<a class="headerlink" href="#formfactory-refine-dynamical-options" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-dynamical--h"><span id="formfactory-refine-dynamical---help"></span><a class="reference internal" href="#formfactory-refine-dynamical--h" title="formfactory refine dynamical -h"><strong><code class="docutils literal notranslate"><span class="pre">-h</span></code></strong></a>, <a class="reference internal" href="#formfactory-refine-dynamical---help" title="formfactory refine dynamical --help"><strong><code class="docutils literal notranslate"><span class="pre">--help</span></code></strong></a> - show this help message and exit</p></li>
+<li><p id="formfactory-refine-dynamical---json"><a class="reference internal" href="#formfactory-refine-dynamical---json" title="formfactory refine dynamical --json"><strong><code class="docutils literal notranslate"><span class="pre">--json</span></code></strong></a> - print the result summary as JSON</p></li>
+<li><p id="formfactory-refine-dynamical---force"><a class="reference internal" href="#formfactory-refine-dynamical---force" title="formfactory refine dynamical --force"><strong><code class="docutils literal notranslate"><span class="pre">--force</span></code></strong></a> - refine again if the run directory holds a result.json, replacing the files of that run, even if it was made with the same arguments and inputs</p></li>
+<li><p id="formfactory-refine-dynamical---ff"><a class="reference internal" href="#formfactory-refine-dynamical---ff" title="formfactory refine dynamical --ff"><strong><code class="docutils literal notranslate"><span class="pre">--ff</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{iam,ml,table}</span></code> - form factors, required: spherical atoms, ML Hirshfeld (<span>--model</span>), or an electron .tsc (<span>--table</span>, columns matched by atom label); the ml table is built in memory at the starting geometry</p></li>
+<li><p id="formfactory-refine-dynamical---save-table"><a class="reference internal" href="#formfactory-refine-dynamical---save-table" title="formfactory refine dynamical --save-table"><strong><code class="docutils literal notranslate"><span class="pre">--save-table</span></code></strong></a> - also write the ml table to the run directory as table.tsc (table_<k>.tsc after a HAR iteration)</p></li>
+<li><p id="formfactory-refine-dynamical---har-iterations"><a class="reference internal" href="#formfactory-refine-dynamical---har-iterations" title="formfactory refine dynamical --har-iterations"><strong><code class="docutils literal notranslate"><span class="pre">--har-iterations</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">HAR_ITERATIONS</span></code> - rebuild the ml table at the refined geometry and refine again from the refined state, at most this many times in all; the route has no convergence test, so it runs every round; <span>--folds</span> cross-validates once, after the last; iam and table form factors do not change between rounds, so they take one round (default: 1)</p></li>
+<li><p id="formfactory-refine-dynamical---table"><a class="reference internal" href="#formfactory-refine-dynamical---table" title="formfactory refine dynamical --table"><strong><code class="docutils literal notranslate"><span class="pre">--table</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">TABLE</span></code> - electron NoSpherA2 .tsc for <span>--ff</span> table, covering every index to twice the beam cut-off (2 g_max)</p></li>
+<li><p id="formfactory-refine-dynamical---format"><a class="reference internal" href="#formfactory-refine-dynamical---format" title="formfactory refine dynamical --format"><strong><code class="docutils literal notranslate"><span class="pre">--format</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{auto,pets,crysalis,crysalis-od}</span></code> - data format; auto takes it from the suffix, .cif_pets (PETS2 dynamical), .cif_cap (CrysAlisPro dynamical) or .cif_od (CrysAlisPro reduction), and refuses any other (default: auto)</p></li>
+<li><p id="formfactory-refine-dynamical---jana-m42"><a class="reference internal" href="#formfactory-refine-dynamical---jana-m42" title="formfactory refine dynamical --jana-m42"><strong><code class="docutils literal notranslate"><span class="pre">--jana-m42</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">JANA_M42</span></code> - Jana .m42: use its refined zone axes and orientation corrections; its unused zones (flag F) are left out of the least squares</p></li>
+<li><p id="formfactory-refine-dynamical---jana-m50"><a class="reference internal" href="#formfactory-refine-dynamical---jana-m50" title="formfactory refine dynamical --jana-m50"><strong><code class="docutils literal notranslate"><span class="pre">--jana-m50</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">JANA_M50</span></code> - Jana .m50: use its cell</p></li>
+<li><p id="formfactory-refine-dynamical---jana-m90"><a class="reference internal" href="#formfactory-refine-dynamical---jana-m90" title="formfactory refine dynamical --jana-m90"><strong><code class="docutils literal notranslate"><span class="pre">--jana-m90</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">JANA_M90</span></code> - Jana .m90: use its intensities where they match a reflection</p></li>
+<li><p id="formfactory-refine-dynamical---jana-blocks"><a class="reference internal" href="#formfactory-refine-dynamical---jana-blocks" title="formfactory refine dynamical --jana-blocks"><strong><code class="docutils literal notranslate"><span class="pre">--jana-blocks</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">JANA_BLOCKS</span></code> - comma-separated Refblock names of the .m42, one per data file, when it holds several crystals</p></li>
+<li><p id="formfactory-refine-dynamical---thickness"><a class="reference internal" href="#formfactory-refine-dynamical---thickness" title="formfactory refine dynamical --thickness"><strong><code class="docutils literal notranslate"><span class="pre">--thickness</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">THICKNESS</span> <span class="pre">[THICKNESS</span> <span class="pre">...]</span></code> - starting thickness in A, one value or one per crystal (default: 400.0)</p></li>
+<li><p id="formfactory-refine-dynamical---tilt-c"><a class="reference internal" href="#formfactory-refine-dynamical---tilt-c" title="formfactory refine dynamical --tilt-c"><strong><code class="docutils literal notranslate"><span class="pre">--tilt-c</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">TILT_C</span></code> - starting C of the tilt law (default: 0.473)</p></li>
+<li><p id="formfactory-refine-dynamical---cycles"><a class="reference internal" href="#formfactory-refine-dynamical---cycles" title="formfactory refine dynamical --cycles"><strong><code class="docutils literal notranslate"><span class="pre">--cycles</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">CYCLES</span></code> - macrocycles; 0 refines nothing and reports the agreement of the input model (default: 3)</p></li>
+<li><p id="formfactory-refine-dynamical---iterations"><a class="reference internal" href="#formfactory-refine-dynamical---iterations" title="formfactory refine dynamical --iterations"><strong><code class="docutils literal notranslate"><span class="pre">--iterations</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">ITERATIONS</span></code> - L-BFGS iterations per macrocycle on positions and ADPs (default: 15)</p></li>
+<li><p id="formfactory-refine-dynamical---converge-tol"><a class="reference internal" href="#formfactory-refine-dynamical---converge-tol" title="formfactory refine dynamical --converge-tol"><strong><code class="docutils literal notranslate"><span class="pre">--converge-tol</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">CONVERGE_TOL</span></code> - stop once R(obs) changes by less than this many percentage points between macrocycles (default: 0.0)</p></li>
+<li><p id="formfactory-refine-dynamical---fix-thickness"><a class="reference internal" href="#formfactory-refine-dynamical---fix-thickness" title="formfactory refine dynamical --fix-thickness"><strong><code class="docutils literal notranslate"><span class="pre">--fix-thickness</span></code></strong></a> - do not refine thickness, tilt and beam spread</p></li>
+<li><p id="formfactory-refine-dynamical---exclude-frames"><a class="reference internal" href="#formfactory-refine-dynamical---exclude-frames" title="formfactory refine dynamical --exclude-frames"><strong><code class="docutils literal notranslate"><span class="pre">--exclude-frames</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">EXCLUDE_FRAMES</span></code> - comma-separated 0-based frames left out of the least squares (they stay in the Bloch calculation), besides the unused .m42 zones</p></li>
+<li><p id="formfactory-refine-dynamical---folds"><a class="reference internal" href="#formfactory-refine-dynamical---folds" title="formfactory refine dynamical --folds"><strong><code class="docutils literal notranslate"><span class="pre">--folds</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FOLDS</span></code> - K-fold R_free over symmetry-unique reflections: refine on all data, then on each fold's work set from the input model, and pool R_free; each fold refines one HAR round with the form factors of the input geometry (default: 0)</p></li>
+<li><p id="formfactory-refine-dynamical---fold-cycles"><a class="reference internal" href="#formfactory-refine-dynamical---fold-cycles" title="formfactory refine dynamical --fold-cycles"><strong><code class="docutils literal notranslate"><span class="pre">--fold-cycles</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FOLD_CYCLES</span></code> - macrocycles of each fold, started from the input geometry, thickness, tilt and mosaic (default: <span>--cycles</span>)</p></li>
+<li><p id="formfactory-refine-dynamical---free-seed"><a class="reference internal" href="#formfactory-refine-dynamical---free-seed" title="formfactory refine dynamical --free-seed"><strong><code class="docutils literal notranslate"><span class="pre">--free-seed</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FREE_SEED</span></code> - random seed of the assignment of the <span>--folds</span> (default: 0)</p></li>
+<li><p id="formfactory-refine-dynamical---distributed"><a class="reference internal" href="#formfactory-refine-dynamical---distributed" title="formfactory refine dynamical --distributed"><strong><code class="docutils literal notranslate"><span class="pre">--distributed</span></code></strong></a> - shard the frames over the processes of a torchrun launch (one device per rank); with <span>--folds</span>, share out the refinements instead: rank 0 refines against all reflections and the folds go to the ranks in turn</p></li>
+<li><p id="formfactory-refine-dynamical---g-max"><a class="reference internal" href="#formfactory-refine-dynamical---g-max" title="formfactory refine dynamical --g-max"><strong><code class="docutils literal notranslate"><span class="pre">--g-max</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">G_MAX</span></code> - beam cut-off, 1/A (default: 1.9)</p></li>
+<li><p id="formfactory-refine-dynamical---g-max-refine"><a class="reference internal" href="#formfactory-refine-dynamical---g-max-refine" title="formfactory refine dynamical --g-max-refine"><strong><code class="docutils literal notranslate"><span class="pre">--g-max-refine</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">G_MAX_REFINE</span> <span class="pre">[G_MAX_REFINE</span> <span class="pre">...]</span></code> - resolution cut-off of the reflections in the least squares (one value, or one per crystal; default <span>--g-max</span>)</p></li>
+<li><p id="formfactory-refine-dynamical---sg-matrix"><a class="reference internal" href="#formfactory-refine-dynamical---sg-matrix" title="formfactory refine dynamical --sg-matrix"><strong><code class="docutils literal notranslate"><span class="pre">--sg-matrix</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">SG_MATRIX</span></code> - largest excitation error of a beam in the Bloch matrix, 1/A (Jana's sgmax) (default: 0.01)</p></li>
+<li><p id="formfactory-refine-dynamical---sg-refine"><a class="reference internal" href="#formfactory-refine-dynamical---sg-refine" title="formfactory refine dynamical --sg-refine"><strong><code class="docutils literal notranslate"><span class="pre">--sg-refine</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">SG_REFINE</span></code> - largest excitation error of a refined reflection, 1/A (Jana's sgmaxr) (default: 0.1)</p></li>
+<li><p id="formfactory-refine-dynamical---rsg-max"><a class="reference internal" href="#formfactory-refine-dynamical---rsg-max" title="formfactory refine dynamical --rsg-max"><strong><code class="docutils literal notranslate"><span class="pre">--rsg-max</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">RSG_MAX</span> <span class="pre">[RSG_MAX</span> <span class="pre">...]</span></code> - largest R_Sg of a refined reflection, Jana's csgmaxr (one value, or one per crystal) (default: 0.66)</p></li>
+<li><p id="formfactory-refine-dynamical---dsg-min"><a class="reference internal" href="#formfactory-refine-dynamical---dsg-min" title="formfactory refine dynamical --dsg-min"><strong><code class="docutils literal notranslate"><span class="pre">--dsg-min</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">DSG_MIN</span> <span class="pre">[DSG_MIN</span> <span class="pre">...]</span></code> - smallest margin of a refined reflection inside the rocking range, Jana's dsgmin (one value, or one per crystal) (default: 0.0)</p></li>
+<li><p id="formfactory-refine-dynamical---steps-per-degree"><a class="reference internal" href="#formfactory-refine-dynamical---steps-per-degree" title="formfactory refine dynamical --steps-per-degree"><strong><code class="docutils literal notranslate"><span class="pre">--steps-per-degree</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">STEPS_PER_DEGREE</span></code> - integration steps per degree of frame rotation (default: 90.0)</p></li>
+<li><p id="formfactory-refine-dynamical---absorption"><a class="reference internal" href="#formfactory-refine-dynamical---absorption" title="formfactory refine dynamical --absorption"><strong><code class="docutils literal notranslate"><span class="pre">--absorption</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">ABSORPTION</span></code> - absorptive potential as a fraction a of the elastic one, U_g -&gt; U_g (1 + i a) (default: 0.0)</p></li>
+<li><p id="formfactory-refine-dynamical---thickness-model"><a class="reference internal" href="#formfactory-refine-dynamical---thickness-model" title="formfactory refine dynamical --thickness-model"><strong><code class="docutils literal notranslate"><span class="pre">--thickness-model</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{crystal,tilt}</span></code> - how thickness varies with the frame: one value per crystal, or Jana's tilt law (default: tilt)</p></li>
+<li><p id="formfactory-refine-dynamical---mosaic"><a class="reference internal" href="#formfactory-refine-dynamical---mosaic" title="formfactory refine dynamical --mosaic"><strong><code class="docutils literal notranslate"><span class="pre">--mosaic</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">MOSAIC</span></code> - starting beam spread, degrees (refined with the thickness); 0 = off (default: 0.008)</p></li>
+<li><p id="formfactory-refine-dynamical---solver"><a class="reference internal" href="#formfactory-refine-dynamical---solver" title="formfactory refine dynamical --solver"><strong><code class="docutils literal notranslate"><span class="pre">--solver</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{eigh,matrix_exp}</span></code> - propagator: eigh (fastest) or matrix_exp (differentiable on degenerate beam sets) (default: eigh)</p></li>
+<li><p id="formfactory-refine-dynamical---thickness-profile"><a class="reference internal" href="#formfactory-refine-dynamical---thickness-profile" title="formfactory refine dynamical --thickness-profile"><strong><code class="docutils literal notranslate"><span class="pre">--thickness-profile</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{flat,ribbon}</span></code> - thickness distribution across the crystal: one thickness, or a ribbon (lens) cross-section (default: ribbon)</p></li>
+<li><p id="formfactory-refine-dynamical---flatness"><a class="reference internal" href="#formfactory-refine-dynamical---flatness" title="formfactory refine dynamical --flatness"><strong><code class="docutils literal notranslate"><span class="pre">--flatness</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FLATNESS</span></code> - ribbon flatness, maximum thickness over width (default: 0.3)</p></li>
+<li><p id="formfactory-refine-dynamical---thickness-points"><a class="reference internal" href="#formfactory-refine-dynamical---thickness-points" title="formfactory refine dynamical --thickness-points"><strong><code class="docutils literal notranslate"><span class="pre">--thickness-points</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">THICKNESS_POINTS</span></code> - thickness intervals that sample the ribbon (default: 8)</p></li>
+<li><p id="formfactory-refine-dynamical---block"><a class="reference internal" href="#formfactory-refine-dynamical---block" title="formfactory refine dynamical --block"><strong><code class="docutils literal notranslate"><span class="pre">--block</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">BLOCK</span></code> - integration points sharing one beam list (default: 16)</p></li>
+<li><p id="formfactory-refine-dynamical---no-checkpoint"><a class="reference internal" href="#formfactory-refine-dynamical---no-checkpoint" title="formfactory refine dynamical --no-checkpoint"><strong><code class="docutils literal notranslate"><span class="pre">--no-checkpoint</span></code></strong></a> - keep the Bloch forward pass for the backward pass (faster, more memory)</p></li>
+<li><p id="formfactory-refine-dynamical---gpu-memory"><a class="reference internal" href="#formfactory-refine-dynamical---gpu-memory" title="formfactory refine dynamical --gpu-memory"><strong><code class="docutils literal notranslate"><span class="pre">--gpu-memory</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">GPU_MEMORY</span></code> - memory in GB that one batch of Bloch matrices may take on the device (default: an eighth of the free device memory, 2 on a CPU)</p></li>
+<li><p id="formfactory-refine-dynamical---precision"><a class="reference internal" href="#formfactory-refine-dynamical---precision" title="formfactory refine dynamical --precision"><strong><code class="docutils literal notranslate"><span class="pre">--precision</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{single,double}</span></code> - floating-point precision of the Bloch-wave calculation: single or double; the route has no mixed precision (default: single)</p></li>
+</ul>
+</section>
+<section id="formfactory-refine-dynamical-structure-settings-(a-flag-overrides-NAME.formfactory.yaml)">
+<h3>structure settings (a flag overrides NAME.formfactory.yaml)<a class="headerlink" href="#formfactory-refine-dynamical-structure-settings-(a-flag-overrides-NAME.formfactory.yaml)" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-dynamical---unit"><a class="reference internal" href="#formfactory-refine-dynamical---unit" title="formfactory refine dynamical --unit"><strong><code class="docutils literal notranslate"><span class="pre">--unit</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{cell,molecule}</span></code> - predict the periodic cell, or each molecule in isolation with the charge and multiplicity settings (open-shell metal crystals, where no single cell multiplicity applies) (default: cell)</p></li>
+<li><p id="formfactory-refine-dynamical---charge"><a class="reference internal" href="#formfactory-refine-dynamical---charge" title="formfactory refine dynamical --charge"><strong><code class="docutils literal notranslate"><span class="pre">--charge</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">CHARGE</span></code> - unit molecule: net charge of each molecule; ignored with unit cell, which predicts a neutral cell (a fragment carries its own charge) (default: 0)</p></li>
+<li><p id="formfactory-refine-dynamical---multiplicity"><a class="reference internal" href="#formfactory-refine-dynamical---multiplicity" title="formfactory refine dynamical --multiplicity"><strong><code class="docutils literal notranslate"><span class="pre">--multiplicity</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">MULTIPLICITY</span></code> - unit molecule: 2S + 1 of each molecule (default: 1)</p></li>
+<li><p id="formfactory-refine-dynamical---fragment"><a class="reference internal" href="#formfactory-refine-dynamical---fragment" title="formfactory refine dynamical --fragment"><strong><code class="docutils literal notranslate"><span class="pre">--fragment</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">ATOMS:CHARGE:MULTIPLICITY</span></code> - unit cell: predict these atoms on their own as a molecule with this net charge and 2S + 1, bonded H joining them and hydrogen caps on the bonds cut; the atoms are labels (FE1) or label and residue number (FE_54), each optionally with ~N to add the atoms within N bonds (FE_54~1); one or several fragments, none by default</p></li>
+</ul>
+</section>
+<section id="formfactory-refine-dynamical-density-model-and-hardware">
+<h3>density model and hardware<a class="headerlink" href="#formfactory-refine-dynamical-density-model-and-hardware" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-dynamical---model"><a class="reference internal" href="#formfactory-refine-dynamical---model" title="formfactory refine dynamical --model"><strong><code class="docutils literal notranslate"><span class="pre">--model</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">MODEL</span></code> - density model: a name (pet-rho-omol-l, or pet-rho-omol-l:1.0.0 for a fixed version) or a checkpoint file (.ckpt, or an exported .pt) (default: pet-rho-omol-l)</p></li>
+<li><p id="formfactory-refine-dynamical---device"><a class="reference internal" href="#formfactory-refine-dynamical---device" title="formfactory refine dynamical --device"><strong><code class="docutils literal notranslate"><span class="pre">--device</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">DEVICE</span></code> - where the density is computed: cpu, cuda (the GPU), cuda:N for a given GPU, mps, or auto: cuda if a GPU is available, else cpu (default: auto)</p></li>
+<li><p id="formfactory-refine-dynamical---partition"><a class="reference internal" href="#formfactory-refine-dynamical---partition" title="formfactory refine dynamical --partition"><strong><code class="docutils literal notranslate"><span class="pre">--partition</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{hirshfeld,ri}</span></code> - atomic partition of the density: Hirshfeld stockholder split, or RI (every auxiliary function assigned to its own atom) (default: hirshfeld)</p></li>
+<li><p id="formfactory-refine-dynamical---deterministic"><a class="reference internal" href="#formfactory-refine-dynamical---deterministic" title="formfactory refine dynamical --deterministic"><strong><code class="docutils literal notranslate"><span class="pre">--deterministic</span></code></strong></a> - identical results on repeated GPU runs (deterministic arithmetic), slightly slower</p></li>
+</ul>
+</section>
+</div>
+</section>
+<section id="formfactory-refine-prepare-cif">
+<h2>formfactory refine prepare cif<a class="headerlink" href="#formfactory-refine-prepare-cif" title="Link to this heading">¶</a></h2>
+<p>To write <code class="docutils literal notranslate"><span class="pre">OUT/m.ins</span></code> and <code class="docutils literal notranslate"><span class="pre">OUT/m.hkl</span></code> from a CIF and its reflections, use the command below.
+It calls SHELXL unless formfactory can compute the X-ray dispersion values directly. See
+<a class="reference internal" href="../guides/engine.html#engine-refine"><span class="std std-ref">Running a first refinement</span></a> for the alternatives if you already have SHELX inputs.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>formfactory<span class="w"> </span>refine<span class="w"> </span>prepare<span class="w"> </span>cif<span class="w"> </span>CIF<span class="w"> </span>OUT
+</pre></div>
+</div>
+<div class="docutils container">
+<div class="sphinx-argparse-cli-wrap highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">formfactory</span> <span class="n">refine</span> <span class="n">prepare</span> <span class="n">cif</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">fobs</span> <span class="n">FOBS</span><span class="p">]</span> <span class="n">cif</span> <span class="n">out</span>
+</pre></div>
+</div>
+<section id="formfactory-refine-prepare-cif-positional-arguments">
+<h3>positional arguments<a class="headerlink" href="#formfactory-refine-prepare-cif-positional-arguments" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-prepare-cif-cif"><a class="reference internal" href="#formfactory-refine-prepare-cif-cif" title="formfactory refine prepare cif cif"><strong><code class="docutils literal notranslate"><span class="pre">cif</span></code></strong></a> - structure CIF</p></li>
+<li><p id="formfactory-refine-prepare-cif-out"><a class="reference internal" href="#formfactory-refine-prepare-cif-out" title="formfactory refine prepare cif out"><strong><code class="docutils literal notranslate"><span class="pre">out</span></code></strong></a> - output directory</p></li>
+</ul>
+</section>
+<section id="formfactory-refine-prepare-cif-options">
+<h3>options<a class="headerlink" href="#formfactory-refine-prepare-cif-options" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-prepare-cif--h"><span id="formfactory-refine-prepare-cif---help"></span><a class="reference internal" href="#formfactory-refine-prepare-cif--h" title="formfactory refine prepare cif -h"><strong><code class="docutils literal notranslate"><span class="pre">-h</span></code></strong></a>, <a class="reference internal" href="#formfactory-refine-prepare-cif---help" title="formfactory refine prepare cif --help"><strong><code class="docutils literal notranslate"><span class="pre">--help</span></code></strong></a> - show this help message and exit</p></li>
+<li><p id="formfactory-refine-prepare-cif---fobs"><a class="reference internal" href="#formfactory-refine-prepare-cif---fobs" title="formfactory refine prepare cif --fobs"><strong><code class="docutils literal notranslate"><span class="pre">--fobs</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">FOBS</span></code> - CIF-format reflection file (default: CIF.hkl)</p></li>
+</ul>
+</section>
+</div>
+</section>
+<section id="formfactory-refine-report">
+<h2>formfactory refine report<a class="headerlink" href="#formfactory-refine-report" title="Link to this heading">¶</a></h2>
+<div class="admonition-experimental admonition">
+<p class="admonition-title">Experimental</p>
+<p><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">report</span></code> is tested for consistency with the rest of the package only, and logs a warning when it is used.</p>
+</div>
+<p>To write the report of a run directory, use:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>formfactory<span class="w"> </span>refine<span class="w"> </span>report<span class="w"> </span>RUN
+</pre></div>
+</div>
+<div class="docutils container">
+<div class="sphinx-argparse-cli-wrap highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">formfactory</span> <span class="n">refine</span> <span class="n">report</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="n">runs</span> <span class="p">[</span><span class="n">runs</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="formfactory-refine-report-positional-arguments">
+<h3>positional arguments<a class="headerlink" href="#formfactory-refine-report-positional-arguments" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-report-runs"><a class="reference internal" href="#formfactory-refine-report-runs" title="formfactory refine report runs"><strong><code class="docutils literal notranslate"><span class="pre">runs</span></code></strong></a> - run directories (with result.json)</p></li>
+</ul>
+</section>
+<section id="formfactory-refine-report-options">
+<h3>options<a class="headerlink" href="#formfactory-refine-report-options" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-report--h"><span id="formfactory-refine-report---help"></span><a class="reference internal" href="#formfactory-refine-report--h" title="formfactory refine report -h"><strong><code class="docutils literal notranslate"><span class="pre">-h</span></code></strong></a>, <a class="reference internal" href="#formfactory-refine-report---help" title="formfactory refine report --help"><strong><code class="docutils literal notranslate"><span class="pre">--help</span></code></strong></a> - show this help message and exit</p></li>
+</ul>
+</section>
+</div>
+</section>
+<section id="formfactory-refine-map">
+<h2>formfactory refine map<a class="headerlink" href="#formfactory-refine-map" title="Link to this heading">¶</a></h2>
+<p>To write a difference map and its peak list, use:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>formfactory<span class="w"> </span>refine<span class="w"> </span>map<span class="w"> </span>RUN<span class="w"> </span>--kind<span class="w"> </span>difference
+</pre></div>
+</div>
+<div class="docutils container">
+<div class="sphinx-argparse-cli-wrap highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">formfactory</span> <span class="n">refine</span> <span class="nb">map</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">kind</span> <span class="p">{</span><span class="n">difference</span><span class="p">,</span><span class="n">fo</span><span class="p">,</span><span class="n">fc</span><span class="p">,</span><span class="mi">2</span><span class="n">fo</span><span class="o">-</span><span class="n">fc</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">spacing</span> <span class="n">A</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">out</span> <span class="n">OUT</span><span class="p">]</span>
+                       <span class="p">[</span><span class="o">--</span><span class="n">peaks</span> <span class="n">PEAKS</span><span class="p">]</span>
+                       <span class="n">run</span>
+</pre></div>
+</div>
+<section id="formfactory-refine-map-positional-arguments">
+<h3>positional arguments<a class="headerlink" href="#formfactory-refine-map-positional-arguments" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-map-run"><a class="reference internal" href="#formfactory-refine-map-run" title="formfactory refine map run"><strong><code class="docutils literal notranslate"><span class="pre">run</span></code></strong></a> - run directory (engine output with coefficients.npz)</p></li>
+</ul>
+</section>
+<section id="formfactory-refine-map-options">
+<h3>options<a class="headerlink" href="#formfactory-refine-map-options" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p id="formfactory-refine-map--h"><span id="formfactory-refine-map---help"></span><a class="reference internal" href="#formfactory-refine-map--h" title="formfactory refine map -h"><strong><code class="docutils literal notranslate"><span class="pre">-h</span></code></strong></a>, <a class="reference internal" href="#formfactory-refine-map---help" title="formfactory refine map --help"><strong><code class="docutils literal notranslate"><span class="pre">--help</span></code></strong></a> - show this help message and exit</p></li>
+<li><p id="formfactory-refine-map---kind"><a class="reference internal" href="#formfactory-refine-map---kind" title="formfactory refine map --kind"><strong><code class="docutils literal notranslate"><span class="pre">--kind</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">{difference,fo,fc,2fo-fc}</span></code> - map coefficients (default: <code class="docutils literal notranslate"><span class="pre">2fo-fc</span></code>)</p></li>
+<li><p id="formfactory-refine-map---spacing"><a class="reference internal" href="#formfactory-refine-map---spacing" title="formfactory refine map --spacing"><strong><code class="docutils literal notranslate"><span class="pre">--spacing</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">A</span></code> - grid spacing, Å (default: <code class="docutils literal notranslate"><span class="pre">0.25</span></code>)</p></li>
+<li><p id="formfactory-refine-map---out"><a class="reference internal" href="#formfactory-refine-map---out" title="formfactory refine map --out"><strong><code class="docutils literal notranslate"><span class="pre">--out</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">OUT</span></code> - cube file (default RUN/KIND.cube)</p></li>
+<li><p id="formfactory-refine-map---peaks"><a class="reference internal" href="#formfactory-refine-map---peaks" title="formfactory refine map --peaks"><strong><code class="docutils literal notranslate"><span class="pre">--peaks</span></code></strong></a> <code class="docutils literal notranslate"><span class="pre">PEAKS</span></code> - peaks (and holes) to list (default: <code class="docutils literal notranslate"><span class="pre">20</span></code>)</p></li>
+</ul>
+</section>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="settings.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Settings</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="cli.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Command line</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Paolo Pegolo
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Engine command line</a><ul>
+<li><a class="reference internal" href="#formfactory-refine-kinematical">formfactory refine kinematical</a></li>
+<li><a class="reference internal" href="#formfactory-refine-dynamical">formfactory refine dynamical</a></li>
+<li><a class="reference internal" href="#formfactory-refine-prepare-cif">formfactory refine prepare cif</a></li>
+<li><a class="reference internal" href="#formfactory-refine-report">formfactory refine report</a></li>
+<li><a class="reference internal" href="#formfactory-refine-map">formfactory refine map</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/maps3d.js?v=ea890104"></script>
+    </body>
+</html>

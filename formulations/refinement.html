@@ -1,0 +1,1058 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Dynamical diffraction (experimental)" href="dynamical.html"><link rel="prev" title="Structure factors and tables" href="structure-factors.html">
+        <link rel="prefetch" href="../_static/logo-name-light.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-name-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon-light.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Refinement - formfactory 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_argparse_cli.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8e22a3f9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">formfactory 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo-name-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-name-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Refinement tutorials</a><input aria-label="Toggle navigation of Refinement tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-shelxl.html">L-alanine in SHELXL and ShelXle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-olex2.html">L-alanine in Olex2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/pdb-3ui4.html">A protein from the PDB: 3UI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-ed.html">Kinematical electron diffraction: glycine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-dynamical.html">Dynamical electron diffraction: glycine</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Python examples</a><input aria-label="Toggle navigation of Python examples" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_form_factors.html">Atomic form factors: IAM and ML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_deformation_density.html">Deformation density of L-alanine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_tables.html">Writing and reading the tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_electron_form_factors.html">Electron form factors from X-ray form factors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_refinement.html">Refining L-alanine with spherical and ML form factors</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Refinement guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxle.html">ShelXle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxl.html">SHELXL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/olex2.html">Olex2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/electron.html">Electron diffraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/validity.html">Where the model applies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/deposition.html">Deposition</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Experimental engine</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/engine.html">Refinement engine</a><input aria-label="Toggle navigation of Refinement engine" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/input.html">Engine input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/outputs.html">Engine outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/dynamical.html">Dynamical electron diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/clusters.html">Clusters and several GPUs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">From a structure to a form-factor table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Mathematical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="density.html">The predicted density</a></li>
+<li class="toctree-l1"><a class="reference internal" href="form-factors.html">Atomic form factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structure-factors.html">Structure factors and tables</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Refinement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamical.html">Dynamical diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/engine-cli.html">Engine command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/combinations.html">Combinations of options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/tables.html">Table formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/environment.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/python.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/data-flow.html">Data flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/modules.html">Module map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/recipes.html">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/conventions.html">Coding conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/testing.html">Tests and golden data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/development.html">Checks and builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits and data</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/blob/main/docs/src/formulations/refinement.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/edit/main/docs/src/formulations/refinement.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="refinement">
+<h1>Refinement<a class="headerlink" href="#refinement" title="Link to this heading">¶</a></h1>
+<p>The <a class="reference internal" href="../guides/engine.html"><span class="doc">refinement engine</span></a> minimises the objective below and derives
+standard uncertainties from its normal matrix. The two approaches differ in how they
+treat the dependence of form factors on geometry. For a worked example, see
+<a class="reference internal" href="../examples/plot_refinement.html"><span class="doc">the L-alanine refinement</span></a>.</p>
+<section id="sec-engine-theory">
+<span id="the-least-squares-objective"></span><h2>The least-squares objective<a class="headerlink" href="#sec-engine-theory" title="Link to this heading">¶</a></h2>
+<p>The refinement minimises the SHELXL-weighted sum on <span class="math notranslate nohighlight">\(F^2\)</span>, plus the restraints:</p>
+<div class="math-wrapper docutils container" id="equation-eq-s">
+<div class="math notranslate nohighlight" id="equation-eq-s">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-s" title="Link to this equation">¶</a></span>\[S = \sum_{\mathbf h} w_{\mathbf h}\,\big(F_o^2 - k\,|F_c^{*}|^2\big)^2
+ \;+\; K\left[\sum_r \Big(\frac{\varrho_r-t_r}{\sigma_r}\Big)^2 + \sum_i \delta_i^2\right]\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(F_o^2\)</span> are the measured intensities, <span class="math notranslate nohighlight">\(k\)</span> the overall scale (refined or fitted at the start), <span class="math notranslate nohighlight">\(F_c^*\)</span> the
+calculated structure factor with extinction, and <span class="math notranslate nohighlight">\(\varrho_r\)</span> the value of restraint <span class="math notranslate nohighlight">\(r\)</span> with target <span class="math notranslate nohighlight">\(t_r\)</span> and
+standard uncertainty <span class="math notranslate nohighlight">\(\sigma_r\)</span>. The last sum is the <code class="docutils literal notranslate"><span class="pre">SUMP</span></code> restraint on the free variables, with each deviation <span class="math notranslate nohighlight">\(\delta_i\)</span> in
+units of its esd. The factor</p>
+<div class="math-wrapper docutils container" id="equation-eq-restraint-scale">
+<div class="math notranslate nohighlight" id="equation-eq-restraint-scale">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-restraint-scale" title="Link to this equation">¶</a></span>\[K=\frac{1}{n}\sum_{\mathbf h} w_{\mathbf h}\,\big(F_o^2 - k\,|F_c^{*}|^2\big)^2=\mathrm{GooF}^2\,\frac{n-p}{n}\]</div>
+</div>
+<p>makes the restraint esds absolute, as in SHELXL (<span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(p\)</span> as in <a class="reference internal" href="#equation-eq-indices">(4)</a>). It is the mean
+weighted squared residual of the reflections alone: the number of restraints and the restrained
+<span class="math notranslate nohighlight">\(S\)</span> do not enter, and every geometry and ADP restraint kind has the same <span class="math notranslate nohighlight">\(K\)</span>. SHELXL's restraint weights
+match this <span class="math notranslate nohighlight">\(K\)</span> in refinements that vary <span class="math notranslate nohighlight">\(n\)</span> (<code class="docutils literal notranslate"><span class="pre">SHEL</span></code>) and <span class="math notranslate nohighlight">\(p\)</span> (fixed and free parameters)
+independently.</p>
+<p>The weights are the SHELX ones, from the <code class="docutils literal notranslate"><span class="pre">WGHT</span> <span class="pre">a</span> <span class="pre">b</span></code> card (default <span class="math notranslate nohighlight">\(0.1\)</span>, <span class="math notranslate nohighlight">\(0\)</span>):</p>
+<div class="math-wrapper docutils container" id="equation-eq-weights">
+<div class="math notranslate nohighlight" id="equation-eq-weights">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-weights" title="Link to this equation">¶</a></span>\[w_{\mathbf h} = \frac{1}{\sigma^2(F_o^2) + (aP)^2 + b\,k\,e\,P},
+\qquad P = \frac{\max(F_o^2,0) + 2\,k|F_c^*|^2}{3}\]</div>
+</div>
+<p>Here <span class="math notranslate nohighlight">\(e=|F_c^*|^2/|F_c|^2\)</span> is the extinction factor (<a class="reference internal" href="#equation-eq-exti">(6)</a>), equal to 1 without
+<code class="docutils literal notranslate"><span class="pre">EXTI</span></code>. The equation expresses SHELXL's weights <span class="math notranslate nohighlight">\(1/(\sigma^2+(aP)^2+bP)\)</span> in data units.
+On the absolute scale SHELXL divides <span class="math notranslate nohighlight">\(F_o^2\)</span> and <span class="math notranslate nohighlight">\(\sigma\)</span> by <span class="math notranslate nohighlight">\(k e\)</span>.</p>
+<p>The first macrocycle uses weights calculated from the starting <span class="math notranslate nohighlight">\(F_c\)</span>. Later cycles use
+<span class="math notranslate nohighlight">\(0.3\,w_\text{new}+0.7\,w_\text{old}\)</span>. This damping prevents the data term from growing
+at each refit when the goodness of fit is far from 1. The restraint factor <span class="math notranslate nohighlight">\(K\)</span>
+(<a class="reference internal" href="#equation-eq-restraint-scale">(2)</a>) uses the current weights.</p>
+<p>For the final agreement indices and standard uncertainties, the engine refits the
+weights without damping. The agreement indices are</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[R_1=\frac{\sum\big||F_o|-|F_c|\big|}{\sum|F_o|}\ \ (F_o^2&gt;2\sigma),\qquad
+wR_2=\sqrt{\frac{\sum w(F_o^2-F_c^2)^2}{\sum wF_o^4}}\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-indices">
+<div class="math notranslate nohighlight" id="equation-eq-indices">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-indices" title="Link to this equation">¶</a></span>\[\mathrm{GooF}=\sqrt{\frac{\sum w(F_o^2-F_c^2)^2}{n-p}}\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(n\)</span> reflections in the working set and <span class="math notranslate nohighlight">\(p\)</span> refined parameters. Reflections held out for
+cross-validation have zero weight in <a class="reference internal" href="#equation-eq-s">(1)</a> and give <span class="math notranslate nohighlight">\(R_{1,\text{free}}\)</span>.</p>
+</section>
+<section id="rigid-groups">
+<h2>Rigid groups<a class="headerlink" href="#rigid-groups" title="Link to this heading">¶</a></h2>
+<p>An <code class="docutils literal notranslate"><span class="pre">AFIX</span></code> rigid group (<code class="docutils literal notranslate"><span class="pre">n</span></code> = 6, or 9 for one of variable size) places its atoms <span class="math notranslate nohighlight">\(i\)</span> about its first
+atom,</p>
+<div class="math-wrapper docutils container" id="equation-eq-rigid">
+<div class="math notranslate nohighlight" id="equation-eq-rigid">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-rigid" title="Link to this equation">¶</a></span>\[\mathbf x_i = \mathbf x_1 + (1+s)\,\mathbf R(\boldsymbol\omega)\,\mathbf r_i,
+\qquad
+\mathbf R(\boldsymbol\omega) = \mathbf I + \frac{2}{1+|\mathbf q|^2}\left(\mathbf Q + \mathbf Q^2\right),
+\quad \mathbf q = \boldsymbol\omega/2\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf x_1\)</span> is a position parameter like any other, <span class="math notranslate nohighlight">\(\mathbf r_i\)</span> the offset of atom <span class="math notranslate nohighlight">\(i\)</span> at the start of the
+macrocycle, <span class="math notranslate nohighlight">\(\mathbf Q\)</span> the cross-product matrix of <span class="math notranslate nohighlight">\(\mathbf q\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol\omega\)</span> (rad) the rotation and <span class="math notranslate nohighlight">\(s\)</span> the
+size change (<span class="math notranslate nohighlight">\(n\)</span> = 9 only). <span class="math notranslate nohighlight">\(\mathbf R\)</span> is the Cayley map, a rotation for every <span class="math notranslate nohighlight">\(\boldsymbol\omega\)</span> and
+<span class="math notranslate nohighlight">\(\mathbf I + [\boldsymbol\omega]_\times\)</span> to first order. At the start of every macrocycle <span class="math notranslate nohighlight">\(\mathbf r_i\)</span> takes the
+rotation and size and <span class="math notranslate nohighlight">\(\boldsymbol\omega\)</span> and <span class="math notranslate nohighlight">\(s\)</span> return to zero, which is how SHELXL reports its group parameters
+in every cycle. There the Jacobian columns are
+<span class="math notranslate nohighlight">\(\partial F/\partial\boldsymbol\omega = \sum_i \mathbf r_i \times \partial F/\partial\mathbf x_i\)</span> and
+<span class="math notranslate nohighlight">\(\partial F/\partial s = \sum_i \mathbf r_i\cdot\partial F/\partial\mathbf x_i\)</span>, summed over the group atoms and
+the hydrogens riding on them. A hexagon or pentagon group (<span class="math notranslate nohighlight">\(m\)</span> = 6 or 5) starts from the regular polygon of side
+<span class="math notranslate nohighlight">\(d\)</span> that minimises <span class="math notranslate nohighlight">\(\sum_i|\mathbf x_i-\mathbf p_i|^2\)</span> over the atoms other than hydrogen (the Kabsch fit of the
+polygon <span class="math notranslate nohighlight">\(\mathbf p_i\)</span>).</p>
+<p>A riding hydrogen (<code class="docutils literal notranslate"><span class="pre">AFIX</span> <span class="pre">mn</span></code>, <code class="docutils literal notranslate"><span class="pre">n</span></code> = 3 or 7) keeps its coordinates in the frame of the bonds of its pivot
+atom. For a methyl or hydroxyl group (<span class="math notranslate nohighlight">\(m\)</span> = 13 or 14) whose pivot has one other neighbour, <code class="docutils literal notranslate"><span class="pre">n</span></code> = 7 adds one
+parameter, the torsion of the group about that bond, and <code class="docutils literal notranslate"><span class="pre">n</span></code> = 3 holds the torsion of the input coordinates,
+as in SHELXL.</p>
+</section>
+<section id="restraints">
+<h2>Restraints<a class="headerlink" href="#restraints" title="Link to this heading">¶</a></h2>
+<p>Each restraint kind is a residual function of the positions and displacement tensors, divided by its
+esd and squared, and distances are taken to the nearest
+lattice image.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Card</p></th>
+<th class="head"><p>Residual</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DFIX</span></code>, <code class="docutils literal notranslate"><span class="pre">DANG</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(d-t\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SADI</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sqrt n\,(d_k-\bar d)\)</span> over <span class="math notranslate nohighlight">\(n\)</span> distances</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLAT</span></code></p></td>
+<td><p>triple products <span class="math notranslate nohighlight">\((\mathbf x_2-\mathbf x_1)\times(\mathbf x_3-\mathbf x_1)\cdot(\mathbf x_k-\mathbf x_1)\)</span>, <span class="math notranslate nohighlight">\(k\ge4\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RIGU</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(U_{zz}\)</span>, <span class="math notranslate nohighlight">\(U_{xz}\)</span>, <span class="math notranslate nohighlight">\(U_{yz}\)</span> of the two atoms equal in a frame with <span class="math notranslate nohighlight">\(z\)</span> along the bond, esds <span class="math notranslate nohighlight">\(s\,g\)</span>, <span class="math notranslate nohighlight">\(s\,g^2\)</span>, <span class="math notranslate nohighlight">\(s\,g^3\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELU</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(U_{zz}\)</span> of the two atoms equal along the bond</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ISOR</span></code></p></td>
+<td><p>the six components of <span class="math notranslate nohighlight">\(\mathbf U-U_\text{eq}\mathbb 1\)</span> of the crystal axes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SIMU</span></code></p></td>
+<td><p>the six components of <span class="math notranslate nohighlight">\(\mathbf U_i-\mathbf U_j\)</span> of the crystal axes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">RIGU</span></code> and <code class="docutils literal notranslate"><span class="pre">DELU</span></code> act on the 1,2 and 1,3 pairs with esds <span class="math notranslate nohighlight">\(s_1\)</span> and <span class="math notranslate nohighlight">\(s_2\)</span> of the cards. Without atom
+names, <code class="docutils literal notranslate"><span class="pre">RIGU</span></code>, <code class="docutils literal notranslate"><span class="pre">DELU</span></code> and <code class="docutils literal notranslate"><span class="pre">ISOR</span></code> apply to the non-hydrogen atoms with anisotropic displacement
+parameters; a residue qualifier (<code class="docutils literal notranslate"><span class="pre">ISOR_ALA</span></code>, <code class="docutils literal notranslate"><span class="pre">RIGU_12</span></code>, <code class="docutils literal notranslate"><span class="pre">DELU_*</span></code>) limits them to the atoms of each
+residue it names, and the pairs to those bonded within that residue. An atom or pair that several
+cards of one kind restrain takes the smallest of their esds.</p>
+<p><code class="docutils literal notranslate"><span class="pre">RIGU</span></code> and <code class="docutils literal notranslate"><span class="pre">SIMU</span></code> follow SHELXL, as its restraint listing shows them. In a <code class="docutils literal notranslate"><span class="pre">RIGU</span></code> pair <span class="math notranslate nohighlight">\(z\)</span> lies along
+the bond, <span class="math notranslate nohighlight">\(y\)</span> along the part of the unit vector <span class="math notranslate nohighlight">\((0.3845, 0.6185, 0.6853)\)</span> (fitted to about four significant figures) normal to <span class="math notranslate nohighlight">\(z\)</span>, and
+<span class="math notranslate nohighlight">\(\mathbf x=\mathbf y\times\mathbf z\)</span>. The esds of <span class="math notranslate nohighlight">\(U_{zz}\)</span>, <span class="math notranslate nohighlight">\(U_{xz}\)</span> and <span class="math notranslate nohighlight">\(U_{yz}\)</span> are <span class="math notranslate nohighlight">\(s\,g\)</span>, <span class="math notranslate nohighlight">\(s\,g^2\)</span>
+and <span class="math notranslate nohighlight">\(s\,g^3\)</span>, with <span class="math notranslate nohighlight">\(g=d\sqrt{1+(U_{\text{eq},A}+U_{\text{eq},B})/p^2}\)</span>, <span class="math notranslate nohighlight">\(p=0.4\)</span> Å, <span class="math notranslate nohighlight">\(d\)</span> the
+distance and <span class="math notranslate nohighlight">\(s\)</span> the esd of the card. <span class="math notranslate nohighlight">\(U_{zz}\)</span> is left out when the atomic numbers differ by more than 7.
+In an oblique cell SHELXL multiplies the <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> components of the frame vectors by
+<span class="math notranslate nohighlight">\(\sqrt{3/(aa^*+bb^*+cc^*)}\)</span>, and so does the engine. <code class="docutils literal notranslate"><span class="pre">DELU</span></code> has the same factor in its vector <span class="math notranslate nohighlight">\(\mathbf z\)</span>:
+the residual is <span class="math notranslate nohighlight">\(\mathbf z^{\mathsf T}(\mathbf U_A-\mathbf U_B)\mathbf z\)</span> with the scaled <span class="math notranslate nohighlight">\(\mathbf z\)</span>.
+As in SHELXL, the direction <span class="math notranslate nohighlight">\(\mathbf z\)</span> and the frame are constants within a cycle: the derivative
+of these residuals with respect to the positions vanishes, and only <span class="math notranslate nohighlight">\(\mathbf U\)</span> is differentiated.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SIMU</span></code> pairs the listed atoms (all non-hydrogen atoms for a card without names, those of each
+residue for <code class="docutils literal notranslate"><span class="pre">SIMU_ALA</span></code> or <code class="docutils literal notranslate"><span class="pre">SIMU_*</span></code>) that are closer than
+<span class="math notranslate nohighlight">\(d_\text{max}\)</span>, whatever their <code class="docutils literal notranslate"><span class="pre">PART</span></code>, with the esd <span class="math notranslate nohighlight">\(s\)</span>, or <span class="math notranslate nohighlight">\(s_t\)</span> when either atom has exactly one
+bond to a non-hydrogen atom. The residuals are the six components of the difference of the
+<span class="math notranslate nohighlight">\(U^{ij}\)</span> of the crystal axes. An isotropic atom is <span class="math notranslate nohighlight">\(U_\text{iso}\mathbb 1\)</span>, and a pair of isotropic
+atoms has the one residual <span class="math notranslate nohighlight">\(U_{\text{iso},i}-U_{\text{iso},j}\)</span>. When an isotropic atom comes first in a pair and the
+second atom is anisotropic, SHELXL takes all six components of the first equal to <span class="math notranslate nohighlight">\(U_\text{iso}\)</span>, and
+so does the engine.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">ISOR</span></code>, use the terminal esd <span class="math notranslate nohighlight">\(s_t\)</span> for atoms with zero or one non-hydrogen
+neighbour, including isolated water oxygens. For <code class="docutils literal notranslate"><span class="pre">SIMU</span></code>, use <span class="math notranslate nohighlight">\(s_t\)</span> if either atom
+in the pair is a non-hydrogen atom with exactly one non-hydrogen neighbour.
+Both counts include isotropic neighbours and symmetry and lattice images.</p>
+<p>The engine uses the same covalent radii for these counts and for selecting <code class="docutils literal notranslate"><span class="pre">RIGU</span></code>
+and <code class="docutils literal notranslate"><span class="pre">DELU</span></code> pairs. Only elements listed in <code class="docutils literal notranslate"><span class="pre">COVALENT_ORGANIC</span></code> contribute to this
+connectivity. SHELXL also includes bonds to metals and other ions.</p>
+<p>An esd below a floor is raised to it, as SHELXL does: 0.001 for <code class="docutils literal notranslate"><span class="pre">RIGU</span></code> and <code class="docutils literal notranslate"><span class="pre">DELU</span></code>, 0.0001 for the
+others. An <code class="docutils literal notranslate"><span class="pre">ISOR</span></code> esd of zero leaves out the atoms it applies to
+(<span class="math notranslate nohighlight">\(s=0\)</span> the non-terminal ones, <span class="math notranslate nohighlight">\(s_t=0\)</span> the terminal ones). <code class="docutils literal notranslate"><span class="pre">DFIX</span></code> and <code class="docutils literal notranslate"><span class="pre">DANG</span></code> have no floor.</p>
+</section>
+<section id="extinction-solvent-and-twinning">
+<h2>Extinction, solvent and twinning<a class="headerlink" href="#extinction-solvent-and-twinning" title="Link to this heading">¶</a></h2>
+<p>With an <code class="docutils literal notranslate"><span class="pre">EXTI</span></code> card and <span class="math notranslate nohighlight">\(x\)</span> refined, the calculated intensity is attenuated as</p>
+<div class="math-wrapper docutils container" id="equation-eq-exti">
+<div class="math notranslate nohighlight" id="equation-eq-exti">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-exti" title="Link to this equation">¶</a></span>\[|F_c^*|^2 = \frac{|F_c|^2}{\sqrt{1 + x\,|F_c|^2\,10^{-3}\lambda^3/\sin 2\theta}}\]</div>
+</div>
+<p>and <span class="math notranslate nohighlight">\(R_1\)</span> then compares <span class="math notranslate nohighlight">\(F_o\)</span> corrected for
+extinction with <span class="math notranslate nohighlight">\(F_c\)</span>. <code class="docutils literal notranslate"><span class="pre">SWAT</span></code> multiplies <span class="math notranslate nohighlight">\(F_c\)</span> by <span class="math notranslate nohighlight">\(1-g\,e^{-8\pi^2U\sin^2\theta/\lambda^2}\)</span> with <span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(U\)</span>
+refined, constant for <span class="math notranslate nohighlight">\(d&gt;6.5\)</span> Å, and a <code class="docutils literal notranslate"><span class="pre">.fab</span></code> mask term is added to <span class="math notranslate nohighlight">\(F_c\)</span>
+before the <code class="docutils literal notranslate"><span class="pre">SWAT</span></code> factor. The data determine <span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(U\)</span> poorly: the two are strongly correlated, and the objective
+changes little along <span class="math notranslate nohighlight">\(g\approx c\,e^{2\pi^2U/6.5^2}\)</span>, so that with missing low-angle data an unbounded refinement can take <span class="math notranslate nohighlight">\(g\)</span> to hundreds. The engine
+holds them in <span class="math notranslate nohighlight">\(0\le g\le 1\)</span> and <span class="math notranslate nohighlight">\(1\le U\le 10\)</span> Å<span class="math notranslate nohighlight">\(^2\)</span>, where the factor stays between 0.37 and 1;
+SHELXL has no bounds, and its manual states that &quot;for proteins g usually refines to a value between
+0.7 and unity, and U usually refines to a value between 2 and 5&quot; (<code class="docutils literal notranslate"><span class="pre">SWAT</span></code> in the
+<a class="reference external" href="https://shelx.uni-goettingen.de/shelxl_html.php">SHELXL manual</a>). A parameter at its bound is
+reported in the log and in <code class="docutils literal notranslate"><span class="pre">result.json</span></code> and has no standard uncertainty, and <code class="docutils literal notranslate"><span class="pre">--swat-bounds</span> <span class="pre">off</span></code>
+lifts the bounds. For a twin, <span class="math notranslate nohighlight">\(|F_c|^2=(1-\sum\text{BASF})|F_c|_1^2+\sum_k\text{BASF}_k|F_c|_k^2\)</span> over
+the components at the transformed indices.</p>
+</section>
+<section id="standard-uncertainties">
+<h2>Standard uncertainties<a class="headerlink" href="#standard-uncertainties" title="Link to this heading">¶</a></h2>
+<p>The covariance of the refined parameters is the inverse of the normal matrix, scaled by the GooF:</p>
+<div class="math-wrapper docutils container" id="equation-eq-esd">
+<div class="math notranslate nohighlight" id="equation-eq-esd">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-esd" title="Link to this equation">¶</a></span>\[\mathbf A = \mathbf J^{\mathsf T}\mathbf W\,\mathbf J + \tfrac12\,\mathbf H_{\text{restr}},
+\qquad \mathrm{Cov}(\mathbf p) = \mathrm{GooF}^2\,\mathbf A^{-1}\]</div>
+</div>
+<div class="math-wrapper docutils container" id="equation-eq-esd-g">
+<div class="math notranslate nohighlight" id="equation-eq-esd-g">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-esd-g" title="Link to this equation">¶</a></span>\[\sigma^2(g) = \mathrm{GooF}^2\,\nabla g^{\mathsf T}\mathbf A^{-1}\nabla g\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf J=\partial(k|F_c^*|^2)/\partial\mathbf p\)</span> is the Jacobian of the model intensities (analytic), <span class="math notranslate nohighlight">\(\mathbf W\)</span> the
+diagonal matrix of <a class="reference internal" href="#equation-eq-weights">(3)</a>, <span class="math notranslate nohighlight">\(\mathbf H_\text{restr}\)</span> the Hessian of the scaled restraint term of <a class="reference internal" href="#equation-eq-s">(1)</a>, and
+<span class="math notranslate nohighlight">\(g\)</span> any function of the parameters, such as a bond length. In a polar space group, shifting all atoms
+along the polar axis leaves <span class="math notranslate nohighlight">\(F_c\)</span> unchanged. The engine projects out this common shift.</p>
+<p>For models with up to 10 000 parameters by default (<code class="docutils literal notranslate"><span class="pre">--su-parameters</span></code>),
+<code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">kinematical</span></code> computes the covariance matrix and writes the resulting
+standard uncertainties to <code class="docutils literal notranslate"><span class="pre">refined.cif</span></code>. Above that limit, it omits them from the CIF.</p>
+<p>The Python method <code class="docutils literal notranslate"><span class="pre">Uncertainties.esd</span></code> can also compute <span class="math notranslate nohighlight">\(\sigma(g)\)</span> without forming the full
+covariance matrix. Above its own <code class="docutils literal notranslate"><span class="pre">max_parameters</span></code> limit (3000 by default), it uses conjugate
+gradients with matrix-vector products <span class="math notranslate nohighlight">\(\mathbf A\mathbf v\)</span>. The engine also uses this method
+for <code class="docutils literal notranslate"><span class="pre">SWAT</span></code> uncertainties when the covariance matrix is unavailable. If the solver fails to
+converge, the engine reports the residual in a warning and omits that uncertainty.</p>
+</section>
+<section id="sec-exact-gradient">
+<span id="frozen-tables-and-the-exact-gradient"></span><h2>Frozen tables and the exact gradient<a class="headerlink" href="#sec-exact-gradient" title="Link to this heading">¶</a></h2>
+<p>Every Hirshfeld atom refinement, including wavefunction-based ones, keeps the form factors fixed while the least squares moves the atoms, and updates them in an outer loop. The result is a fixed point of these frozen-table steps, which is not a minimum of the objective once the response of the density to the geometry is taken into account [<a class="reference internal" href="references.html#ref-midgley2021"><span class="std std-ref">6</span></a>].</p>
+<pre  class="mermaid">
+        flowchart LR
+    G[&quot;Geometry x&quot;] --&gt; F[&quot;Form factors f(x)&lt;br/&gt;(density model)&quot;]
+    F --&gt; L[&quot;Least squares&lt;br/&gt;at fixed f&quot;]
+    L --&gt; G
+    L -. &quot;exact gradient adds v&quot; .-&gt; G
+    </pre><p>The dependence of the form factors <span class="math notranslate nohighlight">\(f_j\)</span> of <a class="reference internal" href="structure-factors.html#equation-eq-fc">(1)</a> on the geometry is part of the true objective
+<span class="math notranslate nohighlight">\(S(\mathbf x, f(\mathbf x))\)</span>, whose gradient with respect to <span class="math notranslate nohighlight">\(\mathbf x\)</span> has one more term than the frozen-table
+refinement uses:</p>
+<div class="math-wrapper docutils container" id="equation-eq-exact">
+<div class="math notranslate nohighlight" id="equation-eq-exact">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-exact" title="Link to this equation">¶</a></span>\[\frac{\mathrm dS}{\mathrm d\mathbf x} = \left.\frac{\partial S}{\partial\mathbf x}\right|_{f}
+ + \mathbf v,\qquad
+\mathbf v = \mathrm{Re}\sum_{\mathbf h} \kappa_{\mathbf h}\,\frac{\partial V_{\mathbf h}}{\partial\mathbf x}\]</div>
+</div>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\kappa_{\mathbf h}=\frac{\partial S}{\partial\,\mathrm{Re}F_{\mathbf h}}-i\,\frac{\partial S}{\partial\,\mathrm{Im}F_{\mathbf h}}\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(V_{\mathbf h}\)</span> is the density part of <span class="math notranslate nohighlight">\(F_c\)</span> at fixed phases and displacement factors, differentiated
+through the density model by automatic differentiation and through the partition as in <a class="reference internal" href="form-factors.html#sec-ff-response"><span class="std std-ref">Response to the geometry</span></a>, and <span class="math notranslate nohighlight">\(F_{\mathbf h}\)</span> is <span class="math notranslate nohighlight">\(F_c\)</span> before the <code class="docutils literal notranslate"><span class="pre">SWAT</span></code> factor, the sum
+<span class="math notranslate nohighlight">\(V_{\mathbf h}\)</span> is part of, so that <span class="math notranslate nohighlight">\(\mathrm dS=\mathrm{Re}\sum_{\mathbf h}\kappa_{\mathbf h}\,\mathrm dF_{\mathbf h}\)</span>.
+Each macrocycle minimises <span class="math notranslate nohighlight">\(S(\mathbf x;f)+\mathbf v\cdot(\mathbf x-\mathbf x_0)+\tfrac{p}{2}|\mathbf x-\mathbf x_0|^2\)</span> with <span class="math notranslate nohighlight">\(\mathbf v\)</span> evaluated at the
+start point <span class="math notranslate nohighlight">\(\mathbf x_0\)</span> and <span class="math notranslate nohighlight">\(p=\mathrm{GooF}^2/\sigma_{\text{prox}}^2\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\text{prox}}=0.01\)</span> Å by default. The proximal term keeps the
+step small where the data barely constrain an atom, and vanishes at the fixed point.</p>
+<p>The form factors of formfactory come from a model that takes the geometry as input, so the missing term is computed by automatic differentiation through the density prediction, with the derivative of the Hirshfeld or RI partition of <a class="reference internal" href="form-factors.html#sec-ff-response"><span class="std std-ref">Response to the geometry</span></a>. Both are the derivatives of the form factors as they are tabulated, so the converged model is a stationary point of <span class="math notranslate nohighlight">\(S(\mathbf x, f(\mathbf x))\)</span> for either <code class="docutils literal notranslate"><span class="pre">--partition</span></code>. Restraints, constraints, weights and standard uncertainties work as usual. The option <code class="docutils literal notranslate"><span class="pre">--exact</span></code> of <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">kinematical</span></code> selects this objective:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>formfactory<span class="w"> </span>refine<span class="w"> </span>kinematical<span class="w"> </span>prep/m.ins<span class="w"> </span>prep/m.hkl<span class="w"> </span>runs/exact<span class="w"> </span>--exact
+</pre></div>
+</div>
+</section>
+<section id="in-the-code">
+<h2>In the code<a class="headerlink" href="#in-the-code" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Function or class</p></th>
+<th class="head"><p>Control</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S\)</span> of <a class="reference internal" href="#equation-eq-s">(1)</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.refine.engine.refinement.objective.Objective</span></code> and its methods <code class="docutils literal notranslate"><span class="pre">objective</span></code>, <code class="docutils literal notranslate"><span class="pre">restraint_penalty</span></code>, <code class="docutils literal notranslate"><span class="pre">sump_loss</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">refine</span> <span class="pre">kinematical</span></code>; <code class="docutils literal notranslate"><span class="pre">SUMP</span></code> and restraint cards</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(k\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Objective.fit_scale</span></code></p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(w\)</span> of <a class="reference internal" href="#equation-eq-weights">(3)</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Objective.refresh_weights</span></code>, <code class="docutils literal notranslate"><span class="pre">formfactory.refine.engine.refinement.instructions.shelx_weight</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WGHT</span></code> card</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(R_1\)</span>, <span class="math notranslate nohighlight">\(wR_2\)</span>, GooF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Objective.fit</span></code> (<code class="docutils literal notranslate"><span class="pre">Fit</span></code>)</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-even"><td><p>restraints</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.refine.engine.refinement.terms.geometry_terms</span></code>, <code class="docutils literal notranslate"><span class="pre">adp_terms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DFIX</span></code>, <code class="docutils literal notranslate"><span class="pre">DANG</span></code>, <code class="docutils literal notranslate"><span class="pre">SADI</span></code>, <code class="docutils literal notranslate"><span class="pre">FLAT</span></code>, <code class="docutils literal notranslate"><span class="pre">RIGU</span></code>, <code class="docutils literal notranslate"><span class="pre">DELU</span></code>, <code class="docutils literal notranslate"><span class="pre">ISOR</span></code>, <code class="docutils literal notranslate"><span class="pre">SIMU</span></code> cards</p></td>
+</tr>
+<tr class="row-odd"><td><p>extinction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.refine.engine.refinement.kernel.Kernel.attenuate</span></code>, <code class="docutils literal notranslate"><span class="pre">formfactory.refine.engine.refinement.instructions.shelx_exti</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EXTI</span></code> card</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SWAT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Kernel.swat_terms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--solvent</span> <span class="pre">{auto,none,swat}</span></code>, <code class="docutils literal notranslate"><span class="pre">--swat-bounds</span> <span class="pre">{on,off}</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>rigid groups of <a class="reference internal" href="#equation-eq-rigid">(5)</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.refine.parameters.StructureParameters</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AFIX</span></code> cards</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathrm{Cov}(\mathbf p)\)</span>, <span class="math notranslate nohighlight">\(\sigma(g)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.refine.engine.refinement.uncertainties.Uncertainties</span></code> (<code class="docutils literal notranslate"><span class="pre">esd</span></code>, <code class="docutils literal notranslate"><span class="pre">parameter_covariance</span></code>, <code class="docutils literal notranslate"><span class="pre">propagate</span></code>)</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathbf v\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.refine.engine.refinement.density_response.DensityResponse</span></code>, <code class="docutils literal notranslate"><span class="pre">formfactory.refine.engine.refinement.specs.Exact</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--exact</span></code>, <code class="docutils literal notranslate"><span class="pre">--exact-prox</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="dynamical.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Dynamical diffraction (experimental)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="structure-factors.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Structure factors and tables</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Paolo Pegolo
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Refinement</a><ul>
+<li><a class="reference internal" href="#sec-engine-theory">The least-squares objective</a></li>
+<li><a class="reference internal" href="#rigid-groups">Rigid groups</a></li>
+<li><a class="reference internal" href="#restraints">Restraints</a></li>
+<li><a class="reference internal" href="#extinction-solvent-and-twinning">Extinction, solvent and twinning</a></li>
+<li><a class="reference internal" href="#standard-uncertainties">Standard uncertainties</a></li>
+<li><a class="reference internal" href="#sec-exact-gradient">Frozen tables and the exact gradient</a></li>
+<li><a class="reference internal" href="#in-the-code">In the code</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/maps3d.js?v=ea890104"></script>
+    </body>
+</html>

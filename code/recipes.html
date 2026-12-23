@@ -1,0 +1,604 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Coding conventions" href="conventions.html"><link rel="prev" title="Module map" href="modules.html">
+        <link rel="prefetch" href="../_static/logo-name-light.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-name-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon-light.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Recipes - formfactory 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_argparse_cli.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8e22a3f9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">formfactory 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo-name-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-name-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Refinement tutorials</a><input aria-label="Toggle navigation of Refinement tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-shelxl.html">L-alanine in SHELXL and ShelXle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-olex2.html">L-alanine in Olex2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/pdb-3ui4.html">A protein from the PDB: 3UI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-ed.html">Kinematical electron diffraction: glycine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-dynamical.html">Dynamical electron diffraction: glycine</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Python examples</a><input aria-label="Toggle navigation of Python examples" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_form_factors.html">Atomic form factors: IAM and ML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_deformation_density.html">Deformation density of L-alanine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_tables.html">Writing and reading the tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_electron_form_factors.html">Electron form factors from X-ray form factors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_refinement.html">Refining L-alanine with spherical and ML form factors</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Refinement guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxle.html">ShelXle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxl.html">SHELXL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/olex2.html">Olex2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/electron.html">Electron diffraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/validity.html">Where the model applies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/deposition.html">Deposition</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Experimental engine</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/engine.html">Refinement engine</a><input aria-label="Toggle navigation of Refinement engine" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/input.html">Engine input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/outputs.html">Engine outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/dynamical.html">Dynamical electron diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/clusters.html">Clusters and several GPUs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/overview.html">From a structure to a form-factor table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/conventions.html">Mathematical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/density.html">The predicted density</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/form-factors.html">Atomic form factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/structure-factors.html">Structure factors and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/refinement.html">Refinement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/dynamical.html">Dynamical diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../formulations/references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/engine-cli.html">Engine command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/combinations.html">Combinations of options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/tables.html">Table formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/environment.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/python.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and development</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data-flow.html">Data flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Module map</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Coding conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Tests and golden data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Checks and builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits and data</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/blob/main/docs/src/code/recipes.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/edit/main/docs/src/code/recipes.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="recipes">
+<h1>Recipes<a class="headerlink" href="#recipes" title="Link to this heading">¶</a></h1>
+<p>Choose a recipe by what you want to add. The examples use paths relative to <code class="docutils literal notranslate"><span class="pre">src/formfactory</span></code> unless stated otherwise.</p>
+<section id="adding-a-setting-or-a-command-line-option">
+<h2>Adding a setting or a command-line option<a class="headerlink" href="#adding-a-setting-or-a-command-line-option" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Where should users set the value?</p></th>
+<th class="head"><p>Start here</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A settings file or environment variable</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">KEYS</span></code> and <code class="docutils literal notranslate"><span class="pre">Settings</span></code> in <code class="docutils literal notranslate"><span class="pre">core/settings.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Only on <code class="docutils literal notranslate"><span class="pre">fab</span></code> or <code class="docutils literal notranslate"><span class="pre">tsc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_argument</span></code> in <code class="docutils literal notranslate"><span class="pre">_cli/fab.py</span></code> or <code class="docutils literal notranslate"><span class="pre">_cli/tsc.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">refine</span></code> command or a kinematical <code class="docutils literal notranslate"><span class="pre">--config</span></code> file</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code> in <code class="docutils literal notranslate"><span class="pre">refine/options.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>After changing a command or option, run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">tools/export_completions.py</span></code> from the
+repository root to update the shell completions. The tests check that they match the parsers.</p>
+<section id="a-setting">
+<h3>A setting<a class="headerlink" href="#a-setting" title="Link to this heading">¶</a></h3>
+<p>For example, the <code class="docutils literal notranslate"><span class="pre">damping</span></code> entry in <code class="docutils literal notranslate"><span class="pre">KEYS</span></code> limits each step to a fraction of the full
+coordinate shift. The validator rejects values outside <span class="math notranslate nohighlight">\((0, 1]\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">KEYS</span><span class="p">[</span><span class="s2">"damping"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Key</span><span class="p">(</span>
+    <span class="s2">"move the atoms only this fraction of the way between form-factor updates"</span><span class="p">,</span>
+    <span class="mf">1.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="s2">"structure"</span><span class="p">,</span>
+    <span class="n">valid</span><span class="o">=</span><span class="p">(</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"must be in (0, 1]"</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Add the <code class="docutils literal notranslate"><span class="pre">Key</span></code> and a matching <code class="docutils literal notranslate"><span class="pre">Settings</span></code> field. Field order determines the order in <code class="docutils literal notranslate"><span class="pre">result.json</span></code>.
+Put validation in <code class="docutils literal notranslate"><span class="pre">valid</span></code> so file, command-line and Python inputs all follow the same rule.</p></li>
+<li><p>Choose <code class="docutils literal notranslate"><span class="pre">&quot;structure&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">NAME.formfactory.yaml</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;machine&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">configure</span></code>,
+the settings file and <code class="docutils literal notranslate"><span class="pre">FORMFACTORY_&lt;KEY&gt;</span></code>. Use <code class="docutils literal notranslate"><span class="pre">locate</span></code> to resolve a value before saving it.
+Check <code class="docutils literal notranslate"><span class="pre">Settings.origins</span></code> for the source of each value (<a class="reference internal" href="../reference/settings.html"><span class="doc">Settings</span></a>).</p></li>
+<li><p>For machine settings, update the independent reader in <code class="docutils literal notranslate"><span class="pre">tools/shelxl_remote.py</span></code>.
+Check parity with <code class="docutils literal notranslate"><span class="pre">tests/shelxl/test_remote_config_parity.py</span></code>.</p></li>
+<li><p>If the setting affects prediction or partitioning, include it in <code class="docutils literal notranslate"><span class="pre">Settings.prediction</span></code>
+so it appears in <code class="docutils literal notranslate"><span class="pre">NAME.fab.json</span></code> and the <code class="docutils literal notranslate"><span class="pre">.tsc</span></code> header.</p></li>
+<li><p>Read the value as <code class="docutils literal notranslate"><span class="pre">settings.damping</span></code> in table commands or <code class="docutils literal notranslate"><span class="pre">spec[&quot;damping&quot;]</span></code> in the engine.</p></li>
+<li><p>Update <a class="reference internal" href="../reference/settings.html"><span class="doc">Settings</span></a>, <a class="reference internal" href="../reference/environment.html"><span class="doc">Environment variables</span></a> and any related advice in <a class="reference internal" href="../guides/troubleshooting.html"><span class="doc">Troubleshooting</span></a>.</p></li>
+</ol>
+<p>The table commands read structure settings only from YAML. They share the flags
+<code class="docutils literal notranslate"><span class="pre">--model</span></code>, <code class="docutils literal notranslate"><span class="pre">--device</span></code> and <code class="docutils literal notranslate"><span class="pre">--deterministic</span></code> through <code class="docutils literal notranslate"><span class="pre">add_model_flags</span></code> in <code class="docutils literal notranslate"><span class="pre">_cli/parser.py</span></code>.</p>
+</section>
+<section id="a-flag-of-formfactory-fab-or-formfactory-tsc">
+<h3>A flag of <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">fab</span></code> or <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">tsc</span></code><a class="headerlink" href="#a-flag-of-formfactory-fab-or-formfactory-tsc" title="Link to this heading">¶</a></h3>
+<p>The parsers of the two commands are plain argparse, written out in <code class="docutils literal notranslate"><span class="pre">add_parsers</span></code> of <code class="docutils literal notranslate"><span class="pre">_cli/fab.py</span></code> and <code class="docutils literal notranslate"><span class="pre">_cli/tsc.py</span></code>. To add a flag:</p>
+<ol class="arabic simple">
+<li><p>Add it in <code class="docutils literal notranslate"><span class="pre">add_parsers</span></code>. <code class="docutils literal notranslate"><span class="pre">--no-abin</span></code>, <code class="docutils literal notranslate"><span class="pre">--complete</span></code> and <code class="docutils literal notranslate"><span class="pre">--no-olex2-labels</span></code> are options of the command itself, and <code class="docutils literal notranslate"><span class="pre">--distributed</span></code> and the flags of <code class="docutils literal notranslate"><span class="pre">add_model_flags</span></code> sit in the group titled <code class="docutils literal notranslate"><span class="pre">GROUPS[&quot;model&quot;]</span></code>.</p></li>
+<li><p>Pass it on from the handler as a keyword argument, as <code class="docutils literal notranslate"><span class="pre">run_fab(name,</span> <span class="pre">given,</span> <span class="pre">*,</span> <span class="pre">abin,</span> <span class="pre">distributed)</span></code> (<code class="docutils literal notranslate"><span class="pre">shelxl/abin.py</span></code>), <code class="docutils literal notranslate"><span class="pre">write_ml_tsc(...,</span> <span class="pre">complete=,</span> <span class="pre">olex2_labels=)</span></code> (<code class="docutils literal notranslate"><span class="pre">tables/tsc.py</span></code>) and <code class="docutils literal notranslate"><span class="pre">Run(out,</span> <span class="pre">device,</span> <span class="pre">distributed,</span> <span class="pre">deterministic)</span></code> take theirs.</p></li>
+</ol>
+<p>A value that <code class="docutils literal notranslate"><span class="pre">NAME.formfactory.yaml</span></code> should also give is a setting instead. <code class="docutils literal notranslate"><span class="pre">reference/cli.md</span></code> runs sphinx-argparse-cli on <code class="docutils literal notranslate"><span class="pre">build_parser</span></code>, so the reference needs no edit.</p>
+</section>
+<section id="an-option-of-the-refine-commands">
+<h3>An option of the <code class="docutils literal notranslate"><span class="pre">refine</span></code> commands<a class="headerlink" href="#an-option-of-the-refine-commands" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Define the option in <code class="docutils literal notranslate"><span class="pre">refine/options.py</span></code>. Use <code class="docutils literal notranslate"><span class="pre">_setting</span></code> to reuse a <code class="docutils literal notranslate"><span class="pre">KEYS</span></code> entry.
+Use <code class="docutils literal notranslate"><span class="pre">By</span></code> for command-specific fields. For example, <code class="docutils literal notranslate"><span class="pre">--ff</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">ml</span></code> for
+kinematical refinement and is required for dynamical refinement.</p></li>
+<li><p>Add the name to <code class="docutils literal notranslate"><span class="pre">COMMANDS</span></code> in help order for each command that accepts it.
+For <code class="docutils literal notranslate"><span class="pre">refine</span> <span class="pre">kinematical</span></code>, this also enables the <code class="docutils literal notranslate"><span class="pre">--config</span></code> key. Explicit flags override the file.</p></li>
+<li><p>Read the resolved value from <code class="docutils literal notranslate"><span class="pre">EngineSpec</span></code>, for example <code class="docutils literal notranslate"><span class="pre">spec[&quot;max_u&quot;]</span></code>. Use
+<code class="docutils literal notranslate"><span class="pre">spec.with_values(...)</span></code> for choices that depend on the input, such as radiation.</p></li>
+<li><p>Add options needed in <code class="docutils literal notranslate"><span class="pre">result.json</span></code> to <code class="docutils literal notranslate"><span class="pre">RECORDED</span></code>. Settings are already recorded.
+Mark input paths with <code class="docutils literal notranslate"><span class="pre">file</span></code> so reuse checks compare the file contents.</p></li>
+<li><p>Define any conflicts in <code class="docutils literal notranslate"><span class="pre">refine/compatibility.py</span></code> and update <a class="reference internal" href="../reference/combinations.html"><span class="doc">Combinations of options</span></a>.
+A test checks the published combinations against the code.</p></li>
+</ol>
+<p>The settings in <code class="docutils literal notranslate"><span class="pre">spec.settings</span></code> depend on the command. During resolution, <code class="docutils literal notranslate"><span class="pre">keys=</span></code>
+limits the YAML lookup to options listed in <code class="docutils literal notranslate"><span class="pre">COMMANDS</span></code>. Other settings keep their defaults.</p>
+</section>
+</section>
+<section id="adding-a-table-format">
+<h2>Adding a table format<a class="headerlink" href="#adding-a-table-format" title="Link to this heading">¶</a></h2>
+<p>Keep file output separate from density prediction. Implement the writer in <code class="docutils literal notranslate"><span class="pre">tables/</span></code> alongside <code class="docutils literal notranslate"><span class="pre">tsc.py</span></code> and <code class="docutils literal notranslate"><span class="pre">fab.py</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Writer</p></th>
+<th class="head"><p>Receives</p></th>
+<th class="head"><p>Receives from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_tsc(path,</span> <span class="pre">hkl,</span> <span class="pre">form_factors,</span> <span class="pre">labels,</span> <span class="pre">*,</span> <span class="pre">title,</span> <span class="pre">binary,</span> <span class="pre">anomalous)</span></code></p></td>
+<td><p>indices <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code>, complex form factors <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">atoms)</span></code> or a block function <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">stop)</span></code>, atom labels</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">form_factors(build,</span> <span class="pre">structure,</span> <span class="pre">hkl,</span> <span class="pre">model,</span> <span class="pre">dist=)</span></code> (<code class="docutils literal notranslate"><span class="pre">tables/factory.py</span></code>) on <code class="docutils literal notranslate"><span class="pre">expand_hkl(structure,</span> <span class="pre">hkl,</span> <span class="pre">complete=)</span></code>, block by block, and <code class="docutils literal notranslate"><span class="pre">table_labels(structure)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_fab(path,</span> <span class="pre">hkl,</span> <span class="pre">delta)</span></code></p></td>
+<td><p>indices <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code>, one complex number per reflection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aspherical_term(structure,</span> <span class="pre">hkl,</span> <span class="pre">model,</span> <span class="pre">settings=)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To add a format and its command:</p>
+<ol class="arabic simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">form_factors</span></code> for atomic form factors and <code class="docutils literal notranslate"><span class="pre">StructureFactors.complex_fc</span></code> for
+structure factors (<a class="reference internal" href="data-flow.html"><span class="doc">Data flow</span></a>). Only <code class="docutils literal notranslate"><span class="pre">form_factors</span></code> should call the underlying
+providers outside their modules (<code class="docutils literal notranslate"><span class="pre">tests/tables/test_factory.py</span></code>). Keep SHELXL-specific
+code in <code class="docutils literal notranslate"><span class="pre">shelxl/</span></code> to preserve the import boundary.</p></li>
+<li><p>Register the parser in <code class="docutils literal notranslate"><span class="pre">_cli/tsc.py</span></code> with <code class="docutils literal notranslate"><span class="pre">add_parsers</span></code>. Reuse <code class="docutils literal notranslate"><span class="pre">add_model_flags</span></code> and set
+<code class="docutils literal notranslate"><span class="pre">parser.set_defaults(handler=_run,</span> <span class="pre">log_prefix=&quot;formfactory</span> <span class="pre">NAME:</span> <span class="pre">&quot;)</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">_run(args,</span> <span class="pre">argv)</span></code>, load the structure, resolve settings and call <code class="docutils literal notranslate"><span class="pre">check_prediction</span></code>
+before loading the model. Use <code class="docutils literal notranslate"><span class="pre">Run</span></code> for device and distributed execution, and
+<code class="docutils literal notranslate"><span class="pre">describe</span></code> and <code class="docutils literal notranslate"><span class="pre">table_title</span></code> for provenance.</p></li>
+<li><p>If you create a new command module, register it in <code class="docutils literal notranslate"><span class="pre">_cli/cli.py</span></code> under <code class="docutils literal notranslate"><span class="pre">build_parser</span></code>.
+Add new subpackages to the import layers in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p></li>
+<li><p>Document the command with an entry in <code class="docutils literal notranslate"><span class="pre">COMMANDS</span></code> of <code class="docutils literal notranslate"><span class="pre">_cli_parsers.py</span></code> and a <code class="docutils literal notranslate"><span class="pre">{sphinx_argparse_cli}</span></code> block in <code class="docutils literal notranslate"><span class="pre">reference/cli.md</span></code>, a line in its command table and a section in <code class="docutils literal notranslate"><span class="pre">reference/tables.md</span></code>. The epilog of <code class="docutils literal notranslate"><span class="pre">_cli/cli.py</span></code> lists the commands by hand.</p></li>
+<li><p>If the writer is a public name, add it to <code class="docutils literal notranslate"><span class="pre">__all__</span></code> and <code class="docutils literal notranslate"><span class="pre">_LAZY</span></code> in <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> and to <code class="docutils literal notranslate"><span class="pre">reference/python.md</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/test_public_api.py</span></code> compares them.</p></li>
+</ol>
+</section>
+<section id="adding-a-form-factor-source">
+<h2>Adding a form-factor source<a class="headerlink" href="#adding-a-form-factor-source" title="Link to this heading">¶</a></h2>
+<p>The structure-factor code reads form factors through the protocols of <code class="docutils literal notranslate"><span class="pre">formfactors/scattering/provider.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">FormFactorTable.tabulator</span></code> chooses among them with <code class="docutils literal notranslate"><span class="pre">isinstance</span></code>:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Protocol</p></th>
+<th class="head"><p>Method</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FormFactorProvider</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">__call__(q)</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> in Å⁻¹ with the 2π, <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code></p></td>
+<td><p>complex <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">n_asym)</span></code>, a NumPy array or a torch tensor on the device</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KindProvider</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">by_type(q)</span></code> and <code class="docutils literal notranslate"><span class="pre">atom_types</span></code></p></td>
+<td><p>one column per kind, such as an element, which the table gathers per atom</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TabulatedFormFactorProvider</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">by_hkl(h)</span></code>, <code class="docutils literal notranslate"><span class="pre">h</span></code> the indices of the images</p></td>
+<td><p>complex <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">n_asym)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Providers that implement one of these protocols already work with <code class="docutils literal notranslate"><span class="pre">StructureFactors.set_form_factors</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Engine</span></code>. See <code class="docutils literal notranslate"><span class="pre">iam_form_factors</span></code>, <code class="docutils literal notranslate"><span class="pre">table_form_factors</span></code> and <code class="docutils literal notranslate"><span class="pre">parts_form_factors</span></code> for examples.</p>
+<ol class="arabic simple">
+<li><p>Implement the provider in <code class="docutils literal notranslate"><span class="pre">formfactors/scattering/</span></code>.</p></li>
+<li><p>Build it in <code class="docutils literal notranslate"><span class="pre">form_factors</span></code> (<code class="docutils literal notranslate"><span class="pre">tables/factory.py</span></code>). Put differences between commands in
+<code class="docutils literal notranslate"><span class="pre">FormFactorBuild</span></code>, including the <code class="docutils literal notranslate"><span class="pre">q</span></code> margin, precision and treatment of missing indices.
+Keep the table commands' defaults there and set engine overrides in <code class="docutils literal notranslate"><span class="pre">form_factor_build(spec)</span></code>.</p></li>
+<li><p>Add the new <code class="docutils literal notranslate"><span class="pre">--ff</span></code> choice to <code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code> in <code class="docutils literal notranslate"><span class="pre">refine/options.py</span></code>, <code class="docutils literal notranslate"><span class="pre">FormFactorBuild.ff</span></code>
+and <code class="docutils literal notranslate"><span class="pre">form_factors</span></code>.</p></li>
+<li><p>Check <code class="docutils literal notranslate"><span class="pre">refine/compatibility.py</span></code> for both engines. For kinematical refinement, check
+<code class="docutils literal notranslate"><span class="pre">har_rounds</span></code>, model loading and convergence in <code class="docutils literal notranslate"><span class="pre">run_refinement</span></code>, and the CIF writer's
+<code class="docutils literal notranslate"><span class="pre">ff</span></code> tag. For dynamical refinement, check <code class="docutils literal notranslate"><span class="pre">set_form_factors</span></code> and the provenance
+recorded in <code class="docutils literal notranslate"><span class="pre">run_dynamical</span></code>.</p></li>
+</ol>
+</section>
+<section id="adding-a-restraint">
+<h2>Adding a restraint<a class="headerlink" href="#adding-a-restraint" title="Link to this heading">¶</a></h2>
+<p>Work in <code class="docutils literal notranslate"><span class="pre">refine/engine/refinement/</span></code>. Keep the card disabled until the engine can read,
+evaluate and count it.</p>
+<ol class="arabic simple">
+<li><p>Define a record in <code class="docutils literal notranslate"><span class="pre">restraints.py</span></code> and add the default and minimum esds to <code class="docutils literal notranslate"><span class="pre">ESDS</span></code>.
+<code class="docutils literal notranslate"><span class="pre">shelxl_esd</span></code> enforces the minimum.</p></li>
+<li><p>Parse the card in <code class="docutils literal notranslate"><span class="pre">restraint_cards.py</span></code>. Reuse the atom lookup helpers for residues and
+<code class="docutils literal notranslate"><span class="pre">PART</span></code> groups. See <code class="docutils literal notranslate"><span class="pre">parse_restraints</span></code> for positions and <code class="docutils literal notranslate"><span class="pre">adp_restraint_cards</span></code> for ADPs.</p></li>
+<li><p>Store the records on <code class="docutils literal notranslate"><span class="pre">RefinementProblem</span></code> in <code class="docutils literal notranslate"><span class="pre">problem.py</span></code>.</p></li>
+<li><p>Implement the residual in <code class="docutils literal notranslate"><span class="pre">terms.py</span></code> and build a <code class="docutils literal notranslate"><span class="pre">Term</span></code> in <code class="docutils literal notranslate"><span class="pre">geometry_terms</span></code> or <code class="docutils literal notranslate"><span class="pre">adp_terms</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Objective</span></code> divides each residual by its esd and squares it.</p></li>
+<li><p>Check <code class="docutils literal notranslate"><span class="pre">Term.count</span></code> against SHELXL. Override it if one residual does not correspond to
+one restraint. The total goes into <code class="docutils literal notranslate"><span class="pre">_refine_ls_number_restraints</span></code> in the CIF.</p></li>
+<li><p>Add the card to <code class="docutils literal notranslate"><span class="pre">IMPLEMENTED</span></code> in <code class="docutils literal notranslate"><span class="pre">refusals.py</span></code>. Reject unsupported forms in <code class="docutils literal notranslate"><span class="pre">_card_refusal</span></code>.</p></li>
+<li><p>Test the residual and esd under <code class="docutils literal notranslate"><span class="pre">tests/refine/engine/refinement/</span></code>. For comparison with
+SHELXL, extend <code class="docutils literal notranslate"><span class="pre">SUMMARY</span></code>, <code class="docutils literal notranslate"><span class="pre">COMPONENTS</span></code> and, for <code class="docutils literal notranslate"><span class="pre">MORE</span> <span class="pre">3</span></code> output, <code class="docutils literal notranslate"><span class="pre">LISTED</span></code> in
+<code class="docutils literal notranslate"><span class="pre">tools/compare_shelxl.py</span></code>. Add the card to <code class="docutils literal notranslate"><span class="pre">RESTRAINTS</span></code> in
+<code class="docutils literal notranslate"><span class="pre">tests/refine/engine/test_compare_shelxl.py</span></code> and run it with SHELXL.</p></li>
+<li><p>Document supported forms in <a class="reference internal" href="../guides/engine/input.html"><span class="doc">Engine input</span></a> and the residual and minimum esd
+in <a class="reference internal" href="../formulations/refinement.html"><span class="doc">Refinement</span></a>.</p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="conventions.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Coding conventions</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="modules.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Module map</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Paolo Pegolo
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Recipes</a><ul>
+<li><a class="reference internal" href="#adding-a-setting-or-a-command-line-option">Adding a setting or a command-line option</a><ul>
+<li><a class="reference internal" href="#a-setting">A setting</a></li>
+<li><a class="reference internal" href="#a-flag-of-formfactory-fab-or-formfactory-tsc">A flag of <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">fab</span></code> or <code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">tsc</span></code></a></li>
+<li><a class="reference internal" href="#an-option-of-the-refine-commands">An option of the <code class="docutils literal notranslate"><span class="pre">refine</span></code> commands</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#adding-a-table-format">Adding a table format</a></li>
+<li><a class="reference internal" href="#adding-a-form-factor-source">Adding a form-factor source</a></li>
+<li><a class="reference internal" href="#adding-a-restraint">Adding a restraint</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/maps3d.js?v=ea890104"></script>
+    </body>
+</html>

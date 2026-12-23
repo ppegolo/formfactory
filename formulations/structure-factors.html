@@ -1,0 +1,523 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Refinement" href="refinement.html"><link rel="prev" title="Atomic form factors" href="form-factors.html">
+        <link rel="prefetch" href="../_static/logo-name-light.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-name-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon-light.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Structure factors and tables - formfactory 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_argparse_cli.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8e22a3f9" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">formfactory 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo-name-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-name-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Refinement tutorials</a><input aria-label="Toggle navigation of Refinement tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-shelxl.html">L-alanine in SHELXL and ShelXle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/alanine-olex2.html">L-alanine in Olex2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/pdb-3ui4.html">A protein from the PDB: 3UI4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-ed.html">Kinematical electron diffraction: glycine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/glycine-dynamical.html">Dynamical electron diffraction: glycine</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Python examples</a><input aria-label="Toggle navigation of Python examples" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_form_factors.html">Atomic form factors: IAM and ML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_deformation_density.html">Deformation density of L-alanine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_tables.html">Writing and reading the tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_electron_form_factors.html">Electron form factors from X-ray form factors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/plot_refinement.html">Refining L-alanine with spherical and ML form factors</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Refinement guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxle.html">ShelXle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/shelxl.html">SHELXL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/olex2.html">Olex2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/electron.html">Electron diffraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/validity.html">Where the model applies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/deposition.html">Deposition</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Experimental engine</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/engine.html">Refinement engine</a><input aria-label="Toggle navigation of Refinement engine" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/input.html">Engine input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/engine/outputs.html">Engine outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/dynamical.html">Dynamical electron diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/clusters.html">Clusters and several GPUs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">From a structure to a form-factor table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Mathematical conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="density.html">The predicted density</a></li>
+<li class="toctree-l1"><a class="reference internal" href="form-factors.html">Atomic form factors</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Structure factors and tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="refinement.html">Refinement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamical.html">Dynamical diffraction (experimental)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/engine-cli.html">Engine command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/combinations.html">Combinations of options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/tables.html">Table formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/environment.html">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/python.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/data-flow.html">Data flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/modules.html">Module map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/recipes.html">Recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/conventions.html">Coding conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/testing.html">Tests and golden data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code/development.html">Checks and builds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../credits.html">Credits and data</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/blob/main/docs/src/formulations/structure-factors.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/ppegolo/formfactory/edit/main/docs/src/formulations/structure-factors.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="structure-factors-and-tables">
+<h1>Structure factors and tables<a class="headerlink" href="#structure-factors-and-tables" title="Link to this heading">¶</a></h1>
+<p>SHELXL [<a class="reference internal" href="references.html#ref-sheldrick2015"><span class="std std-ref">7</span></a>, <a class="reference internal" href="references.html#ref-huebschle2011shelxle"><span class="std std-ref">8</span></a>] reads
+a correction per reflection. Olex2 [<a class="reference internal" href="references.html#ref-dolomanov2009"><span class="std std-ref">9</span></a>, <a class="reference internal" href="references.html#ref-kleemiss2021"><span class="std std-ref">4</span></a>]
+reads atomic form factors. The L-alanine examples show how to
+<a class="reference internal" href="../examples/plot_tables.html"><span class="doc">write both tables</span></a> and
+<a class="reference internal" href="../examples/plot_deformation_density.html"><span class="doc">plot the deformation density</span></a>.</p>
+<section id="the-calculated-structure-factor">
+<h2>The calculated structure factor<a class="headerlink" href="#the-calculated-structure-factor" title="Link to this heading">¶</a></h2>
+<p>The calculated structure factor sums the atoms of the asymmetric unit over the space-group operations
+<span class="math notranslate nohighlight">\((\mathbf R_s,\mathbf t_s)\)</span>:</p>
+<div class="math-wrapper docutils container" id="equation-eq-fc">
+<div class="math notranslate nohighlight" id="equation-eq-fc">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-fc" title="Link to this equation">¶</a></span>\[F_c(\mathbf h) = \sum_{s}\sum_{j} o_j\; f_j(\mathbf q_s)\; e^{-\frac12\,\mathbf q_s^{\mathsf T}\mathbf U_j\,\mathbf q_s}\;
+e^{\,i\left(\mathbf q_s\cdot\mathbf r_j + 2\pi\,\mathbf h\cdot\mathbf t_s\right)},
+\qquad \mathbf q_s = 2\pi\,(\mathbf h\mathbf R_s)\cdot\mathbf B\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(o_j\)</span> is the occupancy, <span class="math notranslate nohighlight">\(\mathbf r_j\)</span> the Cartesian position and <span class="math notranslate nohighlight">\(\mathbf U_j\)</span> the displacement tensor of atom
+<span class="math notranslate nohighlight">\(j\)</span>. The exponential of <span class="math notranslate nohighlight">\(\mathbf U_j\)</span> is the usual <span class="math notranslate nohighlight">\(\exp(-2\pi^2\sum h_ih_k a_i^*a_k^*U_{ik})\)</span>. For spherical atoms,
+<span class="math notranslate nohighlight">\(f_j(\mathbf q_s)=f_j(|\mathbf q|)\)</span> is the same for every <span class="math notranslate nohighlight">\(s\)</span>. For aspherical atoms, the form factor is evaluated at the
+rotated vector <span class="math notranslate nohighlight">\(\mathbf q_s\)</span>, which is the same as rotating the atom's density by the operation.</p>
+<p>The independent-atom form factors are the SHELX four-Gaussian sums, with <span class="math notranslate nohighlight">\(s\)</span> from <a class="reference internal" href="conventions.html#equation-eq-q">(1)</a>:</p>
+<div class="math-wrapper docutils container" id="equation-eq-iam">
+<div class="math notranslate nohighlight" id="equation-eq-iam">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-iam" title="Link to this equation">¶</a></span>\[f^{\text{IAM}}(s) = c + \sum_{i=1}^{4} a_i\,e^{-b_i s^2}\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(a_i\)</span>, <span class="math notranslate nohighlight">\(b_i\)</span>, <span class="math notranslate nohighlight">\(c\)</span> from the <code class="docutils literal notranslate"><span class="pre">SFAC</span></code> card of the file, or from the International Tables when the card
+names only the element. Dispersion enters as <span class="math notranslate nohighlight">\(f\to f+f'+if''\)</span>, with <span class="math notranslate nohighlight">\(f'\)</span> and <span class="math notranslate nohighlight">\(f''\)</span> from <code class="docutils literal notranslate"><span class="pre">DISP</span></code> (Cromer and Liberman values at a wavelength where SHELXL has none of its own, which formfactory writes into the file). It is
+not part of the tables written for Olex2 or SHELXL.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-info" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg></span><span class="sd-summary-text">Friedel pairs with anomalous scattering</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">For data merged with Friedel opposites (<code class="docutils literal notranslate"><span class="pre">MERG</span> <span class="pre">3</span></code>) and a non-zero <span class="math notranslate nohighlight">\(f''\)</span>, the engine compares with the mean
+over the pair, <span class="math notranslate nohighlight">\(|F_c-iD''|^2+|D''|^2\)</span>, where <span class="math notranslate nohighlight">\(D''=\sum_s\sum_j o_j f_j''\,T_j\,e^{i\phi_{sj}}\)</span> is the sum of <a class="reference internal" href="#equation-eq-fc">(1)</a> with
+<span class="math notranslate nohighlight">\(f_j\)</span> replaced by <span class="math notranslate nohighlight">\(f''_j\)</span>. The <span class="math notranslate nohighlight">\(f''_j\)</span> are those of <code class="docutils literal notranslate"><span class="pre">DISP</span></code>, so <code class="docutils literal notranslate"><span class="pre">MERG</span> <span class="pre">3</span></code> does not accept a table that
+holds its own dispersion (<code class="docutils literal notranslate"><span class="pre">AD:</span> <span class="pre">TRUE</span></code>).</p>
+<p class="sd-card-text">The maps take <span class="math notranslate nohighlight">\(F_c-iD''\)</span>, the structure factor of <span class="math notranslate nohighlight">\(f+f'\)</span>, which obeys Friedel's law, and <span class="math notranslate nohighlight">\(F_o^2\)</span>
+multiplied by <span class="math notranslate nohighlight">\(|F_c-iD''|^2\)</span> over the <span class="math notranslate nohighlight">\(F_c^2\)</span> it was compared with, <span class="math notranslate nohighlight">\(|F_c|^2\)</span> of its own hand or
+the mean over the pair. SHELXL's <code class="docutils literal notranslate"><span class="pre">LIST</span> <span class="pre">6</span></code> corrects <span class="math notranslate nohighlight">\(F_o^2\)</span> for the dispersion in the same way.</p>
+</div>
+</details></section>
+<section id="the-fab-term-for-shelxl">
+<h2>The <code class="docutils literal notranslate"><span class="pre">.fab</span></code> term for SHELXL<a class="headerlink" href="#the-fab-term-for-shelxl" title="Link to this heading">¶</a></h2>
+<p>SHELXL cannot take per-atom form factors, but its <code class="docutils literal notranslate"><span class="pre">ABIN</span></code> instruction adds a fixed complex number
+<span class="math notranslate nohighlight">\(A+iB\)</span> per reflection to its own <span class="math notranslate nohighlight">\(F_c\)</span>. Spherical atoms with an aspherical deformation term added
+in SHELXL are also the model of the bond-oriented deformation density databank [<a class="reference internal" href="references.html#ref-luebben2019asp"><span class="std std-ref">15</span></a>]. To use it, formfactory writes the difference between the ML and the
+spherical structure factor at the geometry and displacement parameters of the <code class="docutils literal notranslate"><span class="pre">.ins</span></code>:</p>
+<div class="math-wrapper docutils container" id="equation-eq-abin">
+<div class="math notranslate nohighlight" id="equation-eq-abin">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-abin" title="Link to this equation">¶</a></span>\[\Delta F(\mathbf h) = \sum_s\sum_j o_j\,\big[f^{\text{ML}}_j(\mathbf q_s)-f^{\text{IAM}}_j(\mathbf q_s)\big]\,
+T_j(\mathbf q_s)\,e^{\,i(\mathbf q_s\cdot\mathbf r_j+2\pi\,\mathbf h\cdot\mathbf t_s)}\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(T_j\)</span> is the displacement factor of <a class="reference internal" href="#equation-eq-fc">(1)</a> and <span class="math notranslate nohighlight">\(f^{\text{IAM}}\)</span> is <a class="reference internal" href="#equation-eq-iam">(2)</a> with the coefficients of the file's own
+<code class="docutils literal notranslate"><span class="pre">SFAC</span></code> cards and without dispersion, which SHELXL applies itself. The form factors enter as a difference, so
+the two nearly equal sums are never subtracted. SHELXL then computes</p>
+<div class="math-wrapper docutils container" id="equation-eq-abin-fc">
+<div class="math notranslate nohighlight" id="equation-eq-abin-fc">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-abin-fc" title="Link to this equation">¶</a></span>\[F_c^{\text{SHELXL}}(\mathbf h) = F^{\text{IAM}}_c(\mathbf h;\,\mathbf r,\mathbf U) + \Delta F(\mathbf h;\,\mathbf r_0,\mathbf U_0)\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(\mathbf r_0\)</span>, <span class="math notranslate nohighlight">\(\mathbf U_0\)</span> the parameters <span class="math notranslate nohighlight">\(\Delta F\)</span> was computed at. SHELXL keeps <span class="math notranslate nohighlight">\(\Delta F\)</span> fixed while it
+moves the atoms, so a refinement alternates between SHELXL runs and new files until the geometry stops
+moving, where <span class="math notranslate nohighlight">\(F_c^{\text{SHELXL}}\)</span> equals the ML structure factor. The <code class="docutils literal notranslate"><span class="pre">.fab</span></code> file lists
+<code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">k</span> <span class="pre">l</span> <span class="pre">A</span> <span class="pre">B</span></code> with <span class="math notranslate nohighlight">\(A+iB=\Delta F\)</span>.</p>
+</section>
+<section id="the-tsc-table-for-olex2">
+<h2>The <code class="docutils literal notranslate"><span class="pre">.tsc</span></code> table for Olex2<a class="headerlink" href="#the-tsc-table-for-olex2" title="Link to this heading">¶</a></h2>
+<p>A NoSpherA2 <code class="docutils literal notranslate"><span class="pre">.tsc</span></code> holds the complex <span class="math notranslate nohighlight">\(f_j(\mathbf q_s)\)</span> of every atom label, one row per reflection, for
+every symmetry image of the measured indices and of the twin components (<code class="docutils literal notranslate"><span class="pre">SYMM:</span> <span class="pre">expanded</span></code>). It holds the form factors of <a class="reference internal" href="form-factors.html#equation-eq-multipole">(4)</a> including the
+ECP cores, with no displacement parameters and no dispersion (<code class="docutils literal notranslate"><span class="pre">AD:</span> <span class="pre">FALSE</span></code>): Olex2 applies <span class="math notranslate nohighlight">\(T_j\)</span> and the
+phases of <a class="reference internal" href="#equation-eq-fc">(1)</a> and adds dispersion itself.</p>
+<p>Formats of both files are in <a class="reference internal" href="../reference/tables.html"><span class="doc">Table formats</span></a>.</p>
+</section>
+<section id="in-the-code">
+<h2>In the code<a class="headerlink" href="#in-the-code" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Function or class</p></th>
+<th class="head"><p>Control</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(F_c\)</span> of <a class="reference internal" href="#equation-eq-fc">(1)</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.formfactors.structurefactor.kernel.StructureFactors</span></code>, <code class="docutils literal notranslate"><span class="pre">structure_factors</span></code></p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td><p>symmetry images <span class="math notranslate nohighlight">\(\mathbf q_s\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.formfactors.structurefactor.images.SymmetryImages</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LATT</span></code>, <code class="docutils literal notranslate"><span class="pre">SYMM</span></code> cards</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(f^{\text{IAM}}\)</span></p></td>
+<td><p><a class="reference internal" href="../reference/python.html#formfactory.iam_form_factors" title="formfactory.iam_form_factors"><code class="xref py py-func docutils literal notranslate"><span class="pre">formfactory.iam_form_factors()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">Structure.sfac_coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">it92_form_factor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SFAC</span></code>, <code class="docutils literal notranslate"><span class="pre">DISP</span></code> cards</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(D''\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fpp</span></code> argument of <code class="docutils literal notranslate"><span class="pre">structure_factors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MERG</span></code>, <code class="docutils literal notranslate"><span class="pre">DISP</span></code> cards</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\Delta F\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory.tables.fab.aspherical_term</span></code>, <a class="reference internal" href="../reference/python.html#formfactory.make_fab" title="formfactory.make_fab"><code class="xref py py-func docutils literal notranslate"><span class="pre">formfactory.make_fab()</span></code></a>, <a class="reference internal" href="../reference/python.html#formfactory.write_fab" title="formfactory.write_fab"><code class="xref py py-func docutils literal notranslate"><span class="pre">formfactory.write_fab()</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">fab</span></code>, <code class="docutils literal notranslate"><span class="pre">formfactory-shelxl</span></code>, <code class="docutils literal notranslate"><span class="pre">damping</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.tsc</span></code></p></td>
+<td><p><a class="reference internal" href="../reference/python.html#formfactory.write_ml_tsc" title="formfactory.write_ml_tsc"><code class="xref py py-func docutils literal notranslate"><span class="pre">formfactory.write_ml_tsc()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">formfactory.tables.factory.form_factors</span></code>, <code class="docutils literal notranslate"><span class="pre">expand_hkl</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">formfactory</span> <span class="pre">tsc</span></code>, <code class="docutils literal notranslate"><span class="pre">--complete</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="refinement.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Refinement</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="form-factors.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Atomic form factors</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Paolo Pegolo
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Structure factors and tables</a><ul>
+<li><a class="reference internal" href="#the-calculated-structure-factor">The calculated structure factor</a></li>
+<li><a class="reference internal" href="#the-fab-term-for-shelxl">The <code class="docutils literal notranslate"><span class="pre">.fab</span></code> term for SHELXL</a></li>
+<li><a class="reference internal" href="#the-tsc-table-for-olex2">The <code class="docutils literal notranslate"><span class="pre">.tsc</span></code> table for Olex2</a></li>
+<li><a class="reference internal" href="#in-the-code">In the code</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/maps3d.js?v=ea890104"></script>
+    </body>
+</html>

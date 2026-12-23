@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path d="M20,72 L92,44 V72 L164,44 V72 L236,44 V212 A24,24 0 0 1 212,236 H44 A24,24 0 0 1 20,212 Z" fill="#101936" stroke="#101936" stroke-width="10" stroke-linejoin="round"/>
+  <style>.small{display:none}@media (max-width:47px){.large{display:none}.small{display:inline}}</style>
+  <g class="large">
+  <g fill="#ffb02e">
+    <path d="M64.0,71.8Q70.2,97.8 89.8,104.0Q70.2,110.2 64.0,136.2Q57.8,110.2 38.2,104.0Q57.8,97.8 64.0,71.8Z"/>
+    <path d="M44.0,136.2Q46.6,147.4 55.0,150.0Q46.6,152.6 44.0,163.8Q41.4,152.6 33.0,150.0Q41.4,147.4 44.0,136.2Z"/>
+  </g>
+  <g stroke="#f5f7fc" stroke-width="4.3" stroke-linecap="round">
+    <line x1="165.7" y1="198.0" x2="156.8" y2="217.8"/>
+    <line x1="165.7" y1="198.0" x2="176.7" y2="185.5"/>
+    <line x1="165.7" y1="198.0" x2="181.1" y2="203.7"/>
+    <line x1="136.9" y1="176.9" x2="125.9" y2="190.5"/>
+    <line x1="109.5" y1="169.8" x2="99.8" y2="191.9"/>
+    <line x1="109.5" y1="169.8" x2="90.9" y2="155.5"/>
+    <line x1="109.5" y1="169.8" x2="120.2" y2="157.5"/>
+  </g>
+  <g stroke="#f5f7fc" stroke-width="7.8" stroke-linecap="round">
+    <line x1="165.7" y1="198.0" x2="136.9" y2="176.9"/>
+    <line x1="136.9" y1="176.9" x2="109.5" y2="169.8"/>
+    <line x1="136.9" y1="176.9" x2="151.4" y2="142.9"/>
+    <line x1="151.4" y1="142.9" x2="180.8" y2="133.1"/>
+    <line x1="151.4" y1="142.9" x2="131.8" y2="127.2"/>
+  </g>
+  <circle cx="131.8" cy="127.2" r="13.0" fill="#ff7a6e"/>
+  <circle cx="125.9" cy="190.5" r="4.9" fill="#f5f7fc"/>
+  <circle cx="151.4" cy="142.9" r="10.4" fill="#f5f7fc"/>
+  <circle cx="180.8" cy="133.1" r="13.0" fill="#ff7a6e"/>
+  <circle cx="181.1" cy="203.7" r="4.9" fill="#f5f7fc"/>
+  <circle cx="136.9" cy="176.9" r="10.4" fill="#f5f7fc"/>
+  <circle cx="165.7" cy="198.0" r="13.0" fill="#8fb0ff"/>
+  <circle cx="90.9" cy="155.5" r="4.9" fill="#f5f7fc"/>
+  <circle cx="156.8" cy="217.8" r="4.9" fill="#f5f7fc"/>
+  <circle cx="109.5" cy="169.8" r="10.4" fill="#f5f7fc"/>
+  <circle cx="176.7" cy="185.5" r="4.9" fill="#f5f7fc"/>
+  <circle cx="99.8" cy="191.9" r="4.9" fill="#f5f7fc"/>
+  <circle cx="120.2" cy="157.5" r="4.9" fill="#f5f7fc"/>
+  </g>
+  <g class="small" fill="#ffb02e">
+    <path d="M144.0,79.3Q156.8,133.2 197.4,146.0Q156.8,158.8 144.0,212.7Q131.2,158.8 90.6,146.0Q131.2,133.2 144.0,79.3Z"/>
+    <path d="M66.0,167.6Q71.1,188.9 87.2,194.0Q71.1,199.1 66.0,220.4Q60.9,199.1 44.8,194.0Q60.9,188.9 66.0,167.6Z"/>
+  </g>
+</svg>
