@@ -1,0 +1,65 @@
+[
+ {
+  "h": "H1",
+  "parent": "N1",
+  "neutron": 1.0441,
+  "shelxl_iam": 0.8894,
+  "shelxl_ml": 1.0294,
+  "olex2_iam": 0.8896,
+  "olex2_ml": 1.0197
+ },
+ {
+  "h": "H2",
+  "parent": "N1",
+  "neutron": 1.0406,
+  "shelxl_iam": 0.8839,
+  "shelxl_ml": 1.0269,
+  "olex2_iam": 0.8842,
+  "olex2_ml": 1.0128
+ },
+ {
+  "h": "H3",
+  "parent": "N1",
+  "neutron": 1.0594,
+  "shelxl_iam": 0.96,
+  "shelxl_ml": 1.0553,
+  "olex2_iam": 0.9603,
+  "olex2_ml": 1.0469
+ },
+ {
+  "h": "H4",
+  "parent": "C1",
+  "neutron": 1.0974,
+  "shelxl_iam": 0.9644,
+  "shelxl_ml": 1.1042,
+  "olex2_iam": 0.9641,
+  "olex2_ml": 1.096
+ },
+ {
+  "h": "H5",
+  "parent": "C2",
+  "neutron": 1.095,
+  "shelxl_iam": 0.9789,
+  "shelxl_ml": 1.0885,
+  "olex2_iam": 0.9789,
+  "olex2_ml": 1.0751
+ },
+ {
+  "h": "H6",
+  "parent": "C2",
+  "neutron": 1.0967,
+  "shelxl_iam": 0.9806,
+  "shelxl_ml": 1.0986,
+  "olex2_iam": 0.9807,
+  "olex2_ml": 1.0855
+ },
+ {
+  "h": "H7",
+  "parent": "C2",
+  "neutron": 1.1039,
+  "shelxl_iam": 0.985,
+  "shelxl_ml": 1.1048,
+  "olex2_iam": 0.985,
+  "olex2_ml": 1.1016
+ }
+]

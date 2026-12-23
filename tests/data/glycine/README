@@ -1,0 +1,18 @@
+Synthetic alpha-glycine fixture. No file here comes from measured data.
+
+The model is an alpha-glycine-like zwitterion in P2_1/n, not the result of a refinement: the
+heavy atoms of alpha-glycine at 23 K (COD entry 2310002, S. Mondal, S. J. Prathapa & S. van
+Smaalen, Acta Cryst. A 68, 568 (2012), CC0), each moved at random by 0.04 to 0.16 A, with the
+diagonal displacement parameters changed at random by up to 20 %, in the cell of that entry. Reflections
+are F_c^2 of the model (ML Hirshfeld table `ml08.tscb` for d >= 0.8 A, spherical atoms for
+`m.fcf`) with intensity-dependent sigmas and Gaussian noise from a fixed seed. `.fcf` files are SHELXL output on those reflections.
+`sump.hkl`/`sump.ins` are an independent toy model.
+
+Everything is rebuilt by `tools/make_glycine_synthetic.py` in a folder whose files then replace
+these (instructions in its docstring), then the
+goldens by `FORMFACTORY_REGENERATE_GOLDEN=1 python -m pytest tests/test_golden.py` and
+`tools/make_glycine_goldens.py`.
+`rho_coeffs.npy` is the density that the density model predicts for the glycine cell, and `rho_*`,
+`rho.fab` and `rho.tsc` are the tables computed from it by `tools/make_glycine_stored_density.py`,
+which runs without the model unless given `--coefficients`. `tests/data/golden.sha256` pins the
+result.

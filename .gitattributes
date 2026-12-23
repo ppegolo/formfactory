@@ -1,0 +1,5 @@
+# fixtures and goldens are checked out byte for byte (their sha256 is pinned)
+tests/data/** -text
+docs/tutorials_data/** -text
+# the completion scripts keep LF line ends on every platform
+completions/** text eol=lf

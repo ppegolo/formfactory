@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.lst
+!tests/data/**/*.lst
+*.so
+docs/build/
+docs/src/examples/
+docs/examples/fig_*.json.gz

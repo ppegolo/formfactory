@@ -1,0 +1,91 @@
+/* Display math, tables and code outputs scroll sideways instead of overflowing the page. */
+div.math,
+mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+article table.docutils {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+div.highlight pre,
+pre.sphx-glr-script-out,
+div.sphx-glr-script-out pre {
+    overflow-x: auto;
+}
+
+/* Terminal sessions: commands in full colour after a coloured prompt, output dimmed below them. */
+div.highlight-console .gp {
+    color: var(--color-brand-primary, #2962ff);
+    font-weight: 600;
+}
+
+div.highlight-console .go {
+    color: var(--color-foreground-muted, #6b6b6b);
+    font-style: italic;
+}
+
+div.highlight-console pre {
+    border-left: 3px solid var(--color-brand-primary, #2962ff);
+}
+
+/* Mermaid diagrams use the width of the page. */
+pre.mermaid {
+    margin: 0;
+}
+
+/* Interactive 3D maps (maps3d.js). The viewers are transparent and take the page background. */
+.ff-map-figure {
+    margin: 1.5rem 0;
+}
+
+.ff-map-views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.ff-map-view {
+    flex: 1 1 18rem;
+    min-width: 0;
+    border: 1px solid var(--color-background-border);
+    border-radius: 0.25rem;
+}
+
+.ff-map-title {
+    padding: 0.25rem 0.75rem 0;
+    font-weight: 600;
+}
+
+.ff-map-canvas {
+    position: relative;
+    width: 100%;
+}
+
+.ff-map-controls,
+.ff-map-ready .ff-map-fallback {
+    display: none;
+}
+
+.ff-map-ready .ff-map-controls {
+    display: block;
+}
+
+.ff-map-controls,
+.ff-map-fallback,
+.ff-map-figure figcaption {
+    font-size: var(--font-size--small);
+    color: var(--color-foreground-secondary);
+}
+
+.ff-map-key {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin: 0 0.2em 0 0.4em;
+    border-radius: 50%;
+    vertical-align: baseline;
+}

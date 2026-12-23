@@ -1,0 +1,12 @@
+Synthetic rigid-group fixture. Nothing here comes from measured data.
+
+`rigid.ins` is the morphine model of `tests/data/riders/MORPHINE.ins` (COD 2100203) with the
+aromatic ring C4 C3 C2 C1 C11 C12 as an `AFIX 66` group (its hydrogens riding inside it, `AFIX 43`
+and `AFIX 65`) and the water O4 H41 H42 as an `AFIX 6` group, both turned and moved off the model,
+the hydroxyl hydrogens rotating (`AFIX 147`), every riding hydrogen where SHELXL places it on the
+moved model, and the weights `1/sigma^2` of the noise (`WGHT 0`). `rigid.hkl` is SHELXL-2025/1's
+F_c^2 of `MORPHINE.ins` for every unique reflection with d >= 0.9 A, with Gaussian noise from a
+fixed seed.
+Both are rebuilt by `tools/make_rigid_group_fixture.py`, which also runs the SHELXL refinements
+whose numbers `tests/refine/engine/refinement/test_rigid_groups.py` holds.
+`tests/data/golden.sha256` pins both files.

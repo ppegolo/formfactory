@@ -1,0 +1,36 @@
+Version Jana2006
+title
+cell 5.0893 11.8124 5.4668 90 112.0058 90
+esdcell 0 0 0 0 0 0
+spgroup P21/n 14 22
+lattice P
+symmetry x y z
+symmetry -x+1/2 y+1/2 -z+1/2
+symmetry -x -y -z
+symmetry x+1/2 -y+1/2 z+1/2
+unitsnumb 4
+atlist O2 C2 H5 N
+formtab -62
+atom O atradius 0.74 color 254003000
+atom C atradius 0.77 color 128073041
+atom H atradius 0.46 color 255204204
+atom N atradius 0.74 color 176185230
+roundmethod 1
+end
+*******************************************************************************
+contour
+end contour
+dist
+  angles 1 expdmax 20
+  selfirst C2 C1 N1 O1 O2
+  selsecnd C2 C1 N1 O1 O2
+end dist
+fourier
+  addbord 0 maptype 6 usesnlim 1 snlmx 0.5
+end fourier
+refine
+  fsquare 0 wilsonmod 0
+  cycles 1 sinlim 1 refexcl 12 snlmx 0.85 convlim 0.1 uisolim 0
+  distfix 1.092 0.0005 C1 H1c1; C1 H2c1;
+  distfix 1.030 0.0005 N1 H1n1; N1 H2n1; N1 H3n1;
+end refine

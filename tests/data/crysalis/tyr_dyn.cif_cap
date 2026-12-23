@@ -1,0 +1,56 @@
+data_cap
+_cell_length_a                   5.83 
+_cell_length_b                   6.87 
+_cell_length_c                   21.14 
+_cell_angle_alpha                90.00 
+_cell_angle_beta                 90.00 
+_cell_angle_gamma                90.00 
+_cell_volume                    846 
+_cell_formula_units_Z           4
+_cell_measurement_theta_min     0.0670
+_cell_measurement_theta_max     1.2170
+_cell_oxdiff_length_a            5.82830 
+_cell_oxdiff_length_b            6.87094 
+_cell_oxdiff_length_c            21.13643 
+_cell_oxdiff_angle_alpha         89.99986 
+_cell_oxdiff_angle_beta          89.99978 
+_cell_oxdiff_angle_gamma         90.00009 
+_cell_oxdiff_volume                    846.43 
+_cell_oxdiff_measurement_reflns_used   5876
+_exptl_absorpt_correction_type            none
+_oxdiff_exptl_crystal_thickness             3000.6
+_diffrn_source 'transmission electron microscope'
+_diffrn_radiation_probe electron
+_diffrn_radiation_type 'transmission electron microscope'
+_diffrn_radiation_wavelength 0.02510
+loop_
+_diffrn_frame_id
+_diffrn_frame_h
+_diffrn_frame_k
+_diffrn_frame_l
+_diffrn_frame_precession_angle
+_diffrn_frame_alpha
+_diffrn_frame_beta
+_diffrn_frame_omega
+_diffrn_frame_scale
+   1 -0.12714 -0.21422 -1.00000    1.350  -53.567   -0.094   -0.578    0.527
+   2 -0.13784 -0.20980 -1.00000    1.350  -51.769   -0.066   -0.535    0.541
+   3 -0.14866 -0.20534 -1.00000    1.350  -49.973   -0.043   -0.499    0.574
+loop_
+_refln_index_h
+_refln_index_k
+_refln_index_l
+_refln_intensity_meas
+_refln_intensity_sigma
+_refln_frame_id
+_refln_excitation_error_sg
+_refln_diffraction_angle_rad
+   0  -1   2   242184.48     1537.25     1  0.00047  -53.005
+   0   1  -2   252674.72     1609.13     1 -0.00122  -52.096
+   0   2  -4    75279.89      805.50     1 -0.00320  -51.642
+   0  -1   2   242184.48     1537.25     2 -0.00103  -53.005
+   0   1  -2   252674.72     1609.13     2  0.00027  -52.096
+   0   2  -4    75279.89      805.50     2 -0.00021  -51.642
+  -1  -1   4   109631.74      914.42     3 -0.00491  -47.629
+   0  -1   2   242184.48     1537.25     3 -0.00252  -53.005
+   0   1  -2   252674.72     1609.13     3  0.00177  -52.096

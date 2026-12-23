@@ -1,0 +1,16 @@
+Synthetic acentric fixture. Nothing here comes from measured data.
+
+`acentric.ins` is the L-alanine model of `tests/data/riders/ALA.ins` (COD 1566428, space group
+P2_12_12_1) at Cu K-alpha (`CELL 1.54178`), its riding hydrogens at the positions SHELXL gives
+them.
+Its `DISP` cards hold the values of SHELXL-2025/1 at that wavelength (f'' of O, N and C 0.0322,
+0.0180 and 0.0091).
+`acentric.hkl` holds SHELXL's F_c^2 of this model for every unique reflection with d >= 1.0 A
+and its Friedel opposite, with Gaussian noise from a fixed seed.
+SHELXL with `L.S. 0` on these two files writes `acentric.fcf` (`LIST 6`: F_c and its phase,
+Friedel opposites merged and f'' removed).
+With `LIST 4` it writes `acentric_list4.fcf` (F_c^2 of h and -h apart, f'' included).
+`tools/make_acentric_fixture.py --shelxl /path/to/shelxl` rebuilds all four files.
+`tests/formfactors/structurefactor/test_shelxl_acentric_phase.py` compares the phases with the
+first and the Bijvoet differences with the second.
+`tests/data/golden.sha256` pins all four files.

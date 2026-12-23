@@ -1,0 +1,184 @@
+# Build the sdist and the wheels, and publish them.
+#
+# Triggers (a run is never started by a push):
+#   release published        -> build everything, publish to PyPI
+#   workflow_dispatch        -> build everything; with `testpypi` ticked, also publish to TestPyPI
+#                               and install the result in a clean runner (smoke test)
+#
+# One-time setup of trusted publishing (no API tokens are stored in GitHub):
+#   1. TestPyPI (https://test.pypi.org/manage/account/publishing/) and PyPI
+#      (https://pypi.org/manage/account/publishing/): add a pending publisher with
+#         project: formfactory   owner: ppegolo   repository: formfactory   workflow: wheels.yml
+#         environment: testpypi (TestPyPI) / pypi (PyPI)
+#   2. GitHub repository settings -> Environments: create `testpypi` and `pypi`; add required
+#      reviewers to `pypi` so a release cannot publish unattended.
+#
+# `quick` builds CPython 3.12 only.
+
+name: Wheels
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      testpypi:
+        description: "Publish to TestPyPI and test the install from it"
+        type: boolean
+        default: false
+      quick:
+        description: "Build CPython 3.12 wheels only"
+        type: boolean
+        default: false
+
+concurrency:
+  group: wheels-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sdist:
+    name: Source distribution
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build sdist
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --sdist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+
+  wheels:
+    name: Wheels (${{ matrix.os }}, ${{ matrix.archs }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            archs: x86_64
+          - os: ubuntu-24.04-arm
+            archs: aarch64
+          # macos-13 (Intel) was retired and its jobs never got a runner; torch has no Intel
+          # macOS wheels either
+          - os: macos-15
+            archs: arm64
+          - os: windows-latest
+            archs: AMD64
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build wheels
+        uses: pypa/cibuildwheel@v4.2.1
+        env:
+          CIBW_ARCHS: ${{ matrix.archs }}
+          CIBW_BUILD: ${{ inputs.quick && 'cp312-*' || 'cp312-* cp313-* cp314-*' }}
+          # pip's own timeout, so a stalled download fails instead of hanging
+          PIP_DEFAULT_TIMEOUT: "60"
+          PIP_RETRIES: "3"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}-${{ matrix.archs }}
+          path: wheelhouse/*.whl
+
+  publish-testpypi:
+    name: Publish to TestPyPI
+    needs: [sdist, wheels]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name == 'workflow_dispatch' && inputs.testpypi
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: "*"
+          merge-multiple: true
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          # TestPyPI refuses to overwrite a version: re-runs publish what is missing
+          skip-existing: true
+
+  test-testpypi:
+    name: Install from TestPyPI
+    needs: [publish-testpypi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # only for the version number, the dependencies and the smoke tests; the code under test
+      # comes from TestPyPI
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pyproject.toml
+            tests
+          path: source
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install from TestPyPI
+        run: |
+          python -m venv venv
+          . venv/bin/activate
+          VERSION=$(python -c "import tomllib; print(tomllib.load(open('source/pyproject.toml','rb'))['project']['version'])")
+          # dependencies from PyPI (CPU torch), then formfactory alone from TestPyPI, so no package
+          # on TestPyPI can shadow a dependency
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -c "import tomllib; print(*tomllib.load(open('source/pyproject.toml','rb'))['project']['dependencies'], sep='\n')" > requirements.txt
+          pip install -r requirements.txt pytest
+          # the index can lag a few seconds behind the upload
+          for attempt in 1 2 3 4 5 6; do
+            pip install --no-deps --only-binary :all: --index-url https://test.pypi.org/simple/ \
+              "formfactory==$VERSION" && break
+            sleep 20
+          done
+          pip show formfactory
+
+      - name: Smoke test
+        run: |
+          . venv/bin/activate
+          # run from outside the checkout so the installed package is the one imported
+          cp -r source/tests "$RUNNER_TEMP/tests"
+          cd "$RUNNER_TEMP"
+          python -m pytest -q -p no:cacheprovider \
+            tests/test_wheel_smoke.py tests/formfactors/partition/test_kernels.py \
+            tests/test_golden.py::test_structure_factors_match_shelxl
+
+  publish:
+    name: Publish to PyPI
+    needs: [sdist, wheels]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name == 'release'
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: "*"
+          merge-multiple: true
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

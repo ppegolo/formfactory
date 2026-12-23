@@ -1,0 +1,49 @@
+data_xcalibur
+_cell_length_a                   5.8283(9) 
+_cell_length_b                   6.8709(12) 
+_cell_length_c                   21.136(4) 
+_cell_angle_alpha                90 
+_cell_angle_beta                 90 
+_cell_angle_gamma                90 
+_cell_volume                    846.4(2) 
+_cell_formula_units_Z           4
+_cell_measurement_reflns_used   5876
+_cell_measurement_theta_min     0.0670
+_cell_measurement_theta_max     1.2170
+_cell_oxdiff_length_a            5.82830 
+_cell_oxdiff_length_b            6.87094 
+_cell_oxdiff_length_c            21.13643 
+_cell_oxdiff_angle_alpha         89.99986 
+_cell_oxdiff_angle_beta          89.99978 
+_cell_oxdiff_angle_gamma         90.00009 
+_cell_oxdiff_volume                    846.43 
+_cell_oxdiff_measurement_reflns_used   5876
+_diffrn_radiation_wavelength 0.02510
+loop_
+_diffrn_frame_id
+_diffrn_frame_h
+_diffrn_frame_k
+_diffrn_frame_l
+_diffrn_frame_start_angle
+_diffrn_frame_end_angle
+_diffrn_frame_scale
+   1 -0.12007 -0.21714 -1.00000  -54.918  -54.618    0.524
+   2 -0.12184 -0.21641 -1.00000  -54.617  -54.317    0.543
+   3 -0.12361 -0.21568 -1.00000  -54.316  -54.016    0.544
+   4 -0.12538 -0.21495 -1.00000  -54.016  -53.716    0.561
+   5 -0.12715 -0.21421 -1.00000  -53.716  -53.416    0.527
+loop_
+_refln_index_h
+_refln_index_k
+_refln_index_l
+_refln_intensity_meas
+_refln_intensity_sigma
+_refln_frame_id
+_refln_diffraction_start_angle
+_refln_diffraction_end_angle
+_refln_intensity_scale_factor
+   0  -3   6     5765.11     1044.61     1  -54.064  -53.764    0.524
+   4   3 -13     3177.76      585.18     2  -54.130  -53.830    0.543
+  -2   3  -3     6991.32     1253.32     3  -54.430  -54.130    0.544
+   3  -2  -1     7298.49     1310.15     4  -54.014  -53.714    0.561
+  -2   4  -5     4227.23      771.44     5  -54.016  -53.716    0.527

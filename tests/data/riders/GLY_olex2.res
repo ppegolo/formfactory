@@ -1,0 +1,75 @@
+TITL GLY from COD 2310002 in space group "P 1 21/n 1"
+CELL 0.71073 5.087 11.773 5.46 90 111.99 90
+ZERR 4 0 0 0 0 0 0
+LATT 1
+SYMM 0.5-X,0.5+Y,0.5-Z
+SFAC O N C H
+DISP C 0.0033 0.0016 0
+DISP H 0 0 0
+DISP N 0.0061 0.0033 0
+DISP O 0.0106 0.006 0
+UNIT 8 4 8 20
+
+L.S. 1
+PLAN  5
+CONF
+LIST 4
+FMAP 2
+MORE -1
+BOND $H
+WGHT 0.1
+FVAR 0.998944
+REM <olex2.extras>
+REM <HklSrc "%./GLY.hkl">
+REM </olex2.extras>
+
+O1    1     0.302178  0.093828  0.236424  11.00000  0.00432  0.00760 =
+ 0.00382  0.00089  0.00196  0.00113
+O2    1    -0.155347  0.142452  0.106509  11.00000  0.00394  0.00874 =
+ 0.00587 -0.00094  0.00329  0.00075
+N     2     0.294752  0.088325 -0.259434  11.00000  0.00552  0.00681 =
+ 0.00438  0.00058  0.00210  0.00085
+AFIX 137
+Ha    4     0.277629  0.098658 -0.426203  11.00000 -1.50000
+Hb    4     0.458744  0.117382 -0.151494  11.00000 -1.50000
+Hc    4     0.290226  0.014348 -0.227675  11.00000 -1.50000
+AFIX 0
+C1    3     0.069301  0.125112  0.065712  11.00000  0.00346  0.00375 =
+ 0.00388 -0.00000  0.00275  0.00011
+C2    3     0.058130  0.145819 -0.214436  11.00000  0.00423  0.00596 =
+ 0.00418  0.00009  0.00234  0.00153
+AFIX 23
+H2a   4     0.067544  0.226801 -0.242846  11.00000 -1.20000
+H2b   4    -0.120612  0.117895 -0.340762  11.00000 -1.20000
+AFIX 0
+HKLF 4
+
+END
+Q1 1 0.388889 0.175 -0.5 11 0.05 0.17
+Q2 1 -0.333333 0.2 -0.05 11 0.05 0.16
+Q3 1 0.055556 0.05 -0.5 11 0.05 0.16
+Q4 1 0.111111 0.15 -0.45 11 0.05 0.16
+Q5 1 -0.166667 0.1 -0.6 11 0.05 0.15
+
+  REM The information below was added by Olex2.
+  REM
+  REM R1 = 0.0252 for 560 Fo > 4sig(Fo) and 0.0357 for all 669 data
+  REM 47 parameters refined using 0 restraints
+  REM Highest difference peak 0.1653, deepest hole -0.2053
+  REM Mean Shift 0.7909, Max Shift -2.7103.
+
+  REM +++ Tabular Listing of Refinement Information +++
+  REM R1_all = 0.0357
+  REM R1_gt = 0.0252
+  REM wR_ref = 0.0955
+  REM GOOF = 0.7130
+  REM Shift_max = -2.7103
+  REM Shift_mean = 0.7909
+  REM Reflections_all = 669
+  REM Reflections_gt = 560
+  REM Parameters = 47
+  REM Hole = -0.2053
+  REM Peak = 0.1653
+  REM Flack = n/a
+
+  

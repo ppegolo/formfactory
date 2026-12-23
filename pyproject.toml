@@ -1,0 +1,251 @@
+[project]
+name = "formfactory"
+version = "0.1.0"
+requires-python = ">=3.12"
+readme = "README.md"
+# the free-atom table holds the exponents of a CC-BY-4.0 basis set (NOTICE, section 2); the compiled
+# extension adds nanobind (BSD-3-Clause) and robin-map (MIT), NOTICE section 9
+license = "MIT AND Apache-2.0 AND CC-BY-4.0 AND BSD-3-Clause"
+license-files = ["LICENSE", "NOTICE", "LICENSES/Apache-2.0.txt", "LICENSES/nanobind.txt",
+  "LICENSES/robin-map.txt"]
+description = "Machine-learned aspherical form factors for crystal-structure refinement: tables for SHELXL and ShelXle (.fab) and for Olex2/NoSpherA2 (.tsc), plus an experimental least-squares engine and dynamical electron-diffraction refinement."
+authors = [{ name = "Paolo Pegolo" }]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy", "scipy>=1.15", "torch>=2.3", "metatensor-torch", "metatomic-torch", "vesin", "huggingface_hub", "gemmi", "pyyaml",
+  # 2026.5 is the first release that reads the checkpoint of the density model;
+  # formfactory/model/chunked.py follows the forward pass of PET in this release
+  "metatrain>=2026.5,<2026.6",
+]
+
+[project.urls]
+Documentation = "https://ppegolo.github.io/formfactory"
+Repository = "https://github.com/ppegolo/formfactory"
+Issues = "https://github.com/ppegolo/formfactory/issues"
+
+[project.optional-dependencies]
+# the documentation (sphinx-build -W docs/src docs/build/html)
+docs = ["sphinx>=9", "furo", "myst-parser>=5", "sphinx-argparse-cli>=1.24", "sphinx-autodoc-typehints>=3.17",
+  "sphinx-copybutton", "sphinxcontrib-mermaid>=1.0", "sphinx-design", "sphinx-gallery>=0.19", "sphinx-toggleprompt", "matplotlib", "chemiscope>=1.1", "ase",
+  "scikit-image"]
+
+[dependency-groups]
+dev = ["pytest", "shtab", "ruff==0.15.22", "mypy==2.3.1", "pydoclint==0.10.1", "import-linter==2.15", "licensecheck==2026.0.8"]
+# the scripts of tools/ that export the package data and take screenshots of the documentation
+tools = [{ include-group = "dev" }, "pyscf>=2.13", "basis_set_exchange", "playwright"]
+
+[project.scripts]
+formfactory = "formfactory._cli.cli:main"
+formfactory-shelxl = "formfactory._cli.dropin:main"
+
+[build-system]
+# nanobind is linked into the extension: its version is the one NOTICE names. On macOS the kernels
+# link the OpenMP runtime that torch ships (CMakeLists.txt)
+requires = ["scikit-build-core>=1.0", "nanobind==3.1.0", "torch; sys_platform == 'darwin'"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+wheel.packages = ["src/formfactory"]
+wheel.exclude = ["formfactory/_kernels_src/**"]
+# the sdist holds what the build needs and the licence files
+sdist.exclude = ["/*", "!/pyproject.toml", "!/src", "!/CMakeLists.txt", "!/README.md", "!/LICENSE",
+  "!/LICENSES", "!/NOTICE", "!/completions"]
+minimum-version = "build-system.requires"
+
+# the shell completions (tools/export_completions.py), where bash finds them next to the commands
+# of the environment, and where zsh and fish users point their shells (docs: installation)
+[tool.scikit-build.wheel.force-include]
+"completions/bash" = "${SKBUILD_DATA_DIR}/share/bash-completion/completions"
+"completions/zsh" = "${SKBUILD_DATA_DIR}/share/zsh/site-functions"
+"completions/fish" = "${SKBUILD_DATA_DIR}/share/fish/vendor_completions.d"
+
+[tool.scikit-build.cmake.define]
+CMAKE_BUILD_TYPE = "Release"
+
+# The extension only speeds up two CPU kernels: without it (no compiler, failed configure, or
+# FORMFACTORY_NO_KERNELS=1) the build is retried or run as a pure-Python py3-none-any wheel.
+[[tool.scikit-build.overrides]]
+if.failed = true
+wheel.cmake = false
+
+[[tool.scikit-build.overrides]]
+if.env.FORMFACTORY_NO_KERNELS = true
+wheel.cmake = false
+
+[tool.cibuildwheel]
+build = "cp312-* cp313-* cp314-*"
+skip = "*-musllinux*"
+test-requires = ["pytest"]
+# the fixture and test files are copied next to the installed wheel; no model is downloaded
+test-sources = ["tests"]
+test-command = """python -m pytest -q -p no:cacheprovider \
+  tests/test_wheel_smoke.py tests/formfactors/partition/test_kernels.py \
+  tests/test_golden.py::test_structure_factors_match_shelxl"""
+
+[tool.cibuildwheel.linux]
+archs = ["x86_64", "aarch64"]
+# torch and numpy publish manylinux_2_28 wheels only
+manylinux-x86_64-image = "manylinux_2_28"
+manylinux-aarch64-image = "manylinux_2_28"
+# the default Linux torch wheel pulls ~3 GB of CUDA libraries and fills the runner disk; with the
+# CPU index next to PyPI, pip takes the CPU build of the newest torch the dependencies allow
+environment = { PIP_EXTRA_INDEX_URL = "https://download.pytorch.org/whl/cpu" }
+# _kernels loads torch's libgomp through its rpath; a bundled copy would be a second OpenMP runtime
+repair-wheel-command = "auditwheel repair --exclude libgomp.so.1 -w {dest_dir} {wheel}"
+
+[tool.cibuildwheel.macos]
+# torch has no Intel macOS wheels, so an x86_64 wheel could not be installed with its dependencies
+archs = ["arm64"]
+environment = { MACOSX_DEPLOYMENT_TARGET = "11.0" }
+# _kernels loads torch's libomp through @rpath; a bundled copy would be a second OpenMP runtime,
+# and delocate does not find the library, which is not in the build environment
+repair-wheel-command = "delocate-wheel --require-archs {delocate_archs} --exclude libomp.dylib --ignore-missing-dependencies -w {dest_dir} -v {wheel}"
+
+[tool.cibuildwheel.windows]
+archs = ["AMD64"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# scripts outside the lint scope (src tests tools examples docs/examples)
+extend-exclude = ["docs/tutorials_figures", "docs/logo", "docs/src/conf.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "D", "ANN"]
+# ANN401: `Any` is an explicit type hint, allowed. D107: the class docstring documents the
+# constructor (Google style; pydoclint checks its Args), so __init__ needs none.
+ignore = ["ANN401", "D107"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Settings is frozen, so it is a safe argument default
+extend-immutable-calls = ["formfactory.core.settings.Settings"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests are exempt from docstrings (D) and annotations (ANN): test functions are not public API.
+"tests/**" = ["D", "ANN"]
+# Gallery examples are scripts: the first docstring is the title of the page (sphinx-gallery).
+"docs/examples/plot_*.py" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-rs -m 'not (full or exhaustive)'"
+markers = [
+  "model: needs the density checkpoint of the workspace (tests/_workspace.py); pytest -m model runs only these",
+  "full: needs the density checkpoint, SHELXL, a GPU or the workspace data, or takes long; pytest -m 'not exhaustive' adds these",
+  "exhaustive: the pairs of compatible features and the costly finite differences; pytest -m exhaustive runs only these",
+]
+filterwarnings = [
+  'ignore:.*torch\.jit:DeprecationWarning',
+]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["formfactory"]
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.pydoclint]
+# Every docstring needs the full Google-style sections: Args for every parameter, Returns/Yields, Raises.
+# Types live in the annotations only. Private (_name) helpers need just a summary line.
+style = "google"
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+skip-checking-short-docstrings = false
+skip-checking-private-functions = true
+check-class-attributes = false
+exclude = '/tests/'
+
+[tool.importlinter]
+root_package = "formfactory"
+
+[[tool.importlinter.contracts]]
+name = "The subpackages import in one direction"
+type = "layers"
+containers = ["formfactory"]
+layers = ["_cli", "refine", "shelxl", "tables", "formfactors", "model", "structure", "core"]
+# the compiled extension is formfactory._kernels, which reads as an import of the root package
+ignore_imports = ["formfactory.core.native -> formfactory"]
+
+[[tool.importlinter.contracts]]
+name = "The table and SHELXL commands do not reach refine"
+type = "forbidden"
+source_modules = [
+  "formfactory._cli.configure",
+  "formfactory._cli.dropin",
+  "formfactory._cli.fab",
+  "formfactory._cli.parser",
+  "formfactory._cli.tsc",
+]
+forbidden_modules = ["formfactory.refine"]
+
+[[tool.importlinter.contracts]]
+name = "Refine uses only SHELXL's dispersion values, merged data, convergence test and card refusals"
+type = "forbidden"
+source_modules = ["formfactory.refine"]
+forbidden_modules = ["formfactory.shelxl"]
+unmatched_ignore_imports_alerting = "none"
+ignore_imports = [
+  "formfactory.refine.** -> formfactory.shelxl.dispersion",
+  "formfactory.refine.** -> formfactory.shelxl.merge",
+  "formfactory.refine.** -> formfactory.shelxl.convergence",
+  "formfactory.refine.** -> formfactory.shelxl.instructions",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only the reader and the SHELXL adapter scan SHELX text"
+type = "forbidden"
+source_modules = [
+  "formfactory._cli",
+  "formfactory.core",
+  "formfactory.formfactors",
+  "formfactory.model",
+  "formfactory.refine",
+  "formfactory.tables",
+]
+forbidden_modules = ["formfactory.structure.scan"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Only the routes whose task is text import the text of a model"
+type = "forbidden"
+source_modules = [
+  "formfactory._cli",
+  "formfactory.core",
+  "formfactory.formfactors",
+  "formfactory.model",
+  "formfactory.refine",
+  "formfactory.tables",
+]
+forbidden_modules = ["formfactory.structure.source"]
+allow_indirect_imports = true
+ignore_imports = [
+  "formfactory._cli.run -> formfactory.structure.source",
+  "formfactory.refine.refined -> formfactory.structure.source",
+  "formfactory.refine.engine.inputs.load -> formfactory.structure.source",
+]
+
+[[tool.importlinter.contracts]]
+name = "The dynamical model does not import the engine"
+type = "forbidden"
+source_modules = ["formfactory.refine.dynamical"]
+forbidden_modules = ["formfactory.refine.engine"]
+
+[[tool.importlinter.contracts]]
+name = "The engine subpackages import in one direction"
+type = "layers"
+containers = ["formfactory.refine.engine"]
+layers = ["workflow", "inputs | outputs", "refinement"]

@@ -1,0 +1,360 @@
+{
+ "alanine-shelxl": {
+  "riding.iam.R1 (%)": {
+   "expected": 2.63,
+   "tol": 0.03
+  },
+  "riding.ml.R1 (%)": {
+   "expected": 2.51,
+   "tol": 0.03
+  },
+  "riding.ml.rounds": {
+   "expected": 3,
+   "tol": 1
+  },
+  "free.iam.R1 (%)": {
+   "expected": 2.62,
+   "tol": 0.03
+  },
+  "free.ml.R1 (%)": {
+   "expected": 1.96,
+   "tol": 0.03
+  },
+  "free.ml.rounds": {
+   "expected": 4,
+   "tol": 1
+  },
+  "free.ml.GooF": {
+   "expected": 0.804,
+   "tol": 0.02
+  },
+  "free.iam.xh_rms (mA)": {
+   "expected": 129.3601,
+   "tol": 2.0
+  },
+  "free.iam.xh_mean (mA)": {
+   "expected": -127.837,
+   "tol": 2.0
+  },
+  "riding.ml.weights.R1 (%)": {
+   "expected": 2.5,
+   "tol": 0.03
+  },
+  "riding.ml.weights.GooF": {
+   "expected": 1.07,
+   "tol": 0.02
+  },
+  "free.ml.weights.R1 (%)": {
+   "expected": 1.96,
+   "tol": 0.03
+  },
+  "free.ml.weights.wR2 (%)": {
+   "expected": 4.19,
+   "tol": 0.05
+  },
+  "free.ml.weights.GooF": {
+   "expected": 1.026,
+   "tol": 0.02
+  },
+  "free.ml.weights.xh_rms (mA)": {
+   "expected": 8.5679,
+   "tol": 2.0
+  },
+  "free.ml.weights.xh_mean (mA)": {
+   "expected": -4.2231,
+   "tol": 2.0
+  }
+ },
+ "alanine-olex2": {
+  "shelxl.iam.R1 (%)": {
+   "expected": 2.62,
+   "tol": 0.03
+  },
+  "shelxl.iam.xh_rms (mA)": {
+   "expected": 129.3601,
+   "tol": 2.0
+  },
+  "shelxl.iam.xh_mean (mA)": {
+   "expected": -127.837,
+   "tol": 2.0
+  },
+  "shelxl.ml.R1 (%)": {
+   "expected": 1.96,
+   "tol": 0.03
+  },
+  "shelxl.ml.xh_rms (mA)": {
+   "expected": 8.5679,
+   "tol": 2.0
+  },
+  "shelxl.ml.xh_mean (mA)": {
+   "expected": -4.2237,
+   "tol": 2.0
+  },
+  "olex2.iam.R1 (%)": {
+   "expected": 2.62,
+   "tol": 0.03
+  },
+  "olex2.iam.xh_rms (mA)": {
+   "expected": 129.2675,
+   "tol": 2.0
+  },
+  "olex2.iam.xh_mean (mA)": {
+   "expected": -127.742,
+   "tol": 2.0
+  },
+  "olex2.ml.R1 (%)": {
+   "expected": 1.97,
+   "tol": 0.03
+  },
+  "olex2.ml.rounds": {
+   "expected": 5,
+   "tol": 1
+  },
+  "olex2.ml.R1 round 1 (%)": {
+   "expected": 2.15,
+   "tol": 0.03
+  },
+  "olex2.ml.R1 round 2 (%)": {
+   "expected": 1.95,
+   "tol": 0.03
+  },
+  "olex2.ml.xh_rms (mA)": {
+   "expected": 17.122,
+   "tol": 2.0
+  },
+  "olex2.ml.xh_mean (mA)": {
+   "expected": -14.2173,
+   "tol": 2.0
+  }
+ },
+ "glycine-ed": {
+  "shelxl.iam.R1 (%)": {
+   "expected": 16.26,
+   "tol": 0.05
+  },
+  "shelxl.ml.R1 (%)": {
+   "expected": 15.31,
+   "tol": 0.05
+  },
+  "shelxl.ml.rounds": {
+   "expected": 3,
+   "tol": 1
+  },
+  "olex2.xray.iam.R1 (%)": {
+   "expected": 16.33,
+   "tol": 0.05
+  },
+  "olex2.xray.ml.R1 (%)": {
+   "expected": 15.29,
+   "tol": 0.05
+  },
+  "olex2.xray.ml.rounds": {
+   "expected": 3,
+   "tol": 1
+  },
+  "olex2.neutron.iam.R1 (%)": {
+   "expected": 15.52,
+   "tol": 0.05
+  },
+  "shell 0.0-0.30.iam.R1 (%)": {
+   "expected": 18.4406,
+   "tol": 0.3
+  },
+  "shell 0.0-0.30.n": {
+   "expected": 33,
+   "tol": 0
+  },
+  "shell 0.3-0.40.iam.R1 (%)": {
+   "expected": 12.8999,
+   "tol": 0.3
+  },
+  "shell 0.3-0.40.n": {
+   "expected": 48,
+   "tol": 0
+  },
+  "shell 0.4-0.50.iam.R1 (%)": {
+   "expected": 12.2989,
+   "tol": 0.3
+  },
+  "shell 0.4-0.50.n": {
+   "expected": 76,
+   "tol": 0
+  },
+  "shell 0.5-0.60.iam.R1 (%)": {
+   "expected": 14.8566,
+   "tol": 0.3
+  },
+  "shell 0.5-0.60.n": {
+   "expected": 128,
+   "tol": 0
+  },
+  "shell 0.6-0.70.iam.R1 (%)": {
+   "expected": 20.6717,
+   "tol": 0.3
+  },
+  "shell 0.6-0.70.n": {
+   "expected": 162,
+   "tol": 0
+  },
+  "shell 0.7-0.85.iam.R1 (%)": {
+   "expected": 25.7555,
+   "tol": 0.3
+  },
+  "shell 0.7-0.85.n": {
+   "expected": 172,
+   "tol": 0
+  },
+  "olex2.neutron.ml.R1 (%)": {
+   "expected": 14.69,
+   "tol": 0.05
+  },
+  "olex2.neutron.ml.rounds": {
+   "expected": 2,
+   "tol": 1
+  },
+  "shell 0.0-0.30.ml.R1 (%)": {
+   "expected": 15.5905,
+   "tol": 0.3
+  },
+  "shell 0.3-0.40.ml.R1 (%)": {
+   "expected": 12.1257,
+   "tol": 0.3
+  },
+  "shell 0.4-0.50.ml.R1 (%)": {
+   "expected": 12.2739,
+   "tol": 0.3
+  },
+  "shell 0.5-0.60.ml.R1 (%)": {
+   "expected": 14.0543,
+   "tol": 0.3
+  },
+  "shell 0.6-0.70.ml.R1 (%)": {
+   "expected": 20.2974,
+   "tol": 0.3
+  },
+  "shell 0.7-0.85.ml.R1 (%)": {
+   "expected": 24.9828,
+   "tol": 0.3
+  }
+ },
+ "pdb-3ui4": {
+  "engine.iam.R1 (%)": {
+   "expected": 10.2618,
+   "tol": 0.1
+  },
+  "engine.iam.R_free (%)": {
+   "expected": 11.0346,
+   "tol": 0.15
+  },
+  "engine.ml.R1 (%)": {
+   "expected": 9.958,
+   "tol": 0.1
+  },
+  "engine.ml.R_free (%)": {
+   "expected": 10.6603,
+   "tol": 0.15
+  },
+  "engine.ml.rounds": {
+   "expected": 2,
+   "tol": 1
+  },
+  "engine.ml.peak reserved GPU memory (GiB)": {
+   "expected": 14.7656,
+   "tol": 1.0
+  },
+  "shelxl.iam.R1 (%)": {
+   "expected": 10.37,
+   "tol": 0.1
+  },
+  "shelxl.iam.R_free (%)": {
+   "expected": 11.14,
+   "tol": 0.15
+  },
+  "shelxl.ml.R1 (%)": {
+   "expected": 10.03,
+   "tol": 0.1
+  },
+  "shelxl.ml.R_free (%)": {
+   "expected": 10.85,
+   "tol": 0.15
+  },
+  "shelxl.ml.R_free of m.lst (%)": {
+   "expected": 11.61,
+   "tol": 0.15
+  },
+  "shelxl.ml.rounds": {
+   "expected": 4,
+   "tol": 1
+  }
+ },
+ "glycine-dynamical": {
+  "iam.R(obs) (%)": {
+   "expected": 6.6714,
+   "tol": 0.1
+  },
+  "iam.held-out R, pooled (%)": {
+   "expected": 8.7435,
+   "tol": 0.15
+  },
+  "iam.thickness (A)": {
+   "expected": 419.1641,
+   "tol": 15.0
+  },
+  "iam.held-out R, fold 1 (%)": {
+   "expected": 9.2174,
+   "tol": 0.3
+  },
+  "iam.held-out R, fold 2 (%)": {
+   "expected": 7.3618,
+   "tol": 0.3
+  },
+  "iam.held-out R, fold 3 (%)": {
+   "expected": 8.1974,
+   "tol": 0.3
+  },
+  "iam.held-out R, fold 4 (%)": {
+   "expected": 10.3997,
+   "tol": 0.3
+  },
+  "iam.held-out R, fold 5 (%)": {
+   "expected": 8.6833,
+   "tol": 0.3
+  },
+  "ml.R(obs) (%)": {
+   "expected": 5.8172,
+   "tol": 0.1
+  },
+  "ml.held-out R, pooled (%)": {
+   "expected": 7.345,
+   "tol": 0.15
+  },
+  "ml.thickness (A)": {
+   "expected": 471.8639,
+   "tol": 15.0
+  },
+  "ml.held-out R, fold 1 (%)": {
+   "expected": 8.2143,
+   "tol": 0.3
+  },
+  "ml.held-out R, fold 2 (%)": {
+   "expected": 6.599,
+   "tol": 0.3
+  },
+  "ml.held-out R, fold 3 (%)": {
+   "expected": 6.4115,
+   "tol": 0.3
+  },
+  "ml.held-out R, fold 4 (%)": {
+   "expected": 8.0669,
+   "tol": 0.3
+  },
+  "ml.held-out R, fold 5 (%)": {
+   "expected": 7.5375,
+   "tol": 0.3
+  },
+  "ml.peak reserved GPU memory (GiB)": {
+   "expected": 4.0801,
+   "tol": 1.0
+  }
+ }
+}

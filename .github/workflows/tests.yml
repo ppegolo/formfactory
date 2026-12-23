@@ -1,0 +1,80 @@
+# Lint, and run the test suite on Linux, macOS (arm64) and Windows with the oldest supported
+# Python, and on Linux with the newest, on pushes to main and on pull requests.
+#
+# The density checkpoint and SHELXL are not available here: the tests that need them skip, the
+# model's plumbing runs on the tiny random model of tests/_tiny_model.py, and the table route's
+# numbers are checked from the stored density coefficients of the glycine fixture.
+
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip tox
+      - run: tox -e lint
+
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }}, kernels ${{ matrix.kernels }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15, windows-latest]
+        python: ["3.12"]
+        kernels: ["yes"]
+        include:
+          - os: ubuntu-latest
+            python: "3.13"
+            kernels: "yes"
+          - os: ubuntu-latest
+            python: "3.14"
+            kernels: "yes"
+          # the pure-Python wheel the build falls back to without a compiler
+          - os: ubuntu-latest
+            python: "3.12"
+            kernels: "no"
+    env:
+      FORMFACTORY_NO_KERNELS: ${{ matrix.kernels == 'no' && '1' || '' }}
+      # as in the wheel build: nanobind needs a newer macOS than python.org's Python targets
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      PIP_DEFAULT_TIMEOUT: "60"
+      PIP_RETRIES: "3"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        # the CPU torch index: the default Linux wheel pulls ~3 GB of CUDA libraries; verbose, so
+        # a kernel build that falls back to the pure-Python wheel shows its CMake error
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -v "." --group dev --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Kernels
+        run: python -c "from formfactory.core import native; print('compiled kernels:', native.kernels is not None)"
+      - name: Test
+        # test_kernel_extension_is_built checks a wheel built with the kernels
+        run: >-
+          python -m pytest tests -p no:cacheprovider
+          ${{ matrix.kernels == 'no' && '--deselect tests/test_wheel_smoke.py::test_kernel_extension_is_built' || '' }}

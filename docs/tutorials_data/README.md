@@ -1,0 +1,10 @@
+# Input files of the refinement tutorials
+
+The pages under `docs/src/tutorials` run on these files; copy a folder and follow the page. The package ships a copy of `alanine` in `src/formfactory/structure/data/alanine`, which `formfactory.example_data("alanine")` returns and the Python examples use.
+
+| Folder | Files | Source | Licence |
+|---|---|---|---|
+| `alanine` | `ALA.res`, `ALA.hkl` | L-alanine at 23 K, Mo K-alpha, P2<sub>1</sub>2<sub>1</sub>2<sub>1</sub>: the reflections and, with riding hydrogens and refined again by SHELXL, the model of COD entry 1566428, Ruth, Herbst-Irmer & Stalke, IUCrJ 9, 286 (2022); the `README.md` of the folder says how the model was written | CC0 |
+| `glycine-ed` | `glycine.ins`, `glycine.hkl` | alpha-glycine, 3D electron diffraction at 100 K, kinematical intensities of Klar et al., Nat. Chem. 15, 848 (2023), Zenodo record 7185657. The files are derived from that record: the reflections are cut at d = 0.588 Å (the resolution of the deposit), the instructions are written in a SHELX template with riding hydrogens and the electron scattering factors of Peng, Micron 30, 625 (1999), Table 3, on the `SFAC` cards, and the title line is shortened to 80 characters; the `README.md` of the folder lists the files | CC-BY-4.0 |
+| `glycine-dynamical` | `m.ins`, `aGly7gd_filter_dyn_s2m5.cif_pets`, `glycine_dyn.m42`, `glycine_dyn.m50`, `glycine_dyn.m90` | the dynamical data (PETS2 export) and the files of the deposited Jana refinement of the same glycine data set, Klar et al., Nat. Chem. 15, 848 (2023), Zenodo record 7185657; `m.ins` is the model of the deposited Jana refinement in SHELX format, with the `SFAC` cards of `glycine-ed`; the `README.md` of the folder lists the files | CC-BY-4.0 |
+| `pdb-3ui4` | `m.ins`, `m.hkl` | human parvulin 14 at 0.8 Å, PDB entry 3UI4, with hydrogens and restraints from the CCP4 monomer library and the deposited free-R test set as batch −1; the `README.md` of the folder says how the files were written | CC0; the restraint targets and hydrogen positions from the CCP4 Monomer Library, LGPL-3.0 |
