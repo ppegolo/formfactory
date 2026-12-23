@@ -81,14 +81,14 @@ The {doc}`experimental engine <guides/engine>` also supports
 
 :::{dropdown} BibTeX
 ```bibtex
-@article{pegolo2026formfactory,
-  title   = {Machine-learned electron density as a fast and accurate scattering model
-             for X-ray and electron crystallography},
-  author  = {Pegolo, Paolo and Abbott, Joseph W. and Breznikar, Rok and Ceriotti, Michele
-             and Dittrich, Birger},
-  journal = {arXiv preprint arXiv:2612.20561},
-  doi     = {10.48550/arXiv.2612.20561},
-  year    = {2026},
+@misc{pegolo2026machinelearnedelectrondensityfast,
+  title         = {Machine-learned electron density as a fast and accurate scattering model for X-ray and electron crystallography},
+  author        = {Paolo Pegolo and Joseph W. Abbott and Rok Breznikar and Michele Ceriotti and Birger Dittrich},
+  year          = {2026},
+  eprint        = {2612.20561},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.chem-ph},
+  url           = {https://arxiv.org/abs/2612.20561},
 }
 ```
 :::
