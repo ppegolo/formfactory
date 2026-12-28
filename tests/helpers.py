@@ -112,12 +112,14 @@ class StoredDensity(DensityModel):
 
     Attributes:
         device: ``"cpu"``.
+        dtype: ``torch.float32``, the precision the coefficients were predicted in.
         checkpoint: The coefficient file, in the place of a checkpoint (by default
             ``rho_coeffs.npy``).
         warnings: None: the stored density needs no charge correction.
     """
 
     device = "cpu"
+    dtype = torch.float32
     warnings = ()
 
     def __init__(self, checkpoint=DATA / "rho_coeffs.npy"):
