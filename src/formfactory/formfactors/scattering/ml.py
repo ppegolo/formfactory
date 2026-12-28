@@ -189,7 +189,7 @@ def _isolated_part(
     (``2S + 1``) its own; the other keywords are those of :func:`build_expansion`.
     """
     rho = model.predict_systems(
-        build_system(numbers, positions, None), charge=charge, spin=multiplicity - 1
+        build_system(numbers, positions, None, model.dtype), charge=charge, spin=multiplicity - 1
     )[0]
     expansion = build_expansion(
         rho,
@@ -338,7 +338,7 @@ def _cell_parts(
                 continue
         kept = np.cumsum(~bare) - 1  # index of every cell atom among the predicted ones
         rho = model.predict_systems(
-            build_system(numbers[~bare], cell.positions[~bare], structure.cell.matrix)
+            build_system(numbers[~bare], cell.positions[~bare], structure.cell.matrix, model.dtype)
         )[0]
         subset = kept[np.asarray(cell.first)[need]]
         numbers = numbers[~bare]

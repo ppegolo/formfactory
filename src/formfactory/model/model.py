@@ -198,6 +198,7 @@ class DensityModel:
     Attributes:
         checkpoint: The file the model was loaded from, ``None`` for a pre-loaded one.
         atomic_types: The atomic numbers the model was trained on.
+        dtype: The floating-point type the model is evaluated in.
         charge_shifts: One record per normalisation, in order: the ``system`` and the ``shift``
             applied, in electrons.
         warnings: The warnings the model has logged, in order.
@@ -214,7 +215,7 @@ class DensityModel:
             dtype = torch.float32
 
         self._device = parse_device(device)
-        self._dtype = dtype
+        self.dtype = dtype
         self.charge_shifts: list[dict[str, Any]] = []
         self.warnings: list[str] = []
         self._charge_terms_cache: dict[bytes, tuple[AuxBasis, np.ndarray, np.ndarray]] = {}
@@ -344,8 +345,8 @@ class DensityModel:
         """
         numbers = np.asarray(atomic_numbers)
         reference = positions.detach().cpu().to(torch.float64).numpy()
-        system = build_system(numbers, reference, cell).to(device=self._device, dtype=self._dtype)
-        system.positions = positions.to(device=self._device, dtype=self._dtype)
+        system = build_system(numbers, reference, cell, self.dtype, self._device)
+        system.positions = positions.to(device=self._device, dtype=self.dtype)
         (coefficients,) = self._forward([system], charge, spin)
         return self._project_charge(
             self._charge_terms(numbers)[0],
@@ -438,7 +439,7 @@ class DensityModel:
         """One forward pass; slices of ``CHUNK_ATOMS`` when a single system runs out of memory."""
         for nl in self._nl_calculators:
             nl.add_neighbor_list(systems=systems)
-        prepared = [s.to(device=self._device, dtype=self._dtype) for s in systems]
+        prepared = [s.to(device=self._device, dtype=self.dtype) for s in systems]
         try:
             return self._loaded_model(prepared, self._options, False)
         except RuntimeError as err:

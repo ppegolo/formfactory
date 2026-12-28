@@ -286,6 +286,14 @@ class _OutOfMemory:
         return getattr(self.model, name)
 
 
+def test_a_double_precision_model_takes_the_cell_in_double_precision(tiny_pet):
+    model = DensityModel(tiny_pet, device="cpu", dtype=torch.float64)
+    numbers, positions, cell = _glycine_periodic()
+    reference = model.predict_systems(build_system(numbers, positions, cell, torch.float64))[0]
+    coefficients = model.predict_coefficients_torch(numbers, torch.tensor(positions), cell)
+    np.testing.assert_allclose(coefficients.detach().numpy(), reference.coeffs, atol=1e-13)
+
+
 def test_one_slice_is_the_forward_pass(tiny_pet):
     model = DensityModel(tiny_pet, device="cpu")
     system = build_system(*_glycine_periodic())

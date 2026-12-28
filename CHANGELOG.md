@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- A `DensityModel` loaded in double precision takes the cell and the positions in double
+  precision; they were rounded to single precision before. `DensityModel.dtype` gives the
+  precision of a model. Single-precision results are unchanged.
+
 ## 0.1.0
 
 First public release.
